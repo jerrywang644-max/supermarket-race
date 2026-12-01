@@ -2,7 +2,7 @@
 <html lang="zh-Hant">
 <head>
 <meta charset="utf-8">
-<!-- cache-bust ?v=1 -->
+<!-- cache-bust ?v=2 -->
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#f3efe6">
 <link rel="icon" href="data:,">
@@ -371,6 +371,55 @@ td.num, th.num { text-align: right; font-variant-numeric: tabular-nums; }
 td.who { font-weight: 800; font-size: 1.2rem; letter-spacing: .04em; white-space: nowrap; }
 td.pts { font-weight: 800; font-size: 1.35rem; }
 tr.lead td { background: #eef5ef; }
+#rankTable tbody tr {
+  cursor: grab;
+  user-select: none;
+  -webkit-user-select: none;
+  -webkit-touch-callout: none;
+  touch-action: pan-y;
+}
+#rankTable tr.is-dragging td { opacity: .4; }
+#rankTable tr.holding td { background: #f4f7f4; }
+#rankTable tr.drop-target td {
+  background: #d7ebdd;
+  box-shadow: inset 0 0 0 2px var(--accent);
+}
+body.is-dragging { cursor: grabbing; touch-action: none; }
+body.is-dragging #rankTable tbody tr { cursor: grabbing; }
+.drag-hint { margin-top: -4px; }
+.drag-ghost {
+  position: fixed;
+  z-index: 30;
+  pointer-events: none;
+  transform: translate(-24%, -120%);
+  background: var(--card);
+  color: var(--ink);
+  border: 2px solid var(--accent);
+  border-radius: 14px;
+  box-shadow: 0 12px 28px rgba(28, 25, 21, .18);
+  padding: 10px 14px;
+  font-weight: 800;
+  font-size: 1.15rem;
+  letter-spacing: .03em;
+  white-space: nowrap;
+}
+.modal {
+  position: fixed;
+  inset: 0;
+  z-index: 40;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 18px;
+  background: rgba(28, 25, 21, .38);
+}
+.modal .confirm {
+  width: min(520px, 100%);
+  margin: 0;
+  padding: 20px 18px 16px;
+  box-shadow: 0 16px 40px rgba(28, 25, 21, .2);
+}
+.modal .confirm p { font-size: 1.35rem; line-height: 1.4; }
 .split {
   display: grid;
   grid-template-columns: 1fr 1fr;
@@ -438,6 +487,7 @@ tr.lead td { background: #eef5ef; }
   const CLOUD_APP = "9qeew60c";
   const TEACHER_PW = "teacher";
   const OPEN_KEY = "bzopen";
+  const DELTA_KEY = "bzdelta";
   const RANK_LABEL = ["第一選擇", "第二選擇", "第三選擇"];
   const RANK_POINTS = [3, 2, 1];
 
@@ -471,6 +521,10 @@ tr.lead td { background: #eef5ef; }
     errorText: "",
     retry: null,
     confirm: null,
+    swapPair: null,
+    delta: new Map(),
+    dragging: false,
+    dragStale: false,
     notice: "",
     updatedAt: null,
     pollId: null
@@ -541,6 +595,10 @@ tr.lead td { background: #eef5ef; }
         else row.third += 1;
       });
     });
+    return sortStats(stats);
+  }
+
+  function sortStats(stats) {
     stats.sort(function (a, b) {
       if (b.points !== a.points) return b.points - a.points;
       if (b.first !== a.first) return b.first - a.first;
@@ -548,6 +606,88 @@ tr.lead td { background: #eef5ef; }
       return a.stu.no - b.stu.no;
     });
     return stats;
+  }
+
+  // Teacher swaps do not rewrite ballots. bzdelta stores only the adjustment
+  // needed so the two students' displayed 總分 and choice counts exchange.
+  // Format: classNo,pointsDelta,firstDelta,secondDelta,thirdDelta joined by |.
+  // Example: 5,4,1,1,-1|11,-4,-1,-1,1. Missing or 0 means no adjustment.
+  function parseDelta(value) {
+    const map = new Map();
+    if (!value || value === "0" || value === "null") return map;
+    value.split("|").forEach(function (part) {
+      const bits = part.split(",");
+      if (bits.length !== 5) return;
+      const no = parseNoToken(bits[0]);
+      if (no == null) return;
+      const nums = [];
+      for (let i = 1; i < 5; i++) {
+        if (!/^-?\d+$/.test(bits[i])) return;
+        nums.push(Number(bits[i]));
+      }
+      if (!nums[0] && !nums[1] && !nums[2] && !nums[3]) return;
+      map.set(no, { points: nums[0], first: nums[1], second: nums[2], third: nums[3] });
+    });
+    return map;
+  }
+
+  function encodeDelta(map) {
+    const parts = [];
+    CLASS_ROSTER.forEach(function (stu) {
+      const d = map.get(stu.no);
+      if (!d || (!d.points && !d.first && !d.second && !d.third)) return;
+      parts.push([stu.no, d.points, d.first, d.second, d.third].join(","));
+    });
+    return parts.length ? parts.join("|") : "0";
+  }
+
+  function withDelta(rawStats, deltaMap) {
+    const stats = rawStats.map(function (row) {
+      const d = deltaMap.get(row.stu.no) || { points: 0, first: 0, second: 0, third: 0 };
+      const rawPoints = row.rawPoints != null ? row.rawPoints : row.points;
+      const rawFirst = row.rawFirst != null ? row.rawFirst : row.first;
+      const rawSecond = row.rawSecond != null ? row.rawSecond : row.second;
+      const rawThird = row.rawThird != null ? row.rawThird : row.third;
+      return {
+        stu: row.stu,
+        rawPoints: rawPoints,
+        rawFirst: rawFirst,
+        rawSecond: rawSecond,
+        rawThird: rawThird,
+        points: rawPoints + d.points,
+        first: rawFirst + d.first,
+        second: rawSecond + d.second,
+        third: rawThird + d.third
+      };
+    });
+    return sortStats(stats);
+  }
+
+  function deltaAfterSwap(stats, deltaMap, noA, noB) {
+    const byNo = new Map(stats.map(function (row) { return [row.stu.no, row]; }));
+    const A = byNo.get(noA);
+    const B = byNo.get(noB);
+    const next = new Map();
+    deltaMap.forEach(function (d, no) { next.set(no, { points: d.points, first: d.first, second: d.second, third: d.third }); });
+    function put(no, displayOther, raw) {
+      const d = {
+        points: displayOther.points - raw.rawPoints,
+        first: displayOther.first - raw.rawFirst,
+        second: displayOther.second - raw.rawSecond,
+        third: displayOther.third - raw.rawThird
+      };
+      if (!d.points && !d.first && !d.second && !d.third) next.delete(no);
+      else next.set(no, d);
+    }
+    put(noA, B, A);
+    put(noB, A, B);
+    return next;
+  }
+
+  function swapQuestion(noA, noB) {
+    const A = BY_NO.get(noA);
+    const B = BY_NO.get(noB);
+    return "交換 " + A.no + " " + A.name + " 同 " + B.no + " " + B.name + " 嘅票數？";
   }
 
   async function cloudGet(key) {
@@ -672,6 +812,7 @@ tr.lead td { background: #eef5ef; }
   function paint(opts) {
     opts = opts || {};
     const y = window.scrollY;
+    clearDragVisual();
     view.textContent = "";
     view.setAttribute("data-screen", state.screen);
     teacherBtn.hidden = state.screen === "teacher" || state.screen === "teacherGate";
@@ -890,7 +1031,7 @@ tr.lead td { background: #eef5ef; }
       ]));
     } else if (state.confirm === "reset") {
       headBits.push(el("div", { class: "confirm", id: "confirmBox" }, [
-        el("p", { text: "確定清除全部選票？26 位同學都要重新投票。清除後不能還原。投票開關不會改變。" }),
+        el("p", { text: "確定清除全部選票？26 位同學都要重新投票。交換過的票數亦會一併還原。清除後不能還原。投票開關不會改變。" }),
         actions([
           elButtonDanger(),
           secondary("confirmNo", "取消", function () { state.confirm = null; paint({ focus: false }); })
@@ -953,6 +1094,11 @@ tr.lead td { background: #eef5ef; }
       class: "note",
       text: "第一選擇 3 分，第二選擇 2 分，第三選擇 1 分。同分時，先比第一選擇票數，再比第二選擇票數，最後比班號。"
     }));
+    section.appendChild(el("p", {
+      class: "note drag-hint",
+      id: "dragHint",
+      text: "按住並滑動一位學生到另一位，可交換票數"
+    }));
 
     const ranked = data.stats.filter(function (row) { return row.points > 0; });
     if (!ranked.length) {
@@ -1007,6 +1153,21 @@ tr.lead td { background: #eef5ef; }
     ]));
 
     section.appendChild(actions([secondary("backNames", "返回學生畫面", goNames)]));
+    if (state.confirm === "swap" && state.swapPair) {
+      section.appendChild(el("div", { class: "modal", id: "confirmBox" }, [
+        el("div", { class: "confirm", role: "dialog", "aria-modal": "true" }, [
+          el("p", { id: "swapQuestion", text: swapQuestion(state.swapPair.a, state.swapPair.b) }),
+          actions([
+            primary("confirmYes", "確定交換", confirmSwap),
+            secondary("confirmNo", "取消", function () {
+              state.confirm = null;
+              state.swapPair = null;
+              paint({ focus: false });
+            })
+          ])
+        ])
+      ]));
+    }
     view.appendChild(section);
   }
 
@@ -1223,13 +1384,13 @@ tr.lead td { background: #eef5ef; }
   function startPoll() {
     stopPoll();
     state.pollId = setInterval(function () {
-      if (state.screen === "teacher" && state.teacherAuthed && !state.confirm && !state.busy && !state.loading) {
+      if (state.screen === "teacher" && state.teacherAuthed && !state.confirm && !state.busy && !state.loading && !state.dragging) {
         loadResults({ silent: true });
       }
     }, 10000);
   }
 
-  function buildResults(rows) {
+  function buildResults(rows, deltaMap) {
     const voted = [];
     const missing = [];
     const invalid = [];
@@ -1255,7 +1416,7 @@ tr.lead td { background: #eef5ef; }
       ballots.push({ voter: stu, choices: parsed.choices });
     });
     return {
-      stats: tally(ballots),
+      stats: withDelta(tally(ballots), deltaMap || state.delta || new Map()),
       voted: voted,
       missing: missing,
       invalid: invalid,
@@ -1271,6 +1432,7 @@ tr.lead td { background: #eef5ef; }
     state.loading = true;
     if (!opts.silent && !state.results) paint({ focus: false });
     const openRes = await cloudGet(OPEN_KEY);
+    const deltaRes = await cloudGet(DELTA_KEY);
     const rows = await mapPool(CLASS_ROSTER, 3, async function (stu) {
       const res = await cloudGet(ballotKey(stu.no));
       return { stu: stu, res: res };
@@ -1285,9 +1447,15 @@ tr.lead td { background: #eef5ef; }
     } else if (!opts.silent) {
       state.notice = "投票開關暫時未能讀取";
     }
-    state.results = buildResults(rows);
+    if (deltaRes.ok) state.delta = parseDelta(deltaRes.value);
+    else if (!opts.silent) state.notice = "交換紀錄暫時未能讀取，請重新整理。";
+    state.results = buildResults(rows, state.delta);
     state.updatedAt = new Date();
     state.loading = false;
+    if (state.dragging) {
+      state.dragStale = true;
+      return;
+    }
     paint({ focus: false });
   }
 
@@ -1329,14 +1497,187 @@ tr.lead td { background: #eef5ef; }
       const ok = await cloudWrite(ballotKey(stu.no), "0");
       return { no: stu.no, ok: ok };
     });
+    const deltaOk = await cloudWrite(DELTA_KEY, "0");
+    let deltaCleared = false;
+    if (deltaOk) {
+      const again = await cloudGet(DELTA_KEY);
+      deltaCleared = !!(again.ok && (again.value === "0" || again.value === ""));
+    }
     state.busy = false;
     state.screen = "teacher";
     const failed = results.filter(function (row) { return !row.ok; }).map(function (row) { return row.no; });
-    state.notice = failed.length ? ("未能清除班號：" + failed.join("、") + "。請再試一次。") : "已清除全部選票";
+    if (deltaCleared) state.delta = new Map();
+    if (failed.length) state.notice = "未能清除班號：" + failed.join("、") + "。請再試一次。";
+    else if (!deltaCleared) state.notice = "選票已清除，但交換紀錄未能還原。請再試一次。";
+    else state.notice = "已清除全部選票";
     state.results = null;
     paint({ focus: false });
     loadResults();
   }
+
+  async function confirmSwap() {
+    if (!state.swapPair || state.busy || !state.results) return;
+    const noA = state.swapPair.a;
+    const noB = state.swapPair.b;
+    if (noA === noB) return;
+    const nextDelta = deltaAfterSwap(state.results.stats, state.delta, noA, noB);
+    const encoded = encodeDelta(nextDelta);
+    state.confirm = null;
+    state.swapPair = null;
+    state.busy = true;
+    state.screen = "busy";
+    state.busyText = "正在交換…";
+    paint({ scroll: false });
+    const wrote = await cloudWrite(DELTA_KEY, encoded);
+    let verified = false;
+    if (wrote) {
+      const again = await cloudGet(DELTA_KEY);
+      verified = !!(again.ok && again.value === encoded);
+    }
+    state.busy = false;
+    state.screen = "teacher";
+    if (!verified) {
+      state.notice = "未能交換，請再試一次。";
+      paint({ focus: false });
+      return;
+    }
+    state.delta = nextDelta;
+    state.results.stats = withDelta(state.results.stats, nextDelta);
+    state.notice = "已交換票數";
+    state.updatedAt = new Date();
+    paint({ focus: false });
+  }
+
+  const drag = {
+    pointerId: null,
+    sourceNo: null,
+    sourceRow: null,
+    timer: null,
+    startX: 0,
+    startY: 0,
+    pointerType: ""
+  };
+
+  function clearDragVisual() {
+    if (drag.timer) {
+      clearTimeout(drag.timer);
+      drag.timer = null;
+    }
+    const ghost = document.getElementById("dragGhost");
+    if (ghost) ghost.remove();
+    document.body.classList.remove("is-dragging");
+    document.querySelectorAll("tr.is-dragging, tr.drop-target, tr.holding").forEach(function (row) {
+      row.classList.remove("is-dragging", "drop-target", "holding");
+    });
+    drag.pointerId = null;
+    drag.sourceNo = null;
+    drag.sourceRow = null;
+    state.dragging = false;
+  }
+
+  function moveGhost(x, y) {
+    const ghost = document.getElementById("dragGhost");
+    if (!ghost) return;
+    ghost.style.left = x + "px";
+    ghost.style.top = y + "px";
+  }
+
+  function dropTargetAt(x, y, sourceNo) {
+    document.querySelectorAll("tr.drop-target").forEach(function (row) { row.classList.remove("drop-target"); });
+    const hit = document.elementFromPoint(x, y);
+    const tr = hit && hit.closest ? hit.closest("#rankTable tbody tr[data-no]") : null;
+    if (!tr || tr.dataset.no === String(sourceNo)) return null;
+    tr.classList.add("drop-target");
+    return tr.dataset.no;
+  }
+
+  function beginDrag(x, y) {
+    const row = drag.sourceRow;
+    if (!row || !row.isConnected || state.dragging) return;
+    state.dragging = true;
+    row.classList.remove("holding");
+    row.classList.add("is-dragging");
+    try { row.setPointerCapture(drag.pointerId); } catch (e) {}
+    const ghost = document.createElement("div");
+    ghost.id = "dragGhost";
+    ghost.className = "drag-ghost";
+    const who = row.querySelector(".who");
+    ghost.textContent = row.dataset.no + " " + (who ? who.textContent : "") + " · " + row.dataset.points + " 分";
+    document.body.appendChild(ghost);
+    document.body.classList.add("is-dragging");
+    moveGhost(x, y);
+    dropTargetAt(x, y, drag.sourceNo);
+  }
+
+  function onPointerDown(e) {
+    if (state.screen !== "teacher" || state.confirm || state.busy || state.dragging || drag.pointerId != null) return;
+    if (e.button != null && e.button !== 0) return;
+    const tr = e.target && e.target.closest ? e.target.closest("#rankTable tbody tr[data-no]") : null;
+    if (!tr) return;
+    drag.pointerId = e.pointerId;
+    drag.sourceNo = tr.dataset.no;
+    drag.sourceRow = tr;
+    drag.startX = e.clientX;
+    drag.startY = e.clientY;
+    drag.pointerType = e.pointerType || "mouse";
+    tr.classList.add("holding");
+    const delay = drag.pointerType === "mouse" ? 90 : 280;
+    drag.timer = setTimeout(function () { beginDrag(drag.startX, drag.startY); }, delay);
+  }
+
+  function onPointerMove(e) {
+    if (drag.pointerId == null || e.pointerId !== drag.pointerId) return;
+    const dist = Math.hypot(e.clientX - drag.startX, e.clientY - drag.startY);
+    if (!state.dragging) {
+      if (drag.pointerType === "mouse" && dist > 6) {
+        if (drag.timer) { clearTimeout(drag.timer); drag.timer = null; }
+        beginDrag(e.clientX, e.clientY);
+      } else if (dist > 14) {
+        if (drag.sourceRow) drag.sourceRow.classList.remove("holding");
+        if (drag.timer) { clearTimeout(drag.timer); drag.timer = null; }
+        drag.pointerId = null;
+        drag.sourceNo = null;
+        drag.sourceRow = null;
+        return;
+      } else {
+        return;
+      }
+    }
+    if (e.cancelable) e.preventDefault();
+    moveGhost(e.clientX, e.clientY);
+    dropTargetAt(e.clientX, e.clientY, drag.sourceNo);
+  }
+
+  function onPointerUp(e) {
+    if (drag.pointerId == null || (e && e.pointerId != null && e.pointerId !== drag.pointerId)) return;
+    const wasDragging = state.dragging;
+    const sourceNo = drag.sourceNo;
+    let targetNo = null;
+    if (wasDragging && e && typeof e.clientX === "number") targetNo = dropTargetAt(e.clientX, e.clientY, sourceNo);
+    const stale = state.dragStale;
+    clearDragVisual();
+    if (wasDragging && targetNo && String(targetNo) !== String(sourceNo)) {
+      state.swapPair = { a: Number(sourceNo), b: Number(targetNo) };
+      state.confirm = "swap";
+      state.dragStale = false;
+      paint({ focus: false });
+      const btn = document.getElementById("confirmYes");
+      if (btn) btn.focus();
+      return;
+    }
+    if (stale) {
+      state.dragStale = false;
+      paint({ focus: false });
+    }
+  }
+
+  document.addEventListener("pointerdown", onPointerDown);
+  document.addEventListener("pointermove", onPointerMove, { passive: false });
+  document.addEventListener("pointerup", onPointerUp);
+  document.addEventListener("pointercancel", onPointerUp);
+  document.addEventListener("contextmenu", function (e) {
+    if (e.target && e.target.closest && e.target.closest("#rankTable")) e.preventDefault();
+  });
 
   teacherBtn.addEventListener("click", onTeacher);
   paint({ scroll: true });
