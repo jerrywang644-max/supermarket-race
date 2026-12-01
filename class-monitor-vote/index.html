@@ -1,0 +1,1347 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<!-- cache-bust ?v=1 -->
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#f3efe6">
+<link rel="icon" href="data:,">
+<title>選班長</title>
+<style>
+:root {
+  color-scheme: light;
+  --paper: #f3efe6;
+  --ink: #1c1915;
+  --muted: #5c564c;
+  --line: #ddd4c6;
+  --card: #fffdf8;
+  --accent: #234237;
+  --accent-soft: #e6f0ea;
+  --warn: #7a3e2e;
+  --warn-bg: #f8efe8;
+  --ok: #1f6b45;
+  --ok-bg: #e5f2ea;
+  --shadow: 0 1px 0 rgba(28, 25, 21, .04);
+}
+* { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+body {
+  margin: 0;
+  min-height: 100%;
+  background: var(--paper);
+  color: var(--ink);
+  font-family: "PingFang HK", "PingFang TC", "Noto Sans TC", "Noto Sans CJK TC", "Microsoft JhengHei", "Heiti TC", "WenQuanYi Micro Hei", "Droid Sans Fallback", sans-serif;
+  font-size: 18px;
+  line-height: 1.45;
+}
+button, input { font: inherit; color: inherit; }
+button {
+  cursor: pointer;
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: transparent;
+}
+button:focus-visible, input:focus-visible {
+  outline: 3px solid #1d4e89;
+  outline-offset: 2px;
+}
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+main {
+  max-width: 1080px;
+  margin: 0 auto;
+  padding: 22px 16px 32px;
+}
+.top h1 {
+  margin: 0;
+  font-size: clamp(2rem, 4.6vw, 3.2rem);
+  font-weight: 800;
+  letter-spacing: .04em;
+  line-height: 1.15;
+}
+.top h1::after {
+  content: "";
+  display: block;
+  width: 3.2rem;
+  height: 4px;
+  margin-top: 10px;
+  background: var(--accent);
+  border-radius: 99px;
+}
+h2 {
+  margin: 18px 0 6px;
+  font-size: clamp(1.45rem, 3vw, 2rem);
+  line-height: 1.25;
+  font-weight: 800;
+}
+h3 {
+  margin: 22px 0 8px;
+  font-size: 1.15rem;
+}
+.help, .note {
+  margin: 0 0 12px;
+  color: var(--muted);
+  font-size: 1rem;
+}
+.you {
+  margin: 0 0 10px;
+  font-weight: 700;
+}
+.banner {
+  margin: 0 0 14px;
+  padding: 12px 14px;
+  background: var(--warn-bg);
+  color: var(--warn);
+  border-radius: 14px;
+  font-weight: 800;
+}
+.name-grid {
+  list-style: none;
+  padding: 0;
+  margin: 12px 0 0;
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(168px, 1fr));
+  gap: 10px;
+}
+.name-grid li { min-width: 0; }
+.person {
+  width: 100%;
+  min-height: 76px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  text-align: left;
+  padding: 10px 12px;
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  box-shadow: var(--shadow);
+}
+.person .num {
+  flex: none;
+  width: 2.5rem;
+  height: 2.5rem;
+  border-radius: 12px;
+  display: grid;
+  place-items: center;
+  background: var(--accent);
+  color: #fff;
+  font-weight: 800;
+  font-size: 1.05rem;
+}
+.person .nm {
+  font-size: clamp(1.35rem, 2.2vw, 1.7rem);
+  font-weight: 800;
+  letter-spacing: .06em;
+}
+.person:hover { border-color: #b7c4ba; }
+.person:active { background: var(--accent-soft); }
+.person:disabled {
+  opacity: 1;
+  background: var(--accent-soft);
+  border-color: var(--accent);
+  color: var(--ink);
+  -webkit-text-fill-color: var(--ink);
+  cursor: default;
+}
+.person .nm { display: flex; flex-direction: column; align-items: flex-start; }
+.person .tag {
+  display: block;
+  margin-top: 2px;
+  color: var(--accent);
+  font-size: .85rem;
+  font-weight: 700;
+  letter-spacing: 0;
+}
+.sticky-head {
+  position: sticky;
+  top: 0;
+  z-index: 3;
+  background: var(--paper);
+  padding: 4px 0 10px;
+  margin-bottom: 8px;
+  border-bottom: 1px solid transparent;
+}
+.slots {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 8px;
+  margin-top: 10px;
+}
+.slot {
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  min-height: 86px;
+  padding: 10px 10px 12px;
+}
+.slot.now {
+  border-color: var(--accent);
+  box-shadow: inset 0 0 0 1px var(--accent);
+}
+.slot .k {
+  display: block;
+  color: var(--muted);
+  font-size: .92rem;
+  font-weight: 800;
+}
+.slot .v {
+  display: block;
+  margin-top: 6px;
+  font-size: clamp(1.15rem, 2vw, 1.45rem);
+  font-weight: 800;
+  letter-spacing: .04em;
+  line-height: 1.25;
+}
+.slot .v.empty {
+  color: #8a8478;
+  font-size: 1.05rem;
+  font-weight: 700;
+  letter-spacing: 0;
+}
+.slot .sn {
+  display: inline-block;
+  margin-right: 6px;
+  color: var(--muted);
+  font-size: .95rem;
+  font-weight: 800;
+}
+.panel { max-width: 760px; }
+.receipt {
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: 18px;
+  padding: 4px 16px;
+  margin: 12px 0 4px;
+}
+.receipt .row {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 12px;
+  padding: 14px 0;
+  border-bottom: 1px solid var(--line);
+}
+.receipt .row:last-child { border-bottom: 0; }
+.receipt .k { color: var(--muted); font-weight: 800; }
+.receipt .v { font-size: 1.35rem; font-weight: 800; letter-spacing: .04em; text-align: right; }
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 18px;
+}
+.btn {
+  min-height: 56px;
+  padding: 12px 18px;
+  border-radius: 14px;
+  font-weight: 800;
+  font-size: 1.12rem;
+}
+.btn-primary {
+  flex: 1 1 200px;
+  background: var(--accent);
+  color: #fff;
+  border: none;
+}
+.btn-primary:disabled { opacity: .55; }
+.btn-secondary {
+  flex: 1 1 150px;
+  background: transparent;
+  border: 1px solid #c9c0b2;
+}
+.btn-quiet {
+  background: transparent;
+  border: 1px solid var(--line);
+  color: var(--warn);
+}
+.btn-small {
+  min-height: 48px;
+  padding: 8px 14px;
+  font-size: 1rem;
+  flex: 0 1 auto;
+}
+.teacher-link[hidden] { display: none; }
+.teacher-link {
+  display: block;
+  margin: 22px 0 0 auto;
+  min-height: 44px;
+  padding: 8px 2px;
+  border: none;
+  background: transparent;
+  color: #5c574f;
+  font-size: .98rem;
+  font-weight: 700;
+}
+.field {
+  display: block;
+  margin: 14px 0;
+}
+.field span {
+  display: block;
+  font-weight: 800;
+  margin-bottom: 6px;
+}
+input[type="password"] {
+  width: 100%;
+  max-width: 420px;
+  min-height: 56px;
+  padding: 10px 14px;
+  border-radius: 14px;
+  border: 1px solid #c9c0b2;
+  background: #fff;
+  font-size: 1.15rem;
+}
+.form-error {
+  margin: 8px 0 0;
+  color: var(--warn);
+  font-weight: 800;
+}
+.status-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+  margin: 8px 0 4px;
+}
+.pill {
+  display: inline-flex;
+  align-items: center;
+  min-height: 40px;
+  padding: 6px 12px;
+  border-radius: 999px;
+  font-weight: 800;
+}
+.pill.open { background: var(--ok-bg); color: var(--ok); }
+.pill.closed { background: var(--warn-bg); color: var(--warn); }
+.turnout-num {
+  margin: 8px 0 0;
+  font-size: clamp(1.8rem, 4vw, 2.6rem);
+  font-weight: 800;
+  letter-spacing: .02em;
+  font-variant-numeric: tabular-nums;
+}
+.turnout-num span {
+  font-size: 1rem;
+  font-weight: 700;
+  color: var(--muted);
+  letter-spacing: 0;
+}
+.notice {
+  margin: 10px 0;
+  font-weight: 800;
+}
+.confirm {
+  margin: 12px 0;
+  padding: 14px;
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: 16px;
+}
+.confirm p { margin: 0 0 10px; font-weight: 700; }
+.table-wrap { overflow-x: auto; margin-top: 8px; }
+table {
+  width: 100%;
+  border-collapse: collapse;
+  background: var(--card);
+  border-radius: 16px;
+  overflow: hidden;
+}
+th, td {
+  padding: 12px 10px;
+  text-align: left;
+  border-bottom: 1px solid var(--line);
+  vertical-align: middle;
+}
+th {
+  color: var(--muted);
+  font-size: .92rem;
+  font-weight: 800;
+  white-space: nowrap;
+}
+td.num, th.num { text-align: right; font-variant-numeric: tabular-nums; }
+td.who { font-weight: 800; font-size: 1.2rem; letter-spacing: .04em; white-space: nowrap; }
+td.pts { font-weight: 800; font-size: 1.35rem; }
+tr.lead td { background: #eef5ef; }
+.split {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 16px;
+}
+.chips { display: flex; flex-wrap: wrap; gap: 8px; margin: 0; padding: 0; list-style: none; }
+.chip {
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  padding: 6px 12px;
+  font-weight: 800;
+}
+.chip .n { color: var(--muted); margin-right: 6px; font-variant-numeric: tabular-nums; }
+.chip.voted { border-color: #b7d4c4; background: #f3faf6; }
+.warn-note { color: var(--warn); font-weight: 800; }
+.noscript {
+  max-width: 720px;
+  margin: 24px auto;
+  padding: 0 16px;
+  font-weight: 800;
+}
+@media (max-width: 720px) {
+  .split { grid-template-columns: 1fr; }
+  .name-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .receipt .row { flex-direction: column; align-items: flex-start; }
+  .receipt .v { text-align: left; }
+}
+@media (max-width: 380px) {
+  .person .nm { font-size: 1.25rem; letter-spacing: .02em; }
+  .slot .k { font-size: .8rem; }
+}
+@media (min-width: 1100px) {
+  main { padding-left: 24px; padding-right: 24px; }
+  .name-grid { gap: 12px; }
+}
+</style>
+</head>
+<body>
+<main id="app">
+  <header class="top">
+    <h1>選班長</h1>
+  </header>
+  <div id="view"></div>
+  <button type="button" class="teacher-link" id="teacherBtn">老師</button>
+</main>
+<div id="live" class="sr-only" aria-live="polite"></div>
+<noscript><p class="noscript">請開啟 JavaScript 以投票。</p></noscript>
+<script>
+(function () {
+  "use strict";
+
+  // Roster copied from the 中文班 games. Mr.Wang (27) is not a voter or a candidate.
+  const CLASS_ROSTER = [
+    {name:"陳楷荃", no:1},{name:"陳泳錡", no:2},{name:"戚敬恒", no:3},{name:"方舒瑩", no:4},
+    {name:"關梓燊", no:5},{name:"黎梓忻", no:6},{name:"林穎瑤", no:7},{name:"劉純欣", no:8},
+    {name:"劉子軒", no:9},{name:"廖安迪", no:10},{name:"馬珽軒", no:11},{name:"馬婉婷", no:12},
+    {name:"莫偉鴻", no:13},{name:"潘芷琪", no:14},{name:"覃梓洋", no:15},{name:"蘇珀瑩", no:16},
+    {name:"譚安潼", no:17},{name:"黃致博", no:18},{name:"黃柏霖", no:19},{name:"肖安琪", no:20},
+    {name:"謝致鉉", no:21},{name:"陽鎧桐", no:22},{name:"楊諾喬", no:23},{name:"邱宏力", no:24},
+    {name:"葉裕柔", no:25},{name:"余子恒", no:26}
+  ];
+
+  const CLOUD_BASE = "https://keyvalue.immanuel.co/api/KeyVal";
+  const CLOUD_APP = "9qeew60c";
+  const TEACHER_PW = "teacher";
+  const OPEN_KEY = "bzopen";
+  const RANK_LABEL = ["第一選擇", "第二選擇", "第三選擇"];
+  const RANK_POINTS = [3, 2, 1];
+
+  // Ballots are stored as "1-<班號>|2-<班號>|3-<班號>", for example 1-7|2-11|3-26.
+  // The KeyVal path rejects ":" and replaces Chinese characters with "?",
+  // so names stay on this page and the key stores class numbers.
+  if (CLASS_ROSTER.length !== 26 || CLASS_ROSTER.some(function (s) { return s.no === 27 || s.name === "Mr.Wang"; })) {
+    throw new Error("class roster must be the 26 students");
+  }
+  const BY_NO = new Map(CLASS_ROSTER.map(function (stu) { return [stu.no, stu]; }));
+
+  const view = document.getElementById("view");
+  const teacherBtn = document.getElementById("teacherBtn");
+  const live = document.getElementById("live");
+
+  const state = {
+    screen: "names",
+    voter: null,
+    choices: [null, null, null],
+    step: 0,
+    doneChoices: null,
+    open: true,
+    openKnown: false,
+    teacherAuthed: false,
+    gateError: "",
+    results: null,
+    loading: false,
+    loadGen: 0,
+    busy: false,
+    busyText: "",
+    errorText: "",
+    retry: null,
+    confirm: null,
+    notice: "",
+    updatedAt: null,
+    pollId: null
+  };
+
+  function ballotKey(no) { return "bz" + no; }
+
+  function sleep(ms) { return new Promise(function (resolve) { setTimeout(resolve, ms); }); }
+
+  function unwrapCloud(rawText) {
+    let s = rawText;
+    try { s = JSON.parse(rawText); } catch (e) { s = rawText; }
+    if (typeof s !== "string") {
+      if (s == null) return "";
+      s = String(s);
+    }
+    s = s.trim();
+    if ((s.charAt(0) === '"' && s.charAt(s.length - 1) === '"') ||
+        (s.charAt(0) === "'" && s.charAt(s.length - 1) === "'")) {
+      try { s = JSON.parse(s); } catch (e) { s = s.slice(1, -1); }
+    }
+    return String(s).trim();
+  }
+
+  function hasVote(value) {
+    return !!value && value !== "0" && value !== "null";
+  }
+
+  function votingIsOpen(value) {
+    return value !== "0";
+  }
+
+  function parseNoToken(token) {
+    if (!/^(?:[1-9]|1\d|2[0-6])$/.test(token)) return null;
+    const no = Number(token);
+    return BY_NO.has(no) ? no : null;
+  }
+
+  function parseBallot(value, voterNo) {
+    if (!hasVote(value)) return { state: "empty" };
+    const match = /^1-(\d+)\|2-(\d+)\|3-(\d+)$/.exec(value);
+    if (!match) return { state: "invalid" };
+    const nos = [parseNoToken(match[1]), parseNoToken(match[2]), parseNoToken(match[3])];
+    if (nos.some(function (no) { return no == null; })) return { state: "invalid" };
+    if (new Set(nos).size !== 3) return { state: "invalid" };
+    if (voterNo && nos.indexOf(voterNo) !== -1) return { state: "invalid" };
+    return {
+      state: "ok",
+      choices: nos.map(function (no) { return BY_NO.get(no); })
+    };
+  }
+
+  function encodeBallot(choices) {
+    return choices.map(function (stu, i) { return (i + 1) + "-" + stu.no; }).join("|");
+  }
+
+  function tally(ballots) {
+    const stats = CLASS_ROSTER.map(function (stu) {
+      return { stu: stu, points: 0, first: 0, second: 0, third: 0 };
+    });
+    const byNo = new Map(stats.map(function (row) { return [row.stu.no, row]; }));
+    ballots.forEach(function (ballot) {
+      ballot.choices.forEach(function (stu, i) {
+        const row = byNo.get(stu.no);
+        row.points += RANK_POINTS[i];
+        if (i === 0) row.first += 1;
+        else if (i === 1) row.second += 1;
+        else row.third += 1;
+      });
+    });
+    stats.sort(function (a, b) {
+      if (b.points !== a.points) return b.points - a.points;
+      if (b.first !== a.first) return b.first - a.first;
+      if (b.second !== a.second) return b.second - a.second;
+      return a.stu.no - b.stu.no;
+    });
+    return stats;
+  }
+
+  async function cloudGet(key) {
+    const url = CLOUD_BASE + "/GetValue/" + CLOUD_APP + "/" + key;
+    let lastErr = null;
+    for (let attempt = 0; attempt < 5; attempt++) {
+      try {
+        const res = await fetch(url, { method: "GET", cache: "no-store" });
+        if (res.status === 503 || res.status === 429) {
+          lastErr = new Error("GET " + res.status);
+          await sleep(220 + attempt * 280 + Math.floor(Math.random() * 140));
+          continue;
+        }
+        if (!res.ok) throw new Error("GET " + res.status);
+        const txt = await res.text();
+        if (txt.indexOf("<html") !== -1 || txt.indexOf("<HTML") !== -1) throw new Error("GET html");
+        return { ok: true, value: unwrapCloud(txt) };
+      } catch (e) {
+        lastErr = e;
+        await sleep(220 + attempt * 280);
+      }
+    }
+    return { ok: false, error: lastErr };
+  }
+
+  async function cloudWrite(key, value) {
+    const url = CLOUD_BASE + "/UpdateValue/" + CLOUD_APP + "/" + key + "/" + encodeURIComponent(value);
+    for (let attempt = 0; attempt < 5; attempt++) {
+      try {
+        const res = await fetch(url, { method: "POST", body: "" });
+        if (res.status === 503 || res.status === 429) {
+          await sleep(260 + attempt * 320 + Math.floor(Math.random() * 140));
+          continue;
+        }
+        if (!res.ok) throw new Error("POST " + res.status);
+        const txt = await res.text();
+        if (txt.indexOf("<html") !== -1 || txt.indexOf("<HTML") !== -1) throw new Error("POST html");
+        return true;
+      } catch (e) {
+        await sleep(260 + attempt * 320);
+      }
+    }
+    return false;
+  }
+
+  async function mapPool(items, limit, fn) {
+    const out = new Array(items.length);
+    let i = 0;
+    async function worker() {
+      while (i < items.length) {
+        const idx = i++;
+        out[idx] = await fn(items[idx], idx);
+      }
+    }
+    const n = Math.max(1, Math.min(limit, items.length));
+    await Promise.all(Array.from({ length: n }, function () { return worker(); }));
+    return out;
+  }
+
+  function el(tag, attrs, kids) {
+    const node = document.createElement(tag);
+    if (attrs) {
+      Object.keys(attrs).forEach(function (key) {
+        const value = attrs[key];
+        if (value == null || value === false) return;
+        if (key === "class") node.className = value;
+        else if (key === "text") node.textContent = value;
+        else if (key === "disabled") node.disabled = true;
+        else node.setAttribute(key, value === true ? "" : String(value));
+      });
+    }
+    (kids || []).forEach(function (kid) {
+      if (kid == null) return;
+      node.appendChild(typeof kid === "string" ? document.createTextNode(kid) : kid);
+    });
+    return node;
+  }
+
+  function personButton(stu, opts) {
+    opts = opts || {};
+    const name = el("span", { class: "nm", text: stu.name });
+    const bits = [el("span", { class: "num", text: String(stu.no) }), name];
+    if (opts.tag) name.appendChild(el("span", { class: "tag", text: opts.tag }));
+    const btn = el("button", {
+      type: "button",
+      class: "person",
+      "data-no": String(stu.no),
+      "aria-label": opts.tag ? (stu.no + " " + stu.name + "，" + opts.tag) : (stu.no + " " + stu.name),
+      disabled: !!opts.disabled
+    }, bits);
+    return btn;
+  }
+
+  function actions(buttons) {
+    return el("div", { class: "actions" }, buttons);
+  }
+
+  function primary(id, text, onClick) {
+    const btn = el("button", { type: "button", class: "btn btn-primary", id: id, text: text });
+    btn.addEventListener("click", onClick);
+    return btn;
+  }
+
+  function secondary(id, text, onClick, extraClass) {
+    const btn = el("button", {
+      type: "button",
+      class: "btn btn-secondary" + (extraClass ? " " + extraClass : ""),
+      id: id,
+      text: text
+    });
+    btn.addEventListener("click", onClick);
+    return btn;
+  }
+
+  function choiceLine(index, stu) {
+    return el("div", { class: "row" }, [
+      el("span", { class: "k", text: RANK_LABEL[index] }),
+      el("span", { class: "v", text: stu.name + "（" + stu.no + "）" })
+    ]);
+  }
+
+  function paint(opts) {
+    opts = opts || {};
+    const y = window.scrollY;
+    view.textContent = "";
+    view.setAttribute("data-screen", state.screen);
+    teacherBtn.hidden = state.screen === "teacher" || state.screen === "teacherGate";
+    teacherBtn.disabled = !!state.busy;
+    document.title = state.screen === "teacher" ? "選班長 · 結果" : "選班長";
+
+    if (state.screen === "names") renderNames();
+    else if (state.screen === "pick") renderPick();
+    else if (state.screen === "review") renderReview();
+    else if (state.screen === "done") renderDone();
+    else if (state.screen === "closed") renderClosed();
+    else if (state.screen === "error") renderError();
+    else if (state.screen === "busy") renderBusy();
+    else if (state.screen === "teacherGate") renderGate();
+    else if (state.screen === "teacher") renderTeacher();
+
+    const heading = view.querySelector("h2");
+    if (live && heading) live.textContent = heading.textContent;
+    if (state.screen === "teacherGate") {
+      const input = document.getElementById("teacherPassword");
+      if (input) input.focus();
+    } else if (opts.focus !== false && heading) {
+      heading.tabIndex = -1;
+      heading.focus();
+    }
+    if (opts.scroll) window.scrollTo(0, 0);
+    else window.scrollTo(0, y);
+  }
+
+  function renderNames() {
+    const block = el("section", {}, [
+      el("h2", { text: "請點選你的姓名" }),
+      el("p", { class: "help", text: "每位同學選三位不同的人，不能選自己。提交後不能更改。" })
+    ]);
+    if (state.openKnown && !state.open) {
+      block.appendChild(el("p", { class: "banner", id: "bannerClosed", text: "投票已結束" }));
+    }
+    const list = el("ul", { class: "name-grid" });
+    CLASS_ROSTER.forEach(function (stu) {
+      const btn = personButton(stu);
+      btn.addEventListener("click", function () { onPickName(stu); });
+      list.appendChild(el("li", {}, [btn]));
+    });
+    block.appendChild(list);
+    view.appendChild(block);
+  }
+
+  function renderSlots() {
+    const slots = el("div", { class: "slots" });
+    for (let i = 0; i < 3; i++) {
+      const chosen = state.choices[i];
+      const current = state.screen === "pick" && state.step === i;
+      const value = chosen
+        ? el("span", { class: "v" }, [
+            el("span", { class: "sn", text: String(chosen.no) }),
+            document.createTextNode(chosen.name)
+          ])
+        : el("span", { class: "v empty", text: current ? "請選擇" : "—" });
+      const slot = el("div", { class: current ? "slot now" : "slot" }, [
+        el("span", { class: "k", text: RANK_LABEL[i] }),
+        value
+      ]);
+      if (current) slot.setAttribute("aria-current", "step");
+      slots.appendChild(slot);
+    }
+    return slots;
+  }
+
+  function renderPick() {
+    const voter = state.voter;
+    const head = el("div", { class: "sticky-head" }, [
+      el("h2", { text: "請選" + RANK_LABEL[state.step] }),
+      el("p", { class: "you", text: "你是 " + voter.no + " " + voter.name }),
+      renderSlots()
+    ]);
+    const list = el("ul", { class: "name-grid" });
+    CLASS_ROSTER.forEach(function (stu) {
+      if (stu.no === voter.no) return;
+      const pickedAt = state.choices.findIndex(function (c) { return c && c.no === stu.no; });
+      const btn = personButton(stu, {
+        disabled: pickedAt !== -1,
+        tag: pickedAt === -1 ? "" : RANK_LABEL[pickedAt]
+      });
+      if (pickedAt === -1) btn.addEventListener("click", function () { pickCandidate(stu); });
+      list.appendChild(el("li", {}, [btn]));
+    });
+    const buttons = [];
+    if (state.step > 0) buttons.push(secondary("stepBack", "上一步", stepBack));
+    buttons.push(secondary("backNames", "返回姓名", goNames));
+    view.appendChild(el("section", {}, [head, list, actions(buttons)]));
+  }
+
+  function renderReview() {
+    const voter = state.voter;
+    const rows = state.choices.map(function (stu, i) { return choiceLine(i, stu); });
+    view.appendChild(el("section", { class: "panel" }, [
+      el("h2", { text: "請確認你的選擇" }),
+      el("p", { class: "you", text: "你是 " + voter.no + " " + voter.name + "。提交後不能更改。" }),
+      el("div", { class: "receipt" }, rows),
+      actions([
+        primary("submitBallot", "提交", submitBallot),
+        secondary("revise", "返回修改", reviseLast)
+      ])
+    ]));
+  }
+
+  function renderDone() {
+    const voter = state.voter;
+    const kids = [
+      el("h2", { text: "已提交" }),
+      el("p", { class: "you", text: voter.no + " " + voter.name })
+    ];
+    if (state.doneChoices && state.doneChoices.length === 3) {
+      kids.push(el("div", { class: "receipt", id: "ownBallot" }, state.doneChoices.map(function (stu, i) {
+        return choiceLine(i, stu);
+      })));
+    } else {
+      kids.push(el("p", { class: "help", text: "你的選擇暫時未能顯示。" }));
+    }
+    kids.push(actions([primary("nextStudent", "下一位同學", goNames)]));
+    view.appendChild(el("section", { class: "panel" }, kids));
+  }
+
+  function renderClosed() {
+    view.appendChild(el("section", { class: "panel" }, [
+      el("h2", { text: "投票已結束" }),
+      el("p", { class: "help", text: "今次投票已經結束，未能再提交。" }),
+      actions([secondary("backNames", "返回", goNames)])
+    ]));
+  }
+
+  function renderError() {
+    const buttons = [];
+    if (state.retry) buttons.push(primary("retryBtn", "再試一次", state.retry));
+    buttons.push(secondary("backNames", "返回姓名", goNames));
+    view.appendChild(el("section", { class: "panel" }, [
+      el("h2", { text: "請再試一次" }),
+      el("p", { class: "help", text: state.errorText || "網絡暫時未能連線。" }),
+      actions(buttons)
+    ]));
+  }
+
+  function renderBusy() {
+    view.appendChild(el("section", { class: "panel" }, [
+      el("h2", { text: state.busyText || "正在讀取…" })
+    ]));
+  }
+
+  function renderGate() {
+    const input = el("input", {
+      id: "teacherPassword",
+      type: "password",
+      autocomplete: "off",
+      autocapitalize: "off",
+      spellcheck: "false",
+      maxlength: "32"
+    });
+    const form = el("form", { id: "teacherForm" }, [
+      el("h2", { text: "老師" }),
+      el("p", { class: "help", text: "請輸入密碼。" }),
+      el("label", { class: "field" }, [el("span", { text: "密碼" }), input]),
+      state.gateError ? el("p", { class: "form-error", id: "gateError", text: state.gateError }) : null,
+      actions([
+        primary("enterTeacher", "進入", function () { enterTeacher(input.value); }),
+        secondary("backNames", "返回", goNames)
+      ])
+    ]);
+    form.addEventListener("submit", function (event) {
+      event.preventDefault();
+      enterTeacher(input.value);
+    });
+    view.appendChild(el("section", { class: "panel" }, [form]));
+  }
+
+  function chipList(students, voted) {
+    const list = el("ul", { class: "chips" });
+    students.forEach(function (stu) {
+      list.appendChild(el("li", {}, [
+        el("span", { class: voted ? "chip voted" : "chip", "data-no": String(stu.no) }, [
+          el("span", { class: "n", text: String(stu.no) }),
+          document.createTextNode(stu.name)
+        ])
+      ]));
+    });
+    if (!students.length) {
+      list.appendChild(el("li", { class: "help", text: voted ? "尚未有人投票" : "全部已投票" }));
+    }
+    return list;
+  }
+
+  function renderTeacher() {
+    const openPill = el("span", {
+      class: state.open ? "pill open" : "pill closed",
+      id: "openState",
+      text: state.open ? "投票進行中" : "投票已結束"
+    });
+    const headBits = [
+      el("h2", { text: "結果" }),
+      el("div", { class: "status-row" }, [
+        openPill,
+        state.updatedAt ? el("span", {
+          class: "note",
+          text: "更新於 " + state.updatedAt.toLocaleTimeString("zh-HK", { hour: "2-digit", minute: "2-digit" })
+        }) : null
+      ])
+    ];
+    if (state.notice) headBits.push(el("p", { class: "notice", id: "teacherNotice", text: state.notice }));
+
+    if (state.confirm === "close") {
+      headBits.push(el("div", { class: "confirm", id: "confirmBox" }, [
+        el("p", { text: "確定結束投票？未投票的同學將不能再提交。" }),
+        actions([
+          primary("confirmYes", "確定結束", function () { setVotingOpen(false); }),
+          secondary("confirmNo", "取消", function () { state.confirm = null; paint({ focus: false }); })
+        ])
+      ]));
+    } else if (state.confirm === "reset") {
+      headBits.push(el("div", { class: "confirm", id: "confirmBox" }, [
+        el("p", { text: "確定清除全部選票？26 位同學都要重新投票。清除後不能還原。投票開關不會改變。" }),
+        actions([
+          elButtonDanger(),
+          secondary("confirmNo", "取消", function () { state.confirm = null; paint({ focus: false }); })
+        ])
+      ]));
+    } else {
+      const buttons = [];
+      if (state.open) {
+        buttons.push(secondary("btnToggleVote", "結束投票", function () {
+          state.confirm = "close";
+          paint({ focus: false });
+        }, "btn-small"));
+      } else {
+        buttons.push(secondary("btnToggleVote", "開放投票", function () { setVotingOpen(true); }, "btn-small"));
+      }
+      buttons.push(secondary("btnRefresh", "重新整理", function () { loadResults(); }, "btn-small"));
+      buttons.push(secondary("btnReset", "清除全部選票", function () {
+        state.confirm = "reset";
+        paint({ focus: false });
+      }, "btn-small btn-quiet"));
+      headBits.push(actions(buttons));
+    }
+
+    const section = el("section", {}, headBits);
+
+    if (state.loading && !state.results) {
+      section.appendChild(el("p", { class: "help", text: "正在讀取結果…" }));
+      section.appendChild(actions([secondary("backNames", "返回學生畫面", goNames)]));
+      view.appendChild(section);
+      return;
+    }
+    if (!state.results) {
+      section.appendChild(el("p", { class: "help", text: "暫時未能讀取，請再試一次。" }));
+      section.appendChild(actions([secondary("backNames", "返回學生畫面", goNames)]));
+      view.appendChild(section);
+      return;
+    }
+
+    const data = state.results;
+    const cast = data.voted.length + data.invalid.length;
+    section.appendChild(el("p", { class: "turnout-num", id: "votedCount" }, [
+      document.createTextNode(cast + " / " + CLASS_ROSTER.length),
+      el("span", { text: " 已投票" })
+    ]));
+    if (data.unknown.length) {
+      section.appendChild(el("p", {
+        class: "warn-note",
+        text: "有 " + data.unknown.length + " 位暫時未能讀取，請按重新整理。未讀到的同學不會當作未投票。"
+      }));
+    }
+    if (data.invalid.length) {
+      section.appendChild(el("p", {
+        class: "warn-note",
+        text: "有 " + data.invalid.length + " 張選票未能計算：" + data.invalid.map(function (s) { return s.no + " " + s.name; }).join("、")
+      }));
+    }
+
+    section.appendChild(el("h3", { text: "得票排名" }));
+    section.appendChild(el("p", {
+      class: "note",
+      text: "第一選擇 3 分，第二選擇 2 分，第三選擇 1 分。同分時，先比第一選擇票數，再比第二選擇票數，最後比班號。"
+    }));
+
+    const ranked = data.stats.filter(function (row) { return row.points > 0; });
+    if (!ranked.length) {
+      section.appendChild(el("p", { class: "help", id: "rankEmpty", text: "尚未有選票" }));
+    } else {
+      const body = el("tbody");
+      ranked.forEach(function (row, index) {
+        const tr = el("tr", { class: index === 0 ? "lead" : "" }, [
+          el("td", { class: "num", text: String(index + 1) }),
+          el("td", { class: "num", text: String(row.stu.no) }),
+          el("td", { class: "who", text: row.stu.name }),
+          el("td", { class: "num pts", text: String(row.points) }),
+          el("td", { class: "num", text: String(row.first) }),
+          el("td", { class: "num", text: String(row.second) }),
+          el("td", { class: "num", text: String(row.third) })
+        ]);
+        tr.dataset.no = String(row.stu.no);
+        tr.dataset.points = String(row.points);
+        tr.dataset.first = String(row.first);
+        tr.dataset.second = String(row.second);
+        tr.dataset.third = String(row.third);
+        body.appendChild(tr);
+      });
+      const table = el("table", { id: "rankTable" }, [
+        el("thead", {}, [
+          el("tr", {}, [
+            el("th", { class: "num", text: "名次" }),
+            el("th", { class: "num", text: "班號" }),
+            el("th", { text: "姓名" }),
+            el("th", { class: "num", text: "總分" }),
+            el("th", { class: "num", text: "第一選擇票數" }),
+            el("th", { class: "num", text: "第二選擇" }),
+            el("th", { class: "num", text: "第三選擇" })
+          ])
+        ]),
+        body
+      ]);
+      section.appendChild(el("div", { class: "table-wrap" }, [table]));
+    }
+
+    section.appendChild(el("h3", { text: "投票情況" }));
+    const votedAll = data.voted.concat(data.invalid).sort(function (a, b) { return a.no - b.no; });
+    section.appendChild(el("div", { class: "split" }, [
+      el("div", {}, [
+        el("h3", { text: "已投票" }),
+        chipList(votedAll, true)
+      ]),
+      el("div", {}, [
+        el("h3", { text: "未投票" }),
+        chipList(data.missing, false)
+      ])
+    ]));
+
+    section.appendChild(actions([secondary("backNames", "返回學生畫面", goNames)]));
+    view.appendChild(section);
+  }
+
+  function elButtonDanger() {
+    const btn = el("button", { type: "button", class: "btn btn-primary", id: "confirmYes", text: "確定清除" });
+    btn.addEventListener("click", resetAll);
+    return btn;
+  }
+
+  function showError(message, retry) {
+    state.busy = false;
+    state.screen = "error";
+    state.errorText = message;
+    state.retry = retry || null;
+    paint({ scroll: true });
+  }
+
+  function showDone(voter, choices) {
+    state.busy = false;
+    state.voter = voter;
+    state.doneChoices = choices;
+    state.screen = "done";
+    paint({ scroll: true });
+  }
+
+  function showClosed() {
+    state.busy = false;
+    state.screen = "closed";
+    paint({ scroll: true });
+  }
+
+  function goNames() {
+    stopPoll();
+    state.busy = false;
+    state.voter = null;
+    state.choices = [null, null, null];
+    state.step = 0;
+    state.doneChoices = null;
+    state.teacherAuthed = false;
+    state.confirm = null;
+    state.screen = "names";
+    paint({ scroll: true });
+    refreshOpen();
+  }
+
+  async function refreshOpen() {
+    const res = await cloudGet(OPEN_KEY);
+    if (!res.ok) return;
+    state.openKnown = true;
+    state.open = votingIsOpen(res.value);
+    if (state.screen === "names") paint({ focus: false });
+  }
+
+  async function onPickName(stu) {
+    if (state.busy || state.screen === "busy") return;
+    state.busy = true;
+    state.screen = "busy";
+    state.busyText = "正在讀取…";
+    paint({ scroll: true });
+    const cur = await cloudGet(ballotKey(stu.no));
+    const openRes = await cloudGet(OPEN_KEY);
+    state.busy = false;
+    if (!cur.ok) {
+      showError("網絡暫時未能連線，請再試一次。", function () { onPickName(stu); });
+      return;
+    }
+    if (openRes.ok) {
+      state.openKnown = true;
+      state.open = votingIsOpen(openRes.value);
+    }
+    if (hasVote(cur.value)) {
+      const parsed = parseBallot(cur.value, stu.no);
+      showDone(stu, parsed.state === "ok" ? parsed.choices : null);
+      return;
+    }
+    if (state.openKnown && !state.open) {
+      showClosed();
+      return;
+    }
+    state.voter = stu;
+    state.choices = [null, null, null];
+    state.step = 0;
+    state.screen = "pick";
+    paint({ scroll: true });
+  }
+
+  function pickCandidate(stu) {
+    if (state.busy || state.screen !== "pick" || !state.voter) return;
+    if (stu.no === state.voter.no) return;
+    if (state.choices.some(function (c) { return c && c.no === stu.no; })) return;
+    const step = state.step;
+    if (step < 0 || step > 2 || state.choices[step]) return;
+    state.choices[step] = stu;
+    if (step < 2) {
+      state.step = step + 1;
+      paint({ focus: false });
+      return;
+    }
+    state.screen = "review";
+    paint({ scroll: true });
+  }
+
+  function stepBack() {
+    if (state.screen !== "pick" || state.step <= 0) return;
+    state.choices[state.step] = null;
+    state.step -= 1;
+    state.choices[state.step] = null;
+    paint({ focus: false });
+  }
+
+  function reviseLast() {
+    if (state.screen !== "review") return;
+    state.choices[2] = null;
+    state.step = 2;
+    state.screen = "pick";
+    paint({ scroll: true });
+  }
+
+  async function submitBallot() {
+    if (state.busy) return;
+    const voter = state.voter;
+    const choices = state.choices.slice();
+    if (!voter || choices.some(function (c) { return !c; })) return;
+    const nos = choices.map(function (c) { return c.no; });
+    if (new Set(nos).size !== 3 || nos.indexOf(voter.no) !== -1) {
+      showError("選擇無效，請重新選擇。", function () {
+        state.choices = [null, null, null];
+        state.step = 0;
+        state.screen = "pick";
+        paint({ scroll: true });
+      });
+      return;
+    }
+    const value = encodeBallot(choices);
+    state.busy = true;
+    state.screen = "busy";
+    state.busyText = "正在提交…";
+    paint({ scroll: true });
+    const key = ballotKey(voter.no);
+    const cur = await cloudGet(key);
+    const openRes = await cloudGet(OPEN_KEY);
+    if (!cur.ok || !openRes.ok) {
+      showError("網絡暫時未能連線，請再試一次。", submitBallot);
+      return;
+    }
+    if (hasVote(cur.value)) {
+      const parsed = parseBallot(cur.value, voter.no);
+      showDone(voter, parsed.state === "ok" ? parsed.choices : null);
+      return;
+    }
+    if (!votingIsOpen(openRes.value)) {
+      state.openKnown = true;
+      state.open = false;
+      showClosed();
+      return;
+    }
+    const wrote = await cloudWrite(key, value);
+    if (!wrote) {
+      showError("提交失敗，請再試一次。", submitBallot);
+      return;
+    }
+    const again = await cloudGet(key);
+    if (!again.ok) {
+      showError("已送出，但未能確認。請回到姓名頁，再點一次自己的名字。", goNames);
+      return;
+    }
+    if (again.value !== value) {
+      if (hasVote(again.value)) {
+        const parsed = parseBallot(again.value, voter.no);
+        showDone(voter, parsed.state === "ok" ? parsed.choices : null);
+        return;
+      }
+      showError("提交失敗，請再試一次。", submitBallot);
+      return;
+    }
+    showDone(voter, choices);
+  }
+
+  function onTeacher() {
+    if (state.busy) return;
+    stopPoll();
+    state.gateError = "";
+    state.screen = "teacherGate";
+    paint({ scroll: true });
+  }
+
+  function enterTeacher(raw) {
+    const typed = String(raw || "").trim();
+    if (typed !== TEACHER_PW) {
+      state.gateError = "密碼不正確";
+      paint({ focus: false });
+      const input = document.getElementById("teacherPassword");
+      if (input) input.focus();
+      return;
+    }
+    state.teacherAuthed = true;
+    state.gateError = "";
+    state.notice = "";
+    state.confirm = null;
+    state.results = null;
+    state.screen = "teacher";
+    paint({ scroll: true, focus: false });
+    loadResults();
+    startPoll();
+  }
+
+  function stopPoll() {
+    if (state.pollId) {
+      clearInterval(state.pollId);
+      state.pollId = null;
+    }
+  }
+
+  function startPoll() {
+    stopPoll();
+    state.pollId = setInterval(function () {
+      if (state.screen === "teacher" && state.teacherAuthed && !state.confirm && !state.busy && !state.loading) {
+        loadResults({ silent: true });
+      }
+    }, 10000);
+  }
+
+  function buildResults(rows) {
+    const voted = [];
+    const missing = [];
+    const invalid = [];
+    const unknown = [];
+    const ballots = [];
+    rows.forEach(function (row) {
+      const stu = row.stu;
+      const res = row.res;
+      if (!res.ok) {
+        unknown.push(stu);
+        return;
+      }
+      if (!hasVote(res.value)) {
+        missing.push(stu);
+        return;
+      }
+      const parsed = parseBallot(res.value, stu.no);
+      if (parsed.state !== "ok") {
+        invalid.push(stu);
+        return;
+      }
+      voted.push(stu);
+      ballots.push({ voter: stu, choices: parsed.choices });
+    });
+    return {
+      stats: tally(ballots),
+      voted: voted,
+      missing: missing,
+      invalid: invalid,
+      unknown: unknown
+    };
+  }
+
+  async function loadResults(opts) {
+    opts = opts || {};
+    if (state.screen !== "teacher" || !state.teacherAuthed) return;
+    if (opts.silent && state.loading && !opts.force) return;
+    const gen = ++state.loadGen;
+    state.loading = true;
+    if (!opts.silent && !state.results) paint({ focus: false });
+    const openRes = await cloudGet(OPEN_KEY);
+    const rows = await mapPool(CLASS_ROSTER, 3, async function (stu) {
+      const res = await cloudGet(ballotKey(stu.no));
+      return { stu: stu, res: res };
+    });
+    if (gen !== state.loadGen || state.screen !== "teacher") {
+      if (gen === state.loadGen) state.loading = false;
+      return;
+    }
+    if (openRes.ok) {
+      state.openKnown = true;
+      state.open = votingIsOpen(openRes.value);
+    } else if (!opts.silent) {
+      state.notice = "投票開關暫時未能讀取";
+    }
+    state.results = buildResults(rows);
+    state.updatedAt = new Date();
+    state.loading = false;
+    paint({ focus: false });
+  }
+
+  async function setVotingOpen(open) {
+    if (!state.teacherAuthed || state.busy) return;
+    state.confirm = null;
+    state.busy = true;
+    const value = open ? "1" : "0";
+    state.screen = "busy";
+    state.busyText = open ? "正在開放投票…" : "正在結束投票…";
+    paint({ scroll: true });
+    const wrote = await cloudWrite(OPEN_KEY, value);
+    let verified = false;
+    if (wrote) {
+      const res = await cloudGet(OPEN_KEY);
+      verified = !!(res.ok && res.value === value);
+    }
+    state.busy = false;
+    state.screen = "teacher";
+    if (verified) {
+      state.open = open;
+      state.openKnown = true;
+      state.notice = open ? "投票已開放" : "投票已結束";
+    } else {
+      state.notice = open ? "未能開放投票，請再試一次。" : "未能結束投票，請再試一次。";
+    }
+    paint({ focus: false });
+    loadResults({ silent: true, force: true });
+  }
+
+  async function resetAll() {
+    if (!state.teacherAuthed || state.busy) return;
+    state.confirm = null;
+    state.busy = true;
+    state.screen = "busy";
+    state.busyText = "正在清除選票…";
+    paint({ scroll: true });
+    const results = await mapPool(CLASS_ROSTER, 2, async function (stu) {
+      const ok = await cloudWrite(ballotKey(stu.no), "0");
+      return { no: stu.no, ok: ok };
+    });
+    state.busy = false;
+    state.screen = "teacher";
+    const failed = results.filter(function (row) { return !row.ok; }).map(function (row) { return row.no; });
+    state.notice = failed.length ? ("未能清除班號：" + failed.join("、") + "。請再試一次。") : "已清除全部選票";
+    state.results = null;
+    paint({ focus: false });
+    loadResults();
+  }
+
+  teacherBtn.addEventListener("click", onTeacher);
+  paint({ scroll: true });
+  refreshOpen();
+})();
+</script>
+</body>
+</html>
