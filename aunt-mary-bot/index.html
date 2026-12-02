@@ -1,6 +1,6 @@
 <!DOCTYPE html>
-<!-- Aunt Mary Bot v=16 · opening question button · word-reorder follow-ups including ? · cache-bust ?v=16 -->
-<!-- Classroom URL: https://jerrywang644-max.github.io/supermarket-race/aunt-mary-bot/?v=16 -->
+<!-- Aunt Mary Bot v=17 · opening question button · word-reorder follow-ups including ? · cache-bust ?v=17 -->
+<!-- Classroom URL: https://jerrywang644-max.github.io/supermarket-race/aunt-mary-bot/?v=17 -->
 <html lang="en">
 <head>
 <meta charset="UTF-8" />
@@ -555,7 +555,7 @@ const ILLUST = {
 const MOBILE = {
   id: "mobile",
   q: "Were there any mobile phones 50 years ago?",
-  a: "No, there weren’t.\nThere were telephones 50 years ago.",
+  a: "No, there weren’t any mobile phones 50 years ago.\nThere were telephones 50 years ago.",
   imgs: ["mobile", "telephone"]
 };
 
@@ -563,14 +563,14 @@ const REORDER = [
   {
     id: "email",
     q: "Were there any e-mails 50 years ago?",
-    a: "No, there weren’t.\nThere were letters 50 years ago.",
+    a: "No, there weren’t any e-mails 50 years ago.\nThere were letters 50 years ago.",
     imgs: ["email", "letter"],
     words: ["Were", "there", "any", "e-mails", "50 years ago", "?"]
   },
   {
     id: "textmessages",
     q: "Were there any text messages 50 years ago?",
-    a: "No, there weren’t.\nThere were telegrams 50 years ago.",
+    a: "No, there weren’t any text messages 50 years ago.\nThere were telegrams 50 years ago.",
     imgs: ["textmessages", "telegram"],
     words: ["Were", "there", "any", "text messages", "50 years ago", "?"]
   }
@@ -672,8 +672,12 @@ function addBubble(who, text) {
 function formatBotHtml(full, typedLen) {
   const typed = full.slice(0, typedLen);
   const boldPhrases = [
-    "No, there weren’t.",
-    "No, there weren't.",
+    "No, there weren’t any mobile phones 50 years ago.",
+    "No, there weren't any mobile phones 50 years ago.",
+    "No, there weren’t any e-mails 50 years ago.",
+    "No, there weren't any e-mails 50 years ago.",
+    "No, there weren’t any text messages 50 years ago.",
+    "No, there weren't any text messages 50 years ago.",
     "No, there wasn’t.",
     "No, there wasn't.",
     "There weren’t any e-mails, mobile phones or text messages 50 years ago.",

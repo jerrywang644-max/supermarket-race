@@ -1,6 +1,6 @@
 <!DOCTYPE html>
-<!-- Uncle Paul Bot v=5 · “No, there weren’t.” only · modern games with ✗ · cache-bust ?v=5 -->
-<!-- Teacher URL: https://jerrywang644-max.github.io/supermarket-race/uncle-paul-bot/?v=5 -->
+<!-- Uncle Paul Bot v=6 · “No, there weren’t.” only · modern games with ✗ · cache-bust ?v=6 -->
+<!-- Teacher URL: https://jerrywang644-max.github.io/supermarket-race/uncle-paul-bot/?v=6 -->
 <html lang="en">
 <head>
 <meta charset="UTF-8" />
@@ -552,7 +552,7 @@ const NO_KEYS = ["computer", "video", "online"];
 const OPENING = {
   id: "computer",
   q: "Were there any computer games 50 years ago?",
-  a: "No, there weren’t.",
+  a: "No, there weren’t any computer games 50 years ago.",
   img: "computer"
 };
 
@@ -560,13 +560,13 @@ const FOLLOWUPS = [
   {
     id: "video",
     q: "Were there any video games 50 years ago?",
-    a: "No, there weren’t.",
+    a: "No, there weren’t any video games 50 years ago.",
     img: "video"
   },
   {
     id: "online",
     q: "Were there any online games 50 years ago?",
-    a: "No, there weren’t.",
+    a: "No, there weren’t any online games 50 years ago.",
     img: "online"
   }
 ];
@@ -676,8 +676,12 @@ function addBubble(who, text) {
 function formatBotHtml(full, typedLen) {
   const typed = full.slice(0, typedLen);
   const boldPhrases = [
-    "No, there weren’t.",
-    "No, there weren't.",
+    "No, there weren’t any computer games 50 years ago.",
+    "No, there weren't any computer games 50 years ago.",
+    "No, there weren’t any video games 50 years ago.",
+    "No, there weren't any video games 50 years ago.",
+    "No, there weren’t any online games 50 years ago.",
+    "No, there weren't any online games 50 years ago.",
     "No, there wasn’t.",
     "No, there wasn't.",
     "There weren’t any computer games, video games or online games 50 years ago.",
