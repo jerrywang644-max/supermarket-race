@@ -1,4 +1,6 @@
 <!DOCTYPE html>
+<!-- Aunt Mary Bot v=15 · opening question button · word-reorder follow-ups including ? · cache-bust ?v=15 -->
+<!-- Classroom URL: https://jerrywang644-max.github.io/supermarket-race/aunt-mary-bot/?v=15 -->
 <html lang="en">
 <head>
 <meta charset="UTF-8" />
@@ -32,7 +34,7 @@
   .room-bg {
     position: absolute; inset: -1.5%;
     background: #000 center/cover no-repeat;
-    background-image: url("room-scene.jpg?v=14");
+    background-image: url("room-scene.jpg?v=15");
     animation: roomBreathe 6.5s ease-in-out infinite;
     will-change: transform;
   }
@@ -483,7 +485,7 @@
     <div class="lamp-glow" aria-hidden="true"></div>
     <div class="letter-float" aria-hidden="true" title="letter">
       <div class="spark"></div>
-      <img src="letter-float.png?v=14" alt="" />
+      <img src="letter-float.png?v=15" alt="" />
     </div>
 
     <div class="hud-top">
@@ -503,8 +505,8 @@
       <div class="dock">
         <div class="avatar-col">
           <div class="avatar-frame" id="avatarFrame">
-            <img id="avWait" src="avatar-waiting.jpg?v=14" alt="Aunt Mary waiting" />
-            <img id="avTalk" src="avatar-answering.jpg?v=14" alt="Aunt Mary answering" />
+            <img id="avWait" src="avatar-waiting.jpg?v=15" alt="Aunt Mary waiting" />
+            <img id="avTalk" src="avatar-answering.jpg?v=15" alt="Aunt Mary answering" />
           </div>
           <div class="avatar-name">Aunt Mary</div>
           <div class="mood" id="mood">Listening…</div>
@@ -541,13 +543,13 @@
 
 <script>
 const ILLUST = {
-  question: { src: "illust-question.jpg?v=14", cap: "?", mark: "", markText: "" },
-  email: { src: "illust-email.jpg?v=14", cap: "e-mail", mark: "cross", markText: "✗" },
-  mobile: { src: "illust-mobile.jpg?v=14", cap: "mobile phones", mark: "cross", markText: "✗" },
-  mp3: { src: "illust-mp3.jpg?v=14", cap: "MP3 players", mark: "cross", markText: "✗" },
-  letter: { src: "illust-letter.jpg?v=14", cap: "letter", mark: "tick", markText: "✓" },
-  telephone: { src: "illust-telephone.jpg?v=14", cap: "telephones", mark: "tick", markText: "✓" },
-  radio: { src: "illust-radio.jpg?v=14", cap: "radio", mark: "tick", markText: "✓" }
+  question: { src: "illust-question.jpg?v=15", cap: "?", mark: "", markText: "" },
+  email: { src: "illust-email.jpg?v=15", cap: "e-mail", mark: "cross", markText: "✗" },
+  mobile: { src: "illust-mobile.jpg?v=15", cap: "mobile phones", mark: "cross", markText: "✗" },
+  textmessages: { src: "illust-text-messages.jpg?v=15", cap: "text messages", mark: "cross", markText: "✗" },
+  letter: { src: "illust-letter.jpg?v=15", cap: "letter", mark: "tick", markText: "✓" },
+  telephone: { src: "illust-telephone.jpg?v=15", cap: "telephones", mark: "tick", markText: "✓" },
+  telegram: { src: "illust-telegram.jpg?v=15", cap: "telegrams", mark: "tick", markText: "✓" }
 };
 
 const MOBILE = {
@@ -566,11 +568,11 @@ const REORDER = [
     words: ["Were", "there", "any", "e-mails", "50 years ago", "?"]
   },
   {
-    id: "mp3",
-    q: "Were there any MP3 players 50 years ago?",
-    a: "No, there weren’t.\nThere was a radio 50 years ago.",
-    imgs: ["mp3", "radio"],
-    words: ["Were", "there", "any", "MP3 players", "50 years ago", "?"]
+    id: "textmessages",
+    q: "Were there any text messages 50 years ago?",
+    a: "No, there weren’t.\nThere were telegrams 50 years ago.",
+    imgs: ["textmessages", "telegram"],
+    words: ["Were", "there", "any", "text messages", "50 years ago", "?"]
   }
 ];
 
@@ -674,8 +676,8 @@ function formatBotHtml(full, typedLen) {
     "No, there weren't.",
     "No, there wasn’t.",
     "No, there wasn't.",
-    "There weren’t any e-mails, mobile phones or MP3 players 50 years ago.",
-    "There weren't any e-mails, mobile phones or MP3 players 50 years ago."
+    "There weren’t any e-mails, mobile phones or text messages 50 years ago.",
+    "There weren't any e-mails, mobile phones or text messages 50 years ago."
   ];
   // Build ranges to bold within the typed portion
   const ranges = [];
@@ -896,10 +898,10 @@ function askItem(item, onAfterAnswer) {
 function finishAll() {
   clearChoices();
   setTalking();
-  startIllustCycle(["letter", "telephone", "radio"]);
-  typeBot("Well done! You asked all my questions.\nThere weren’t any e-mails, mobile phones or MP3 players 50 years ago.\nThere were letters, telephones and radios.", () => {
+  startIllustCycle(["letter", "telephone", "telegram"]);
+  typeBot("Well done! You asked all my questions.\nThere weren’t any e-mails, mobile phones or text messages 50 years ago.\nThere were letters, telephones and telegrams.", () => {
     setWaiting();
-    startIllustCycle(["letter", "telephone", "radio"]);
+    startIllustCycle(["letter", "telephone", "telegram"]);
   });
 }
 
