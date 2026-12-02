@@ -1,6 +1,6 @@
 <!DOCTYPE html>
-<!-- Uncle David Bot v=5 · follow-up questions use 3-part chips · fixed trailing ? · cache-bust ?v=5 -->
-<!-- Classroom URL: https://jerrywang644-max.github.io/supermarket-race/uncle-david-bot/?v=5 -->
+<!-- Uncle David Bot v=6 · follow-up questions use 3-part chips · fixed trailing ? · cache-bust ?v=6 -->
+<!-- Classroom URL: https://jerrywang644-max.github.io/supermarket-race/uncle-david-bot/?v=6 -->
 <html lang="en">
 <head>
 <meta charset="UTF-8" />
@@ -687,8 +687,8 @@ function formatBotHtml(full, typedLen) {
     "No, there wasn't.",
     "Yes, there was.",
     "Yes, there were.",
-    "There weren’t any MTR trains 50 years ago. There were trams, ferries and aeroplanes.",
-    "There weren't any MTR trains 50 years ago. There were trams, ferries and aeroplanes."
+    "There weren’t any MTR trains 50 years ago. There were trams and aeroplanes.",
+    "There weren't any MTR trains 50 years ago. There were trams and aeroplanes."
   ];
   const ranges = [];
   boldPhrases.forEach((phrase) => {
@@ -776,7 +776,7 @@ function renderOpeningChoice() {
   clearChoices();
   const label = document.createElement("div");
   label.className = "choices-label";
-  label.textContent = "Choose a question";
+  label.textContent = "Ask the question";
   choices.appendChild(label);
   const btn = document.createElement("button");
   btn.type = "button";
@@ -919,10 +919,10 @@ function askItem(item, onAfterAnswer) {
 function finishAll() {
   clearChoices();
   setTalking();
-  startIllustCycle(["tram", "ferry", "aeroplane"]);
-  typeBot("Well done! You asked all my questions.\nThere weren’t any MTR trains 50 years ago. There were trams, ferries and aeroplanes.", () => {
+  startIllustCycle(["tram", "aeroplane"]);
+  typeBot("Well done! You asked all my questions.\nThere weren’t any MTR trains 50 years ago. There were trams and aeroplanes.", () => {
     setWaiting();
-    startIllustCycle(["tram", "ferry", "aeroplane"]);
+    startIllustCycle(["tram", "aeroplane"]);
   });
 }
 
