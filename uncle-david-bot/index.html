@@ -1,6 +1,6 @@
 <!DOCTYPE html>
-<!-- Uncle David Bot v=4 · follow-up questions use 3-part chips · fixed trailing ? · cache-bust ?v=4 -->
-<!-- Classroom URL: https://jerrywang644-max.github.io/supermarket-race/uncle-david-bot/?v=4 -->
+<!-- Uncle David Bot v=5 · follow-up questions use 3-part chips · fixed trailing ? · cache-bust ?v=5 -->
+<!-- Classroom URL: https://jerrywang644-max.github.io/supermarket-race/uncle-david-bot/?v=5 -->
 <html lang="en">
 <head>
 <meta charset="UTF-8" />
@@ -34,7 +34,7 @@
   .room-bg {
     position: absolute; inset: -1.5%;
     background: #000 center/cover no-repeat;
-    background-image: url("room-scene.jpg?v=1");
+    background-image: url("room-scene.jpg?v=5");
     animation: roomBreathe 6.5s ease-in-out infinite;
     will-change: transform;
   }
@@ -493,7 +493,7 @@
     <div class="lamp-glow" aria-hidden="true"></div>
     <div class="wheel-float" aria-hidden="true" title="wagon wheel">
       <div class="spark"></div>
-      <img src="wheel-float.png?v=1" alt="" />
+      <img src="wheel-float.png?v=5" alt="" />
     </div>
 
     <div class="hud-top">
@@ -513,8 +513,8 @@
       <div class="dock">
         <div class="avatar-col">
           <div class="avatar-frame" id="avatarFrame">
-            <img id="avWait" src="avatar-waiting.jpg?v=1" alt="Uncle David waiting" />
-            <img id="avTalk" src="avatar-answering.jpg?v=1" alt="Uncle David answering" />
+            <img id="avWait" src="avatar-waiting.jpg?v=5" alt="Uncle David waiting" />
+            <img id="avTalk" src="avatar-answering.jpg?v=5" alt="Uncle David answering" />
           </div>
           <div class="avatar-name">Uncle David</div>
           <div class="mood" id="mood">Listening…</div>
@@ -551,19 +551,19 @@
 
 <script>
 const ILLUST = {
-  question: { src: "illust-question.jpg?v=1", cap: "?", mark: "", markText: "" },
-  tram: { src: "illust-tram.jpg?v=1", cap: "tram", mark: "tick", markText: "✓" },
-  ferry: { src: "illust-ferry.jpg?v=1", cap: "ferry", mark: "tick", markText: "✓" },
-  bus: { src: "illust-bus.jpg?v=1", cap: "bus", mark: "tick", markText: "✓" },
-  mtr: { src: "illust-mtr.jpg?v=1", cap: "MTR", mark: "cross", markText: "✗" },
-  aeroplane: { src: "illust-aeroplane.jpg?v=1", cap: "aeroplane", mark: "tick", markText: "✓" }
+  question: { src: "illust-question.jpg?v=5", cap: "?", mark: "", markText: "" },
+  tram: { src: "illust-tram.jpg?v=5", cap: "tram", mark: "tick", markText: "✓" },
+  ferry: { src: "illust-ferry.jpg?v=5", cap: "ferry", mark: "tick", markText: "✓" },
+  bus: { src: "illust-bus.jpg?v=5", cap: "bus", mark: "tick", markText: "✓" },
+  mtr: { src: "illust-mtr.jpg?v=5", cap: "MTR trains", mark: "cross", markText: "✗" },
+  aeroplane: { src: "illust-aeroplane.jpg?v=5", cap: "aeroplane", mark: "tick", markText: "✓" }
 };
 
 const OPENING = {
   id: "mtr",
-  q: "Was there any MTR 50 years ago?",
-  a: "No, there wasn’t.",
-  imgs: ["tram", "ferry", "bus", "mtr"]
+  q: "Were there any MTR trains 50 years ago?",
+  a: "No, there weren’t.",
+  imgs: ["mtr"]
 };
 
 const REORDER = [
@@ -687,8 +687,8 @@ function formatBotHtml(full, typedLen) {
     "No, there wasn't.",
     "Yes, there was.",
     "Yes, there were.",
-    "There wasn’t an MTR 50 years ago. There were trams, ferries and aeroplanes.",
-    "There wasn't an MTR 50 years ago. There were trams, ferries and aeroplanes."
+    "There weren’t any MTR trains 50 years ago. There were trams, ferries and aeroplanes.",
+    "There weren't any MTR trains 50 years ago. There were trams, ferries and aeroplanes."
   ];
   const ranges = [];
   boldPhrases.forEach((phrase) => {
@@ -920,7 +920,7 @@ function finishAll() {
   clearChoices();
   setTalking();
   startIllustCycle(["tram", "ferry", "aeroplane"]);
-  typeBot("Well done! You asked all my questions.\nThere wasn’t an MTR 50 years ago. There were trams, ferries and aeroplanes.", () => {
+  typeBot("Well done! You asked all my questions.\nThere weren’t any MTR trains 50 years ago. There were trams, ferries and aeroplanes.", () => {
     setWaiting();
     startIllustCycle(["tram", "ferry", "aeroplane"]);
   });
@@ -941,9 +941,9 @@ function openChat() {
   setWaiting();
   showIdleQuestion();
   setTalking();
-  typeBot("Hello! I’m Uncle David.\nStart with this question about the MTR.", () => {
+  typeBot("Hello! I’m Uncle David.\nStart with this question about MTR trains.", () => {
     setWaiting();
-    showIdleQuestion();
+    showIllust("mtr");
     renderOpeningChoice();
   });
 }
