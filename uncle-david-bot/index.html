@@ -1,6 +1,6 @@
 <!DOCTYPE html>
-<!-- Uncle David Bot v=7 · follow-up questions use 3-part chips · fixed trailing ? · cache-bust ?v=7 -->
-<!-- Classroom URL: https://jerrywang644-max.github.io/supermarket-race/uncle-david-bot/?v=7 -->
+<!-- Uncle David Bot v=8 · follow-up questions use 3-part chips · fixed trailing ? · cache-bust ?v=8 -->
+<!-- Classroom URL: https://jerrywang644-max.github.io/supermarket-race/uncle-david-bot/?v=8 -->
 <html lang="en">
 <head>
 <meta charset="UTF-8" />
@@ -687,8 +687,8 @@ function formatBotHtml(full, typedLen) {
     "No, there wasn't.",
     "Yes, there was.",
     "Yes, there were.",
-    "There weren’t any MTR trains 50 years ago. There were trams and aeroplanes.",
-    "There weren't any MTR trains 50 years ago. There were trams and aeroplanes."
+    "There weren’t any MTR trains 50 years ago. There were trams 50 years ago. There were aeroplanes 50 years ago.",
+    "There weren't any MTR trains 50 years ago. There were trams 50 years ago. There were aeroplanes 50 years ago."
   ];
   const ranges = [];
   boldPhrases.forEach((phrase) => {
@@ -920,7 +920,7 @@ function finishAll() {
   clearChoices();
   setTalking();
   startIllustCycle(["tram", "aeroplane"]);
-  typeBot("Well done! You asked all my questions.\nThere weren’t any MTR trains 50 years ago. There were trams and aeroplanes.", () => {
+  typeBot("Well done! You asked all my questions.\nThere weren’t any MTR trains 50 years ago. There were trams 50 years ago. There were aeroplanes 50 years ago.", () => {
     setWaiting();
     startIllustCycle(["tram", "aeroplane"]);
   });
