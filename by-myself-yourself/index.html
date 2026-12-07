@@ -1,0 +1,616 @@
+<!DOCTYPE html>
+<html lang="en" translate="no">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="google" content="notranslate">
+<meta name="theme-color" content="#f3eee4">
+<link rel="icon" href="data:,">
+<title>Can you … by yourself?</title>
+<!-- By myself / By yourself v=1 · cache-bust ?v=1 -->
+<!-- Classroom URL: https://jerrywang644-max.github.io/supermarket-race/by-myself-yourself/?v=1 -->
+<link rel="preload" as="image" href="illust-get-dressed.jpg">
+<link rel="preload" as="image" href="illust-climb-stairs.jpg">
+<link rel="preload" as="image" href="illust-ride-bike.jpg">
+<style>
+  :root {
+    --paper: #f3eee4;
+    --ink: #1c1712;
+    --muted: #5e564b;
+    --line: #ddd4c4;
+    --card: #fffcf8;
+    --you: #08386a;
+    --you-bg: #c5dff6;
+    --me: #7c2d12;
+    --me-bg: #fed7aa;
+    --go: #0f5c40;
+    --go-press: #0c4a34;
+    --ok: #166534;
+    --ok-bg: #dcfce7;
+    --bad: #9f1239;
+    --bad-bg: #ffe4e6;
+    --look: #9a3412;
+    --look-bg: #ffedd5;
+  }
+
+  * { box-sizing: border-box; }
+
+  html {
+    color-scheme: light;
+    -webkit-text-size-adjust: 100%;
+    text-size-adjust: 100%;
+  }
+
+  html, body {
+    margin: 0;
+    background: var(--paper);
+    color: var(--ink);
+  }
+
+  body {
+    min-height: 100dvh;
+    font-family: system-ui, -apple-system, "Segoe UI", "PingFang HK", "PingFang TC", "Microsoft JhengHei", "Noto Sans TC", "WenQuanYi Micro Hei", sans-serif;
+  }
+
+  body.mode-play {
+    height: 100dvh;
+    overflow: hidden;
+    overscroll-behavior: none;
+  }
+
+  button {
+    font-family: inherit;
+    cursor: pointer;
+    -webkit-tap-highlight-color: transparent;
+    touch-action: manipulation;
+  }
+
+  button:focus { outline: none; }
+
+  button:focus-visible {
+    outline: 3px solid var(--you);
+    outline-offset: 3px;
+  }
+
+  .screen {
+    width: min(1120px, 100%);
+    margin: 0 auto;
+    padding:
+      max(0.7rem, env(safe-area-inset-top))
+      max(0.9rem, env(safe-area-inset-right))
+      max(0.75rem, env(safe-area-inset-bottom))
+      max(0.9rem, env(safe-area-inset-left));
+  }
+
+  .screen[hidden] { display: none !important; }
+
+  .screen-start,
+  .screen-end {
+    min-height: 100dvh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: clamp(0.45rem, 1.4vh, 0.9rem);
+    text-align: center;
+  }
+
+  h1 {
+    margin: 0;
+    font-size: clamp(1.8rem, 4.6vw, 3.15rem);
+    font-weight: 800;
+    letter-spacing: -0.02em;
+    line-height: 1.2;
+  }
+
+  .instruction {
+    margin: 0;
+    font-size: clamp(1.15rem, 2.5vw, 1.55rem);
+    font-weight: 700;
+    line-height: 1.35;
+  }
+
+  .zh {
+    margin: 0;
+    color: var(--muted);
+    font-size: clamp(1.05rem, 2.3vw, 1.4rem);
+    font-weight: 650;
+    line-height: 1.35;
+  }
+
+  .pattern {
+    list-style: none;
+    width: min(100%, 860px);
+    margin: 0;
+    padding: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 0.45rem;
+  }
+
+  .pattern li {
+    background: var(--card);
+    border: 3px solid var(--line);
+    border-radius: 16px;
+    padding: 0.5rem 0.75rem;
+    font-size: clamp(1.25rem, 3.1vw, 2.05rem);
+    font-weight: 700;
+    line-height: 1.35;
+  }
+
+  .cue {
+    font-weight: 800;
+    border-radius: 0.22em;
+    padding: 0.02em 0.16em 0.05em;
+  }
+
+  .cue.you { color: var(--you); background: var(--you-bg); }
+  .cue.me { color: var(--me); background: var(--me-bg); }
+
+  .key { font-weight: 800; }
+
+  .go {
+    min-width: min(100%, 320px);
+    min-height: 76px;
+    margin-top: 0.2rem;
+    padding: 0.4rem 1.6rem;
+    border: 4px solid var(--go);
+    border-radius: 20px;
+    background: var(--go);
+    color: #fff;
+    font-size: clamp(1.7rem, 4vh, 2.3rem);
+    font-weight: 800;
+  }
+
+  .go:active { background: var(--go-press); border-color: var(--go-press); }
+
+  .screen-play {
+    height: 100dvh;
+    display: flex;
+    flex-direction: column;
+    gap: clamp(0.3rem, 0.9vh, 0.65rem);
+  }
+
+  .stage {
+    flex: 1 1 auto;
+    min-height: 0;
+    display: flex;
+    flex-direction: column;
+    gap: clamp(0.3rem, 0.9vh, 0.65rem);
+  }
+
+  .prompt {
+    display: flex;
+    flex-direction: column;
+    gap: clamp(0.3rem, 0.9vh, 0.55rem);
+    min-width: 0;
+  }
+
+  .bar {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: 0.75rem;
+    font-size: clamp(1.05rem, 2.4vw, 1.4rem);
+    font-weight: 800;
+  }
+
+  .bar p { margin: 0; }
+
+  .score { color: var(--muted); }
+
+  .card {
+    flex: 1 1 auto;
+    min-height: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: var(--card);
+    border: 3px solid #efe6d8;
+    border-radius: 22px;
+    padding: 0.35rem;
+    box-shadow: 0 8px 20px rgba(48, 34, 16, 0.08);
+  }
+
+  @media (min-width: 900px) and (orientation: landscape) {
+    .stage {
+      display: grid;
+      grid-template-columns: minmax(0, 1.08fr) minmax(280px, 0.92fr);
+      align-items: center;
+      column-gap: clamp(0.8rem, 2vw, 1.6rem);
+    }
+
+    .card {
+      height: 100%;
+      width: auto;
+      max-width: 100%;
+      justify-self: center;
+      background: transparent;
+      border: none;
+      box-shadow: none;
+      padding: 0;
+    }
+
+    .card img {
+      width: auto;
+      height: auto;
+      max-width: 100%;
+      max-height: 100%;
+      border-radius: 18px;
+      box-shadow: 0 8px 20px rgba(48, 34, 16, 0.1);
+    }
+
+    .prompt { justify-content: center; }
+  }
+
+  .card img {
+    display: block;
+    width: auto;
+    height: auto;
+    max-width: 100%;
+    max-height: 100%;
+    border-radius: 14px;
+    object-fit: contain;
+    -webkit-user-drag: none;
+    user-select: none;
+  }
+
+  .sentence-wrap { width: 100%; }
+
+  .sentence {
+    margin: 0;
+    text-align: center;
+    font-size: clamp(1.55rem, 4.6vw, 2.7rem);
+    font-weight: 700;
+    line-height: 1.35;
+  }
+
+  .chunk { white-space: nowrap; }
+
+  .sentence:focus { outline: none; }
+
+  .by { white-space: nowrap; }
+
+  .blank {
+    display: inline-block;
+    min-width: 5.4ch;
+    margin: 0 0.08em;
+    padding: 0 0.08em 0.02em;
+    border-bottom: 0.12em solid var(--ink);
+    line-height: 1.05;
+    text-align: center;
+    vertical-align: baseline;
+  }
+
+  .blank.filled {
+    border-bottom-color: transparent;
+    border-radius: 0.2em;
+    font-weight: 800;
+    letter-spacing: 0;
+  }
+
+  .blank.good { color: var(--ok); background: var(--ok-bg); }
+  .blank.look { color: var(--look); background: var(--look-bg); }
+
+  .feedback {
+    min-height: 1.45em;
+    margin: 0;
+    text-align: center;
+    font-size: clamp(1.25rem, 3.2vw, 1.85rem);
+    font-weight: 800;
+    line-height: 1.3;
+  }
+
+  .feedback.hint { color: var(--muted); font-weight: 700; }
+  .feedback.ok { color: var(--ok); }
+  .feedback.bad { color: var(--bad); }
+
+  .choices {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: clamp(0.5rem, 1.5vw, 0.9rem);
+  }
+
+  .choice {
+    min-height: clamp(76px, 13vh, 120px);
+    border: 4px solid var(--go);
+    border-radius: 22px;
+    background: var(--go);
+    color: #fff;
+    font-size: clamp(2rem, 5.5vh, 3.4rem);
+    font-weight: 800;
+    letter-spacing: 0.01em;
+  }
+
+  .choice:active { background: var(--go-press); border-color: var(--go-press); }
+
+  .choice.is-ok {
+    background: #128a5a;
+    border-color: #128a5a;
+    box-shadow: 0 0 0 4px #86efac;
+  }
+
+  .choice.is-bad {
+    background: var(--bad);
+    border-color: var(--bad);
+  }
+
+  .choice.is-show {
+    box-shadow: 0 0 0 4px #fbbf24;
+  }
+
+  .end-score {
+    margin: 0;
+    font-size: clamp(3rem, 10vw, 5.5rem);
+    font-weight: 800;
+    letter-spacing: -0.03em;
+    line-height: 1;
+  }
+
+  @media (max-height: 760px) {
+    .screen-start,
+    .screen-end { gap: 0.35rem; }
+    h1 { font-size: clamp(1.55rem, 4.2vw, 2.2rem); }
+    .pattern li { padding: 0.35rem 0.65rem; font-size: clamp(1.1rem, 2.8vw, 1.55rem); }
+    .go { min-height: 64px; }
+    .choice { min-height: 68px; font-size: clamp(1.7rem, 7vh, 2.5rem); }
+  }
+
+  @media (max-width: 560px) {
+    .sentence { font-size: clamp(1.35rem, 6.4vw, 1.85rem); }
+    .choice { font-size: clamp(1.55rem, 8vw, 2.1rem); }
+  }
+
+  @media (max-width: 380px) {
+    .chunk, .by { white-space: normal; }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .choice.is-bad { animation: none; }
+  }
+
+  @media (forced-colors: active) {
+    .cue, .blank.filled, .choice { outline: 2px solid CanvasText; }
+  }
+</style>
+</head>
+<body class="mode-start">
+<main class="screen screen-start" id="screenStart">
+  <h1>Can you … by ______?</h1>
+  <p class="instruction">Tap <b>myself</b> or <b>yourself</b>.</p>
+  <p class="zh" lang="zh-Hant">睇句子，撳 myself 或 yourself。</p>
+  <ul class="pattern">
+    <li><span class="cue you">Can you</span> … by <span class="key">yourself</span>?</li>
+    <li><span class="cue me">Yes, I can</span> … by <span class="key">myself</span>.</li>
+    <li><span class="cue me">No, I can’t</span> … by <span class="key">myself</span>.</li>
+  </ul>
+  <button type="button" class="go" id="btnStart">Start</button>
+</main>
+
+<main class="screen screen-play" id="screenPlay" hidden>
+  <div class="bar">
+    <p id="progress">1 / 10</p>
+    <p class="score" id="score">Score 0</p>
+  </div>
+  <div class="stage">
+    <div class="card">
+      <img id="pic" alt="" width="720" height="720" draggable="false">
+    </div>
+    <div class="prompt">
+      <div class="sentence-wrap">
+        <p class="sentence" id="sentence" tabindex="-1"></p>
+      </div>
+      <p class="feedback hint" id="feedback" role="status" aria-live="polite">Tap one word.</p>
+      <div class="choices">
+        <button type="button" class="choice" id="btnMyself" data-word="myself">myself</button>
+        <button type="button" class="choice" id="btnYourself" data-word="yourself">yourself</button>
+      </div>
+    </div>
+  </div>
+</main>
+
+<main class="screen screen-end" id="screenEnd" hidden>
+  <h1 id="endTitle">Well done!</h1>
+  <p class="end-score" id="endScore">0 / 10</p>
+  <ul class="pattern">
+    <li><span class="cue you">Can you</span> … by <span class="key">yourself</span>?</li>
+    <li><span class="cue me">Yes, I can</span> … by <span class="key">myself</span>.</li>
+    <li><span class="cue me">No, I can’t</span> … by <span class="key">myself</span>.</li>
+  </ul>
+  <button type="button" class="go" id="btnAgain">Play again</button>
+</main>
+
+<script>
+(function () {
+  var LEAD_YOU = "Can you";
+  var LEAD_YES = "Yes, I can";
+  var LEAD_NO = "No, I can\u2019t";
+
+  var QUESTIONS = [
+    { lead: LEAD_YOU, action: "get dressed", end: "?", img: "illust-get-dressed.jpg", alt: "A child getting dressed" },
+    { lead: LEAD_YES, action: "climb the stairs", end: ".", img: "illust-climb-stairs.jpg", alt: "A child climbing the stairs" },
+    { lead: LEAD_NO, action: "ride a bike", end: ".", img: "illust-ride-bike.jpg", alt: "A child riding a bike" },
+    { lead: LEAD_YOU, action: "make breakfast", end: "?", img: "illust-make-breakfast.jpg", alt: "A child making breakfast" },
+    { lead: LEAD_YES, action: "comb my hair", end: ".", img: "illust-comb-hair.jpg", alt: "A child combing their hair" },
+    { lead: LEAD_YOU, action: "tie your shoelaces", end: "?", img: "illust-tie-shoelaces.jpg", alt: "A child tying shoelaces" },
+    { lead: LEAD_NO, action: "pack my school bag", end: ".", img: "illust-pack-bag.jpg", alt: "A child packing a school bag" },
+    { lead: LEAD_YOU, action: "do up your buttons", end: "?", img: "illust-buttons.jpg", alt: "A child doing up buttons" },
+    { lead: LEAD_YES, action: "carry my school bag", end: ".", img: "illust-carry-bag.jpg", alt: "A child carrying a school bag" },
+    { lead: LEAD_YOU, action: "tidy your toys", end: "?", img: "illust-tidy-toys.jpg", alt: "A child tidying toys" }
+  ];
+
+  var screenStart = document.getElementById("screenStart");
+  var screenPlay = document.getElementById("screenPlay");
+  var screenEnd = document.getElementById("screenEnd");
+  var btnStart = document.getElementById("btnStart");
+  var btnAgain = document.getElementById("btnAgain");
+  var btnMyself = document.getElementById("btnMyself");
+  var btnYourself = document.getElementById("btnYourself");
+  var progress = document.getElementById("progress");
+  var scoreEl = document.getElementById("score");
+  var pic = document.getElementById("pic");
+  var sentence = document.getElementById("sentence");
+  var feedback = document.getElementById("feedback");
+  var endTitle = document.getElementById("endTitle");
+  var endScore = document.getElementById("endScore");
+
+  var index = 0;
+  var score = 0;
+  var mode = "start";
+  var timer = 0;
+
+  function answerFor(lead) {
+    if (lead === LEAD_YOU) return "yourself";
+    if (lead === LEAD_YES || lead === LEAD_NO) return "myself";
+    return "";
+  }
+
+  function agreementOk(q) {
+    var mine = /\bmy\b/.test(q.action);
+    var yours = /\byour\b/.test(q.action);
+    if (q.lead === LEAD_YOU) return !mine;
+    return !yours;
+  }
+
+  QUESTIONS.forEach(function (q) {
+    if (!answerFor(q.lead) || !agreementOk(q)) {
+      throw new Error("Question does not match the lesson frames.");
+    }
+    var preload = new Image();
+    preload.src = q.img;
+  });
+
+  function setMode(next) {
+    mode = next;
+    document.body.className = "mode-" + (next === "feedback" ? "play" : next);
+    document.body.dataset.mode = next;
+    screenStart.hidden = next !== "start";
+    screenPlay.hidden = next !== "play" && next !== "feedback";
+    screenEnd.hidden = next !== "end";
+  }
+
+  function clearTimer() {
+    if (timer) {
+      clearTimeout(timer);
+      timer = 0;
+    }
+  }
+
+  function clearChoices() {
+    btnMyself.className = "choice";
+    btnYourself.className = "choice";
+    btnMyself.setAttribute("aria-disabled", "false");
+    btnYourself.setAttribute("aria-disabled", "false");
+  }
+
+  function renderSentence(q, filled, ok) {
+    var cue = document.createElement("span");
+    cue.className = "cue " + (q.lead === LEAD_YOU ? "you" : "me");
+    cue.textContent = q.lead;
+
+    var action = document.createElement("span");
+    action.className = "chunk";
+    action.textContent = q.action;
+
+    var by = document.createElement("span");
+    by.className = "by";
+    by.appendChild(document.createTextNode("by "));
+
+    var blank = document.createElement("span");
+    if (filled) {
+      blank.className = "blank filled " + (ok ? "good" : "look");
+      blank.textContent = filled;
+    } else {
+      blank.className = "blank";
+      blank.textContent = "______";
+    }
+    by.appendChild(blank);
+    by.appendChild(document.createTextNode(q.end));
+
+    sentence.replaceChildren(cue, document.createTextNode(" "), action, document.createTextNode(" "), by);
+  }
+
+  function showQuestion() {
+    clearTimer();
+    var q = QUESTIONS[index];
+    setMode("play");
+    progress.textContent = (index + 1) + " / " + QUESTIONS.length;
+    scoreEl.textContent = "Score " + score;
+    if (pic.getAttribute("src") !== q.img) pic.src = q.img;
+    pic.alt = q.alt;
+    renderSentence(q, "", false);
+    feedback.textContent = "Tap one word.";
+    feedback.className = "feedback hint";
+    clearChoices();
+    sentence.focus({ preventScroll: true });
+  }
+
+  function showEnd() {
+    clearTimer();
+    setMode("end");
+    endScore.textContent = score + " / " + QUESTIONS.length;
+    if (score === QUESTIONS.length) endTitle.textContent = "Excellent!";
+    else if (score >= 7) endTitle.textContent = "Well done!";
+    else endTitle.textContent = "Good try!";
+    btnAgain.focus({ preventScroll: true });
+  }
+
+  function advance() {
+    index += 1;
+    if (index >= QUESTIONS.length) showEnd();
+    else showQuestion();
+  }
+
+  function choose(word) {
+    if (mode !== "play") return;
+    if (word !== "myself" && word !== "yourself") return;
+    var q = QUESTIONS[index];
+    var right = answerFor(q.lead);
+    var ok = word === right;
+    if (ok) score += 1;
+    setMode("feedback");
+    renderSentence(q, right, ok);
+    feedback.textContent = ok ? ("Yes! " + right) : ("Look: " + right);
+    feedback.className = "feedback " + (ok ? "ok" : "bad");
+    scoreEl.textContent = "Score " + score;
+    btnMyself.setAttribute("aria-disabled", "true");
+    btnYourself.setAttribute("aria-disabled", "true");
+    var picked = word === "myself" ? btnMyself : btnYourself;
+    var correctBtn = right === "myself" ? btnMyself : btnYourself;
+    if (ok) picked.classList.add("is-ok");
+    else {
+      picked.classList.add("is-bad");
+      correctBtn.classList.add("is-show");
+    }
+    timer = setTimeout(advance, ok ? 1400 : 2200);
+  }
+
+  function startGame() {
+    clearTimer();
+    index = 0;
+    score = 0;
+    showQuestion();
+  }
+
+  btnStart.addEventListener("click", startGame);
+  btnAgain.addEventListener("click", startGame);
+  btnMyself.addEventListener("click", function () { choose("myself"); });
+  btnYourself.addEventListener("click", function () { choose("yourself"); });
+
+  document.addEventListener("keydown", function (event) {
+    if (event.metaKey || event.ctrlKey || event.altKey || event.repeat) return;
+    if (mode !== "play") return;
+    if (event.key === "ArrowLeft" || event.key === "1") {
+      event.preventDefault();
+      choose("myself");
+    } else if (event.key === "ArrowRight" || event.key === "2") {
+      event.preventDefault();
+      choose("yourself");
+    }
+  });
+
+  setMode("start");
+})();
+</script>
+</body>
+</html>
