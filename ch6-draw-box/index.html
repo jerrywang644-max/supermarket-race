@@ -1,0 +1,902 @@
+<!DOCTYPE html>
+<html lang="en" translate="no">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="google" content="notranslate">
+<meta name="theme-color" content="#fff4e0">
+<link rel="icon" href="data:,">
+<title>Draw a card — Can you … by yourself?</title>
+<!-- Ch.6 draw box v=1 · cache-bust ?v=1 -->
+<!-- Classroom URL: https://jerrywang644-max.github.io/supermarket-race/ch6-draw-box/?v=1 -->
+<link rel="preload" as="image" href="illust-get-dressed.jpg?v=1">
+<link rel="preload" as="image" href="illust-ride-bike.jpg?v=1">
+<link rel="preload" as="image" href="illust-tidy-toys.jpg?v=1">
+<style>
+  :root {
+    --paper: #fff4e0;
+    --ink: #1c1712;
+    --muted: #5e564b;
+    --line: #e4d3b8;
+    --card: #fffcf7;
+    --go: #0f5c40;
+    --go-press: #0c4a34;
+    --ask: #08386a;
+    --ask-bg: #c5dff6;
+    --yes: #166534;
+    --yes-deep: #14532d;
+    --no: #c2410c;
+    --no-deep: #9a3412;
+    --wood-dark: #6b3e14;
+    --gold: #e2b034;
+  }
+
+  * { box-sizing: border-box; }
+
+  html {
+    color-scheme: light;
+    -webkit-text-size-adjust: 100%;
+    text-size-adjust: 100%;
+  }
+
+  html, body {
+    margin: 0;
+    background:
+      radial-gradient(880px 420px at 8% -8%, #ffe1ad 0%, transparent 62%),
+      radial-gradient(720px 380px at 108% 0%, #cfeedd 0%, transparent 58%),
+      radial-gradient(640px 360px at 50% 118%, #d7e8fb 0%, transparent 55%),
+      var(--paper);
+    color: var(--ink);
+  }
+
+  body {
+    min-height: 100vh;
+    min-height: 100dvh;
+    font-family: system-ui, -apple-system, "Segoe UI", "PingFang HK", "PingFang TC", "Microsoft JhengHei", "Noto Sans TC", "WenQuanYi Micro Hei", sans-serif;
+  }
+
+  body.mode-play {
+    height: 100vh;
+    height: 100dvh;
+    overflow: hidden;
+    overscroll-behavior: none;
+  }
+
+  button {
+    font-family: inherit;
+    cursor: pointer;
+    -webkit-tap-highlight-color: transparent;
+    touch-action: manipulation;
+  }
+
+  button:focus { outline: none; }
+
+  button:focus-visible {
+    outline: 3px solid var(--ask);
+    outline-offset: 3px;
+  }
+
+  .screen {
+    width: min(1240px, 100%);
+    margin: 0 auto;
+    padding:
+      max(0.65rem, env(safe-area-inset-top))
+      max(0.85rem, env(safe-area-inset-right))
+      max(0.7rem, env(safe-area-inset-bottom))
+      max(0.85rem, env(safe-area-inset-left));
+  }
+
+  .screen[hidden] { display: none !important; }
+
+  .screen-start {
+    min-height: 100vh;
+    min-height: 100dvh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: clamp(0.4rem, 1.3vh, 0.85rem);
+    text-align: center;
+  }
+
+  .kicker {
+    margin: 0;
+    color: var(--go);
+    font-size: clamp(0.95rem, 2vw, 1.15rem);
+    font-weight: 800;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+  }
+
+  h1 {
+    margin: 0;
+    font-size: clamp(2rem, 5vw, 3.4rem);
+    font-weight: 800;
+    letter-spacing: -0.03em;
+    line-height: 1.12;
+  }
+
+  .instruction {
+    margin: 0;
+    max-width: 46rem;
+    font-size: clamp(1.2rem, 2.6vw, 1.65rem);
+    font-weight: 750;
+    line-height: 1.35;
+  }
+
+  .zh {
+    margin: 0;
+    color: var(--muted);
+    font-size: clamp(1.05rem, 2.3vw, 1.4rem);
+    font-weight: 650;
+    line-height: 1.4;
+  }
+
+  .pattern {
+    list-style: none;
+    width: min(100%, 860px);
+    margin: 0;
+    padding: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 0.45rem;
+  }
+
+  .pattern li {
+    background: var(--card);
+    border: 3px solid var(--line);
+    border-radius: 16px;
+    padding: 0.45rem 0.75rem;
+    font-size: clamp(1.15rem, 2.8vw, 1.85rem);
+    font-weight: 750;
+    line-height: 1.35;
+  }
+
+  .tag {
+    display: inline-block;
+    min-width: 4.6rem;
+    margin-right: 0.35rem;
+    padding: 0.02em 0.35em 0.06em;
+    border-radius: 0.35em;
+    font-weight: 800;
+    font-size: 0.82em;
+    letter-spacing: 0.01em;
+  }
+
+  .tag.ask { color: var(--ask); background: var(--ask-bg); }
+  .tag.yes { color: var(--yes-deep); background: #dcfce7; }
+  .tag.no { color: #fff; background: var(--no); }
+
+  .blank {
+    font-weight: 800;
+    letter-spacing: 0.02em;
+  }
+
+  .go, .again {
+    min-width: min(100%, 420px);
+    min-height: 76px;
+    padding: 0.45rem 1.4rem;
+    border: 4px solid var(--go);
+    border-radius: 20px;
+    background: var(--go);
+    color: #fff;
+    font-size: clamp(1.55rem, 3.6vh, 2.15rem);
+    font-weight: 800;
+  }
+
+  .go:active, .again:active { background: var(--go-press); border-color: var(--go-press); }
+
+  .screen-play {
+    height: 100vh;
+    height: 100dvh;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    gap: clamp(0.28rem, 0.8vh, 0.55rem);
+  }
+
+  .top {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 0.75rem;
+  }
+
+  .top h1 {
+    font-size: clamp(1.25rem, 2.8vh, 2rem);
+    text-align: left;
+  }
+
+  .top .zh {
+    text-align: right;
+    flex: 0 1 auto;
+  }
+
+  .stage {
+    flex: 1 1 auto;
+    min-height: 0;
+    max-height: min(64vh, 660px);
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(200px, 340px) minmax(0, 1fr);
+    grid-template-areas: "action box answer";
+    align-items: stretch;
+    gap: clamp(0.45rem, 1.3vw, 0.95rem);
+  }
+
+  .slot-action { grid-area: action; }
+
+  .slot-action:not(.is-filled) {
+    justify-content: center;
+  }
+
+  .slot-action:not(.is-filled) .pic-wrap { display: none; }
+  .chest-col { grid-area: box; }
+  .slot-answer { grid-area: answer; }
+
+  .slot {
+    position: relative;
+    z-index: 2;
+    min-width: 0;
+    min-height: 0;
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    background: var(--card);
+    border: 4px dashed #d9cbb6;
+    border-radius: 24px;
+    overflow: hidden;
+    box-shadow: 0 8px 18px rgba(48, 34, 16, 0.05);
+  }
+
+  .slot.is-filled {
+    border-style: solid;
+    border-color: #efe6d8;
+  }
+
+  .slot-label {
+    margin: 0;
+    padding: 0.35rem 0.7rem 0;
+    color: var(--muted);
+    font-size: clamp(0.85rem, 1.6vw, 1.05rem);
+    font-weight: 800;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+  }
+
+  .pic-wrap {
+    flex: 1 1 auto;
+    min-height: 0;
+    display: flex;
+    align-items: flex-end;
+    justify-content: center;
+    padding: 0.25rem 0.55rem 0.35rem;
+  }
+
+  .pic-wrap img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    max-width: 100%;
+    max-height: 100%;
+    border-radius: 14px;
+    object-fit: contain;
+    object-position: center bottom;
+    -webkit-user-drag: none;
+    user-select: none;
+  }
+
+  .pic-wrap img[hidden] { display: none !important; }
+
+  .phrase {
+    margin: 0;
+    padding: 0.45rem 0.7rem 0.6rem;
+    text-align: center;
+    font-size: clamp(1.35rem, 2.7vw, 2.35rem);
+    font-weight: 800;
+    line-height: 1.2;
+    text-wrap: balance;
+  }
+
+  .slot.is-filled .phrase {
+    background: var(--ink);
+    color: #fff;
+  }
+
+  .phrase.is-wait {
+    color: var(--muted);
+    font-weight: 750;
+  }
+
+  .slot-answer {
+    container-type: size;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+  }
+
+  .slot-answer .slot-label { align-self: stretch; text-align: left; }
+
+  .answer-word {
+    margin: 0;
+    flex: 1 1 auto;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 100%;
+    font-size: clamp(4.25rem, 16vh, 10.5rem);
+    font-size: clamp(4.25rem, 52cqmin, 10.5rem);
+    font-weight: 900;
+    letter-spacing: -0.04em;
+    line-height: 0.9;
+    color: #c4b8a6;
+  }
+
+  .slot-answer.is-yes {
+    background: linear-gradient(180deg, #4ade80 0%, #16a34a 100%);
+    border-style: solid;
+    border-color: var(--yes-deep);
+    color: #fff;
+  }
+
+  .slot-answer.is-yes .slot-label { color: rgba(255, 255, 255, 0.88); }
+
+  .slot-answer.is-yes .answer-word { color: #fff; text-shadow: 0 3px 0 rgba(20, 83, 45, 0.25); }
+
+  .slot-answer.is-no {
+    background: linear-gradient(180deg, #fb923c 0%, #ea580c 100%);
+    border-style: solid;
+    border-color: var(--no-deep);
+    color: #fff;
+  }
+
+  .slot-answer.is-no .slot-label { color: rgba(255, 255, 255, 0.9); }
+
+  .slot-answer.is-no .answer-word { color: #fff; text-shadow: 0 3px 0 rgba(154, 52, 18, 0.28); }
+
+  .chest-col {
+    position: relative;
+    z-index: 1;
+    min-width: 0;
+    min-height: 0;
+    height: 100%;
+    display: flex;
+  }
+
+  .chest {
+    flex: 1 1 auto;
+    width: 100%;
+    min-height: 148px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 0.35rem;
+    padding: 0.2rem;
+    border: none;
+    border-radius: 28px;
+    background: transparent;
+    color: var(--ink);
+  }
+
+  .chest-art {
+    position: relative;
+    width: min(100%, 320px);
+    aspect-ratio: 1 / 1.02;
+    perspective: 700px;
+  }
+
+  .chest:not(.is-open) .chest-art {
+    animation: bob 2.6s ease-in-out infinite;
+  }
+
+  .chest:active .chest-art {
+    animation: none;
+    transform: scale(0.96);
+  }
+
+  .shadow {
+    position: absolute;
+    left: 14%;
+    right: 14%;
+    bottom: 2%;
+    height: 9%;
+    background: rgba(80, 48, 16, 0.22);
+    border-radius: 50%;
+    filter: blur(2px);
+  }
+
+  .cavity {
+    position: absolute;
+    left: 12%;
+    right: 12%;
+    bottom: 42%;
+    height: 22%;
+    background: #2a180c;
+    border-radius: 12px 12px 0 0;
+    overflow: hidden;
+    z-index: 1;
+  }
+
+  .glow {
+    position: absolute;
+    left: -8%;
+    right: -8%;
+    top: -20%;
+    height: 140%;
+    background: radial-gradient(ellipse at center, #fff4c2 0%, #fbbf24 38%, rgba(251, 191, 36, 0.15) 68%, transparent 76%);
+    opacity: 0;
+    transition: opacity 0.3s ease;
+  }
+
+  .chest.is-open .glow { opacity: 1; }
+
+  .body {
+    position: absolute;
+    left: 8%;
+    right: 8%;
+    bottom: 7%;
+    height: 46%;
+    z-index: 2;
+    background:
+      repeating-linear-gradient(90deg, rgba(255, 255, 255, 0.09) 0 2px, transparent 2px 13px),
+      linear-gradient(180deg, #e8b56e 0%, #c4843c 46%, #9a5c22 100%);
+    border: 4px solid var(--wood-dark);
+    border-radius: 8px 8px 16px 16px;
+    box-shadow: inset 0 7px 0 rgba(255, 255, 255, 0.28);
+  }
+
+  .strap {
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    width: 13%;
+    background: linear-gradient(90deg, #f8e08a, #e2b034 42%, #b8860b);
+    box-shadow: inset 2px 0 0 rgba(255, 255, 255, 0.45), inset -2px 0 0 rgba(120, 72, 8, 0.35);
+  }
+
+  .strap.left { left: 16%; }
+  .strap.right { right: 16%; }
+
+  .lock {
+    position: absolute;
+    left: 50%;
+    top: 46%;
+    width: 28%;
+    aspect-ratio: 1;
+    transform: translate(-50%, -50%);
+    background: radial-gradient(circle at 38% 32%, #fff1b8, #e2b034 48%, #a16207);
+    border: 3px solid #7c5410;
+    border-radius: 50%;
+    box-shadow: 0 2px 0 rgba(255, 255, 255, 0.4) inset;
+  }
+
+  .keyhole {
+    position: absolute;
+    left: 50%;
+    top: 42%;
+    width: 18%;
+    height: 18%;
+    transform: translateX(-50%);
+    background: #3b2412;
+    border-radius: 50%;
+  }
+
+  .keyhole::after {
+    content: "";
+    position: absolute;
+    left: 50%;
+    top: 70%;
+    width: 46%;
+    height: 130%;
+    transform: translateX(-50%);
+    background: #3b2412;
+    border-radius: 2px;
+  }
+
+  .lid {
+    position: absolute;
+    left: 8%;
+    right: 8%;
+    bottom: 50%;
+    height: 36%;
+    z-index: 3;
+    transform-origin: 12% 100%;
+    transform: translateY(0) rotate(0deg);
+    transition: transform 0.45s cubic-bezier(0.2, 0.85, 0.2, 1);
+  }
+
+  .chest.is-open .lid { transform: translateY(-62%) rotate(-18deg); }
+
+  .lid-face {
+    position: absolute;
+    inset: 0;
+    background:
+      repeating-linear-gradient(90deg, rgba(255, 255, 255, 0.1) 0 2px, transparent 2px 13px),
+      linear-gradient(180deg, #f2c98a, #d4923e);
+    border: 4px solid var(--wood-dark);
+    border-bottom: none;
+    border-radius: 18px 18px 4px 4px;
+    box-shadow: inset 0 6px 0 rgba(255, 255, 255, 0.38);
+  }
+
+  .lid-rim {
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    height: 24%;
+    background: linear-gradient(#f8e08a, #d4a017);
+    border-top: 3px solid #fef3c7;
+    box-shadow: inset 0 -3px 0 #a16207;
+  }
+
+  .lid-mark {
+    position: absolute;
+    left: 50%;
+    top: 28%;
+    width: 28%;
+    aspect-ratio: 1;
+    transform: translateX(-50%);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: #fff;
+    color: var(--no);
+    border: 3px solid var(--gold);
+    border-radius: 50%;
+    font-size: clamp(1.1rem, 2.4vw, 1.7rem);
+    font-weight: 900;
+    line-height: 1;
+  }
+
+  .spark {
+    position: absolute;
+    width: 14px;
+    height: 14px;
+    border-radius: 50%;
+    background: #fde68a;
+    box-shadow: 0 0 0 4px rgba(253, 230, 138, 0.35);
+    opacity: 0;
+    z-index: 4;
+    pointer-events: none;
+  }
+
+  .spark.s1 { left: 18%; top: 18%; }
+  .spark.s2 { right: 16%; top: 10%; width: 8px; height: 8px; }
+  .spark.s3 { left: 46%; top: 4%; width: 7px; height: 7px; }
+
+  .chest.is-open .spark { animation: twinkle 0.9s ease-out both; }
+  .chest.is-open .spark.s2 { animation-delay: 0.08s; }
+  .chest.is-open .spark.s3 { animation-delay: 0.16s; }
+
+  .chest-caption {
+    font-size: clamp(1.15rem, 2.4vh, 1.5rem);
+    font-weight: 800;
+    letter-spacing: 0.01em;
+  }
+
+  .stage.is-drawn .slot-action { animation: from-left 0.42s cubic-bezier(0.2, 0.8, 0.2, 1) both; }
+  .stage.is-drawn .slot-answer { animation: from-right 0.42s cubic-bezier(0.2, 0.8, 0.2, 1) both; }
+
+  .lines {
+    min-height: 2.7em;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    gap: 0.12rem;
+    text-align: center;
+    container-type: inline-size;
+  }
+
+  .line {
+    margin: 0;
+    font-size: clamp(1.05rem, 2.4vw, 2.05rem);
+    font-size: clamp(1.05rem, 3.2cqi, 2.05rem);
+    font-weight: 750;
+    line-height: 1.28;
+  }
+
+  .line.tip { color: var(--muted); font-weight: 700; }
+
+  .lead {
+    font-weight: 800;
+    border-radius: 0.22em;
+    padding: 0.02em 0.16em 0.05em;
+  }
+
+  .lead.ask { color: var(--ask); background: var(--ask-bg); }
+  .lead.yes { color: var(--yes-deep); background: #dcfce7; }
+  .lead.no { color: #fff; background: var(--no); }
+
+  .verb {
+    font-weight: 800;
+    background: #fde68a;
+    border-radius: 0.2em;
+    padding: 0.02em 0.16em 0.05em;
+  }
+
+  .again {
+    align-self: center;
+    width: min(100%, 560px);
+  }
+
+  @keyframes bob {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-7px); }
+  }
+
+  @keyframes twinkle {
+    0% { opacity: 0; transform: translateY(8px) scale(0.4); }
+    35% { opacity: 1; }
+    100% { opacity: 0; transform: translateY(-16px) scale(1); }
+  }
+
+  @keyframes from-left {
+    from { opacity: 0; transform: translateX(-28px) scale(0.96); }
+    to { opacity: 1; transform: none; }
+  }
+
+  @keyframes from-right {
+    from { opacity: 0; transform: translateX(28px) scale(0.96); }
+    to { opacity: 1; transform: none; }
+  }
+
+  @media (max-width: 900px) {
+    .top { flex-direction: column; align-items: center; }
+    .top h1, .top .zh { text-align: center; }
+    .stage.has-result {
+      grid-template-columns: 1fr 1fr;
+      grid-template-rows: minmax(0, 1fr) auto;
+      grid-template-areas:
+        "action answer"
+        "box box";
+    }
+    .stage.has-result .chest {
+      padding-top: 4.25rem;
+      justify-content: flex-end;
+    }
+    .chest-art { width: min(44vw, 220px); }
+    .answer-word { font-size: clamp(3.6rem, 16vw, 7rem); }
+  }
+
+  @media (max-height: 740px) {
+    .screen-start { gap: 0.32rem; }
+    h1 { font-size: clamp(1.6rem, 4.4vw, 2.3rem); }
+    .pattern li { padding: 0.28rem 0.6rem; font-size: clamp(1rem, 2.4vw, 1.4rem); }
+    .go, .again { min-height: 64px; }
+    .slot-label { display: none; }
+    .line { font-size: clamp(1rem, 2.4vw, 1.45rem); }
+  }
+
+  .stage:not(.has-result) {
+    grid-template-columns: 1fr;
+    grid-template-rows: 1fr;
+    grid-template-areas: "box";
+  }
+
+  .stage:not(.has-result) .slot { display: none; }
+
+  .stage:not(.has-result) .chest-art {
+    width: min(70vw, 440px);
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .chest:not(.is-open) .chest-art,
+    .chest.is-open .spark,
+    .stage.is-drawn .slot-action,
+    .stage.is-drawn .slot-answer { animation: none; }
+    .lid, .glow { transition: none; }
+  }
+
+  @media (forced-colors: active) {
+    .slot, .chest, .again, .go, .lead, .verb { outline: 2px solid CanvasText; }
+  }
+</style>
+</head>
+<body class="mode-start">
+<main class="screen screen-start" id="screenStart">
+  <p class="kicker">4A Chapter 6</p>
+  <h1>Draw a card</h1>
+  <p class="instruction">Tap the box. Left: one activity. Right: Yes or No.</p>
+  <p class="zh" lang="zh-Hant">撳中間個箱。左邊出一個活動，右邊出 Yes 或者 No。同學一問一答。</p>
+  <ul class="pattern">
+    <li><span class="tag ask">Ask</span>Can you <span class="blank">______</span> by yourself?</li>
+    <li><span class="tag yes">Yes</span>Yes, I can <span class="blank">______</span> by myself.</li>
+    <li><span class="tag no">No</span>No, I can’t <span class="blank">______</span> by myself.</li>
+  </ul>
+  <button type="button" class="go" id="btnStart">Start</button>
+</main>
+
+<main class="screen screen-play" id="screenPlay" hidden>
+  <header class="top">
+    <h1>Can you … by yourself?</h1>
+    <p class="zh" lang="zh-Hant">撳個箱抽一張</p>
+  </header>
+  <div class="stage" id="stage">
+    <section class="slot slot-action" id="slotAction">
+      <p class="slot-label">Activity</p>
+      <div class="pic-wrap">
+        <img id="pic" alt="" width="720" height="720" hidden draggable="false">
+      </div>
+      <p class="phrase is-wait" id="phrase">Tap the box</p>
+    </section>
+    <div class="chest-col">
+      <button type="button" class="chest" id="chest" aria-label="Draw a card">
+        <span class="chest-art" aria-hidden="true">
+          <span class="spark s1"></span>
+          <span class="spark s2"></span>
+          <span class="spark s3"></span>
+          <span class="lid">
+            <span class="lid-face"></span>
+            <span class="lid-rim"></span>
+            <span class="lid-mark">?</span>
+          </span>
+          <span class="cavity"><span class="glow"></span></span>
+          <span class="body">
+            <span class="strap left"></span>
+            <span class="strap right"></span>
+            <span class="lock"><span class="keyhole"></span></span>
+          </span>
+          <span class="shadow"></span>
+        </span>
+        <span class="chest-caption" id="chestCaption">Tap</span>
+      </button>
+    </div>
+    <section class="slot slot-answer" id="slotAnswer">
+      <p class="slot-label" id="answerLabel">Answer</p>
+      <p class="answer-word" id="answerWord">?</p>
+    </section>
+  </div>
+  <div class="lines" id="lines" aria-live="polite">
+    <p class="line tip" id="lineTip">Tap the box for one question.</p>
+    <p class="line" id="lineAsk" hidden></p>
+    <p class="line" id="lineSay" hidden></p>
+  </div>
+  <button type="button" class="again" id="btnDraw">Draw / 抽卡</button>
+</main>
+
+<script>
+(function () {
+  var APOST = "\u2019";
+  var ACTIVITIES = [
+    { ask: "get dressed", say: "get dressed", img: "illust-get-dressed.jpg?v=1", alt: "A child getting dressed" },
+    { ask: "climb the stairs", say: "climb the stairs", img: "illust-climb-stairs.jpg?v=1", alt: "A child climbing the stairs" },
+    { ask: "ride a bike", say: "ride a bike", img: "illust-ride-bike.jpg?v=1", alt: "A child riding a bike" },
+    { ask: "make breakfast", say: "make breakfast", img: "illust-make-breakfast.jpg?v=1", alt: "A child making breakfast" },
+    { ask: "comb your hair", say: "comb my hair", img: "illust-comb-hair.jpg?v=1", alt: "A child combing their hair" },
+    { ask: "tie your shoelaces", say: "tie my shoelaces", img: "illust-tie-shoelaces.jpg?v=1", alt: "A child tying shoelaces" },
+    { ask: "pack your school bag", say: "pack my school bag", img: "illust-pack-bag.jpg?v=1", alt: "A child packing a school bag" },
+    { ask: "do up your buttons", say: "do up my buttons", img: "illust-buttons.jpg?v=1", alt: "A child doing up buttons" },
+    { ask: "carry your school bag", say: "carry my school bag", img: "illust-carry-bag.jpg?v=1", alt: "A child carrying a school bag" },
+    { ask: "tidy your toys", say: "tidy my toys", img: "illust-tidy-toys.jpg?v=1", alt: "A child tidying toys" }
+  ];
+
+  var screenStart = document.getElementById("screenStart");
+  var screenPlay = document.getElementById("screenPlay");
+  var btnStart = document.getElementById("btnStart");
+  var btnDraw = document.getElementById("btnDraw");
+  var chest = document.getElementById("chest");
+  var chestCaption = document.getElementById("chestCaption");
+  var stage = document.getElementById("stage");
+  var slotAction = document.getElementById("slotAction");
+  var slotAnswer = document.getElementById("slotAnswer");
+  var pic = document.getElementById("pic");
+  var phrase = document.getElementById("phrase");
+  var answerWord = document.getElementById("answerWord");
+  var lineTip = document.getElementById("lineTip");
+  var lineAsk = document.getElementById("lineAsk");
+  var lineSay = document.getElementById("lineSay");
+
+  var mode = "start";
+  var locked = false;
+  var lastIndex = -1;
+  var reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+  ACTIVITIES.forEach(function (item) {
+    var preload = new Image();
+    preload.src = item.img;
+  });
+
+  function setMode(next) {
+    mode = next;
+    document.body.className = "mode-" + next;
+    screenStart.hidden = next !== "start";
+    screenPlay.hidden = next !== "play";
+  }
+
+  function pickActivity() {
+    var n = ACTIVITIES.length;
+    var i = Math.floor(Math.random() * n);
+    if (n > 1 && i === lastIndex) {
+      i = (i + 1 + Math.floor(Math.random() * (n - 1))) % n;
+    }
+    lastIndex = i;
+    return ACTIVITIES[i];
+  }
+
+  function pickSide() {
+    return Math.random() < 0.5 ? "yes" : "no";
+  }
+
+  function fillLine(el, leadClass, lead, verb, tail) {
+    var leadEl = document.createElement("span");
+    leadEl.className = "lead " + leadClass;
+    leadEl.textContent = lead;
+    var verbEl = document.createElement("span");
+    verbEl.className = "verb";
+    verbEl.textContent = verb;
+    el.replaceChildren(leadEl, document.createTextNode(" "), verbEl, document.createTextNode(" " + tail));
+  }
+
+  function showPair(item, side) {
+    if (side !== "yes" && side !== "no") return;
+    slotAction.classList.add("is-filled");
+    phrase.classList.remove("is-wait");
+    phrase.textContent = item.ask;
+    if (pic.getAttribute("src") !== item.img) pic.src = item.img;
+    pic.alt = item.alt;
+    pic.hidden = false;
+
+    slotAnswer.className = "slot slot-answer is-" + side;
+    answerWord.textContent = side === "yes" ? "Yes" : "No";
+
+    lineTip.hidden = true;
+    lineAsk.hidden = false;
+    lineSay.hidden = false;
+    fillLine(lineAsk, "ask", "Can you", item.ask, "by yourself?");
+    if (side === "yes") fillLine(lineSay, "yes", "Yes, I can", item.say, "by myself.");
+    else fillLine(lineSay, "no", "No, I can" + APOST + "t", item.say, "by myself.");
+
+    chestCaption.textContent = "\u518d\u62bd";
+    chest.setAttribute("aria-label", "Draw again");
+    btnDraw.textContent = "\u518d\u62bd / Draw again";
+  }
+
+  function replayIn() {
+    stage.classList.remove("is-drawn");
+    void stage.offsetWidth;
+    stage.classList.add("has-result");
+    stage.classList.add("is-drawn");
+  }
+
+  function draw() {
+    if (mode !== "play" || locked) return;
+    var item = pickActivity();
+    var side = pickSide();
+    var wasOpen = chest.classList.contains("is-open");
+    locked = true;
+    if (wasOpen && !reduceMotion) {
+      chest.classList.remove("is-open");
+      stage.classList.remove("is-drawn");
+    }
+    window.setTimeout(function () {
+      showPair(item, side);
+      chest.classList.add("is-open");
+      replayIn();
+      window.setTimeout(function () { locked = false; }, reduceMotion ? 0 : 380);
+    }, wasOpen && !reduceMotion ? 280 : 0);
+  }
+
+  btnStart.addEventListener("click", function () {
+    setMode("play");
+    chest.focus({ preventScroll: true });
+  });
+
+  chest.addEventListener("click", draw);
+  btnDraw.addEventListener("click", draw);
+
+  document.addEventListener("keydown", function (event) {
+    if (mode !== "play") return;
+    if (event.metaKey || event.ctrlKey || event.altKey || event.repeat) return;
+    var key = event.key;
+    if (key === "ArrowRight" || key === "ArrowDown" || key === "PageDown") {
+      event.preventDefault();
+      draw();
+    }
+  });
+
+  setMode("start");
+})();
+</script>
+</body>
+</html>
