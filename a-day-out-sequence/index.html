@@ -1,0 +1,1134 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr" translate="no">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="google" content="notranslate">
+<meta name="theme-color" content="#fff6e8">
+<link rel="icon" href="data:,">
+<title>A day out</title>
+<!-- A day out sequence v=1 · cache-bust ?v=1 -->
+<!-- Classroom URL: https://jerrywang644-max.github.io/supermarket-race/a-day-out-sequence/?v=1 -->
+<style>
+  :root {
+    --paper: #fff6e8;
+    --ink: #1c1712;
+    --muted: #5e564b;
+    --line: #e4d3b8;
+    --card: #fffcf7;
+    --ask: #08386a;
+    --ask-bg: #d7e8fb;
+    --go: #0f5c40;
+    --go-press: #0c4a34;
+    --ok: #166534;
+    --ok-bg: #dcfce7;
+    --bad: #9f1239;
+    --bad-line: #e11d48;
+    --bad-bg: #fff1f2;
+  }
+
+  * { box-sizing: border-box; }
+
+  html {
+    color-scheme: light;
+    -webkit-text-size-adjust: 100%;
+    text-size-adjust: 100%;
+  }
+
+  html, body {
+    margin: 0;
+    background:
+      radial-gradient(900px 420px at 8% -10%, #ffe3a3 0%, transparent 62%),
+      radial-gradient(760px 400px at 112% 0%, #c9ecff 0%, transparent 58%),
+      radial-gradient(680px 380px at 50% 120%, #d7f5cf 0%, transparent 55%),
+      var(--paper);
+    color: var(--ink);
+  }
+
+  body {
+    min-height: 100vh;
+    min-height: 100dvh;
+    font-family: system-ui, -apple-system, "Segoe UI", "PingFang HK", "PingFang TC", "Microsoft JhengHei", "Noto Sans TC", "WenQuanYi Micro Hei", sans-serif;
+    user-select: none;
+    -webkit-user-select: none;
+  }
+
+  body.mode-play {
+    height: 100vh;
+    height: 100dvh;
+    overflow: hidden;
+    overscroll-behavior: none;
+  }
+
+  button {
+    font-family: inherit;
+    color: inherit;
+    cursor: pointer;
+    -webkit-tap-highlight-color: transparent;
+    touch-action: manipulation;
+  }
+
+  button:focus { outline: none; }
+
+  button:focus-visible {
+    outline: 3px solid var(--ask);
+    outline-offset: 3px;
+  }
+
+  [hidden] { display: none !important; }
+
+  .screen {
+    width: min(1360px, 100%);
+    margin: 0 auto;
+    padding:
+      max(0.55rem, env(safe-area-inset-top))
+      max(0.75rem, env(safe-area-inset-right))
+      max(0.55rem, env(safe-area-inset-bottom))
+      max(0.75rem, env(safe-area-inset-left));
+  }
+
+  .screen-start,
+  .screen-end {
+    min-height: 100vh;
+    min-height: 100dvh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: clamp(0.45rem, 1.5vh, 0.95rem);
+    text-align: center;
+  }
+
+  .kicker {
+    margin: 0;
+    color: var(--go);
+    font-size: clamp(0.95rem, 2vw, 1.15rem);
+    font-weight: 800;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+  }
+
+  h1 {
+    margin: 0;
+    font-size: clamp(2.1rem, 5.2vw, 3.6rem);
+    font-weight: 800;
+    letter-spacing: -0.03em;
+    line-height: 1.12;
+  }
+
+  .instruction {
+    margin: 0;
+    max-width: 40rem;
+    font-size: clamp(1.25rem, 2.7vw, 1.75rem);
+    font-weight: 750;
+    line-height: 1.35;
+  }
+
+  .words {
+    list-style: none;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 0.55rem;
+    width: min(100%, 920px);
+    margin: 0;
+    padding: 0;
+  }
+
+  .words li {
+    background: var(--ask-bg);
+    color: var(--ask);
+    border-radius: 999px;
+    padding: 0.4rem 1rem;
+    font-size: clamp(1.35rem, 3vw, 2rem);
+    font-weight: 800;
+    line-height: 1.2;
+  }
+
+  .go {
+    min-width: min(100%, 320px);
+    min-height: 76px;
+    padding: 0.4rem 1.6rem;
+    border: 4px solid var(--go);
+    border-radius: 20px;
+    background: var(--go);
+    color: #fff;
+    font-size: clamp(1.55rem, 3.6vh, 2.2rem);
+    font-weight: 800;
+  }
+
+  .go:active { background: var(--go-press); border-color: var(--go-press); }
+
+  .screen-play {
+    height: 100vh;
+    height: 100dvh;
+    display: flex;
+    flex-direction: column;
+    gap: clamp(0.3rem, 0.9vh, 0.6rem);
+    overflow: auto;
+  }
+
+  .bar {
+    flex: 0 0 auto;
+    display: flex;
+    align-items: baseline;
+  }
+
+  .bar p {
+    margin: 0;
+    font-size: clamp(1.15rem, 2.5vw, 1.55rem);
+    font-weight: 800;
+  }
+
+  .slots,
+  .bank {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: clamp(0.4rem, 1vw, 0.75rem);
+    min-height: 0;
+  }
+
+  .slots { flex: 1.05 1 0; min-height: 148px; }
+  .bank { flex: 0.95 1 0; min-height: 140px; }
+
+  .slot,
+  .card,
+  .placeholder {
+    min-width: 0;
+    min-height: 0;
+    height: 100%;
+    border-radius: 22px;
+  }
+
+  .slot,
+  .card {
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    justify-content: center;
+    gap: 0.15rem;
+    padding: 0.35rem 0.45rem 0.45rem;
+    text-align: center;
+  }
+
+  .slot {
+    border: 4px dashed #d7cbb8;
+    background: rgba(255, 252, 247, 0.72);
+  }
+
+  .slot.is-empty { justify-content: center; }
+
+  .slot.is-filled {
+    border-style: solid;
+    border-color: #efe6d8;
+    background: var(--card);
+    box-shadow: 0 8px 18px rgba(48, 34, 16, 0.06);
+  }
+
+  .slot.is-ready {
+    border-color: var(--ask);
+    background: #f3f8ff;
+  }
+
+  .slot.is-wrong {
+    border-style: solid;
+    border-color: var(--bad-line);
+    background: var(--bad-bg);
+    box-shadow: inset 0 0 0 3px var(--bad-line);
+  }
+
+  .slot.is-ok {
+    border-style: solid;
+    border-color: var(--ok);
+    background: var(--ok-bg);
+  }
+
+  .screen-play.is-solved .slot { cursor: default; }
+
+  .card {
+    border: 4px solid #efe6d8;
+    background: var(--card);
+    box-shadow: 0 8px 18px rgba(48, 34, 16, 0.06);
+  }
+
+  .card.is-selected {
+    border-color: var(--ask);
+    background: #e8f1fc;
+    box-shadow: 0 0 0 4px #93c5fd;
+  }
+
+  .card:active,
+  .slot:active { background: #f6f0e6; }
+
+  .slot.is-wrong:active { background: #ffe4e6; }
+  .slot.is-ok:active { background: var(--ok-bg); }
+
+  .placeholder {
+    border: 0;
+    background: transparent;
+  }
+
+  .bank.is-empty { display: none; }
+
+  .slot-label {
+    flex: 0 0 auto;
+    align-self: center;
+    margin: 0 0 0.15rem;
+    padding: 0.08em 0.7em 0.12em;
+    border-radius: 999px;
+    background: var(--ask-bg);
+    color: var(--ask);
+    font-size: clamp(1rem, 1.8vw, 1.35rem);
+    font-weight: 800;
+    line-height: 1.3;
+  }
+
+  .slot.is-empty .slot-label {
+    margin: 0;
+    background: transparent;
+    font-size: clamp(1.55rem, 3vw, 2.5rem);
+  }
+
+  .slot.is-wrong .slot-label {
+    background: #ffe4e6;
+    color: var(--bad);
+  }
+
+  .slot.is-ok .slot-label {
+    background: #bbf7d0;
+    color: var(--ok);
+  }
+
+  .art {
+    flex: 0 1 auto;
+    width: 100%;
+    height: clamp(72px, 16vh, 156px);
+    min-height: 64px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .art svg {
+    display: block;
+    width: 100%;
+    height: 100%;
+  }
+
+  .phrase {
+    flex: 0 0 auto;
+    margin: 0.15rem 0 0;
+    min-height: 2.4em;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: clamp(1.02rem, 1.7vw, 1.4rem);
+    font-weight: 800;
+    line-height: 1.2;
+    text-wrap: balance;
+  }
+
+  .status {
+    flex: 0 0 auto;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 0.35rem;
+    min-height: 2.6rem;
+  }
+
+  .screen-play.is-full .slots {
+    flex: 0 0 auto;
+    height: min(420px, 46vh);
+    min-height: 220px;
+  }
+
+  .screen-play.is-full .status { margin-top: 0.35rem; }
+
+  .screen-play.is-solved .slots {
+    flex: 0 1 30%;
+    min-height: 112px;
+    max-height: 30vh;
+  }
+
+  .screen-play.is-solved .status {
+    flex: 1 1 auto;
+    min-height: 0;
+    overflow: auto;
+  }
+
+  .feedback {
+    margin: 0;
+    text-align: center;
+    font-size: clamp(1.15rem, 2.4vw, 1.6rem);
+    font-weight: 800;
+    line-height: 1.3;
+  }
+
+  .feedback.is-hint { color: var(--ink); }
+  .feedback.is-bad { color: var(--bad); }
+
+  .readout {
+    width: min(100%, 980px);
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 0.35rem;
+  }
+
+  .great {
+    margin: 0;
+    text-align: center;
+    color: var(--ok);
+    font-size: clamp(2rem, 5vh, 3.1rem);
+    font-weight: 800;
+    line-height: 1.05;
+  }
+
+  .sentences {
+    list-style: none;
+    width: 100%;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 0.3rem;
+  }
+
+  .sentences li {
+    background: var(--card);
+    border: 3px solid var(--line);
+    border-radius: 16px;
+    padding: 0.32rem 0.75rem;
+    text-align: center;
+    font-size: clamp(1.2rem, 2.5vw, 1.95rem);
+    font-weight: 800;
+    line-height: 1.3;
+  }
+
+  .cue {
+    display: inline-block;
+    color: var(--ask);
+    background: var(--ask-bg);
+    border-radius: 0.35em;
+    padding: 0.02em 0.32em 0.06em;
+    font-weight: 800;
+    white-space: nowrap;
+  }
+
+  .footer {
+    flex: 0 0 auto;
+    display: flex;
+    justify-content: center;
+    min-height: 0;
+  }
+
+  .sr-only {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    padding: 0;
+    margin: -1px;
+    overflow: hidden;
+    clip: rect(0, 0, 0, 0);
+    white-space: nowrap;
+    border: 0;
+  }
+
+  .slot { position: relative; }
+
+  @media (max-width: 800px) {
+    .slots,
+    .bank { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    body.mode-play { height: auto; overflow: auto; }
+    .screen-play { height: auto; min-height: 100vh; min-height: 100dvh; }
+    .slots, .bank { min-height: 180px; }
+  }
+
+  @media (max-height: 720px) and (min-width: 801px) {
+    .go { min-height: 60px; font-size: 1.4rem; }
+    .slots { min-height: 112px; }
+    .bank { min-height: 104px; }
+    .phrase { font-size: 0.98rem; min-height: 2.2em; }
+    .art { height: clamp(64px, 14vh, 120px); }
+    .sentences li { font-size: 1.12rem; padding: 0.22rem 0.55rem; }
+    .great { font-size: 1.7rem; }
+    .slot.is-empty .slot-label { font-size: 1.45rem; }
+  }
+
+  @media (forced-colors: active) {
+    .slot, .card, .go, .cue, .words li { outline: 2px solid CanvasText; }
+  }
+</style>
+</head>
+<body class="mode-start">
+<main class="screen screen-start" id="screenStart">
+  <p class="kicker">3A Chapter 5</p>
+  <h1>A day out</h1>
+  <p class="instruction">Put the steps in order.</p>
+  <ul class="words">
+    <li>First</li>
+    <li>Next</li>
+    <li>Then</li>
+    <li>Finally</li>
+  </ul>
+  <button type="button" class="go" id="btnStart">Start</button>
+</main>
+
+<main class="screen screen-play" id="screenPlay" hidden>
+  <div class="bar">
+    <p id="progress">Outing 1 / 4</p>
+  </div>
+  <div class="slots" id="slots"></div>
+  <div class="bank" id="bank"></div>
+  <div class="status" id="status" role="status" aria-live="polite">
+    <div class="readout" id="readout" hidden>
+      <p class="great" id="great">Great!</p>
+      <ul class="sentences" id="sentences"></ul>
+    </div>
+    <p class="feedback is-hint" id="feedback">Tap a card. Then tap First, Next, Then, or Finally.</p>
+  </div>
+  <div class="footer">
+    <button type="button" class="go" id="btnCheck" hidden>Check</button>
+    <button type="button" class="go" id="btnNext" hidden>Next</button>
+  </div>
+</main>
+
+<main class="screen screen-end" id="screenEnd" hidden>
+  <h1 id="endTitle">Well done!</h1>
+  <p class="instruction">You can plan a day out.</p>
+  <ul class="words">
+    <li>First</li>
+    <li>Next</li>
+    <li>Then</li>
+    <li>Finally</li>
+  </ul>
+  <button type="button" class="go" id="btnAgain">Play again</button>
+</main>
+
+<noscript><p class="instruction">This game needs JavaScript.</p></noscript>
+
+<script>
+(function () {
+  var WORDS = ["First", "Next", "Then", "Finally"];
+  var INK = "#1c1712";
+
+  function picture(bg, inner) {
+    return '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 148" width="200" height="148" preserveAspectRatio="xMidYMid meet" aria-hidden="true" focusable="false">' +
+      '<rect width="200" height="148" rx="18" fill="' + bg + '"/>' + inner + '</svg>';
+  }
+
+  function sun(x, y) {
+    return '<circle cx="' + x + '" cy="' + y + '" r="15" fill="#ffd15c" stroke="' + INK + '" stroke-width="3"/>';
+  }
+
+  function checks(x, y, cols, rows, size) {
+    var out = "";
+    var r;
+    var c;
+    for (r = 0; r < rows; r++) {
+      for (c = 0; c < cols; c++) {
+        if ((r + c) % 2 === 0) {
+          out += '<rect x="' + (x + c * size) + '" y="' + (y + r * size) + '" width="' + size + '" height="' + size + '" fill="#fff"/>';
+        }
+      }
+    }
+    return out;
+  }
+
+  var ART = {
+    park: picture("#c5e8ff",
+      sun(168, 30) +
+      '<rect y="102" width="200" height="46" fill="#7dce6a"/>' +
+      '<path d="M62 148 L92 108 H108 L138 148 Z" fill="#efd3a2" stroke="' + INK + '" stroke-width="3" stroke-linejoin="round"/>' +
+      '<rect x="26" y="78" width="12" height="36" rx="2" fill="#8a5a32" stroke="' + INK + '" stroke-width="3"/>' +
+      '<circle cx="32" cy="66" r="22" fill="#3e9a45" stroke="' + INK + '" stroke-width="3"/>' +
+      '<rect x="158" y="82" width="12" height="32" rx="2" fill="#8a5a32" stroke="' + INK + '" stroke-width="3"/>' +
+      '<circle cx="164" cy="70" r="20" fill="#2f8a3e" stroke="' + INK + '" stroke-width="3"/>' +
+      '<rect x="128" y="108" width="34" height="7" rx="2" fill="#d0904a" stroke="' + INK + '" stroke-width="2.5"/>' +
+      '<rect x="128" y="100" width="34" height="7" rx="2" fill="#e0a85c" stroke="' + INK + '" stroke-width="2.5"/>' +
+      '<rect x="132" y="115" width="4" height="12" fill="' + INK + '"/>' +
+      '<rect x="154" y="115" width="4" height="12" fill="' + INK + '"/>' +
+      '<line x1="56" y1="128" x2="56" y2="116" stroke="#2f7d38" stroke-width="3" stroke-linecap="round"/>' +
+      '<circle cx="56" cy="112" r="5" fill="#ff5d7a" stroke="' + INK + '" stroke-width="2"/>'
+    ),
+    swings: picture("#d7f2ff",
+      '<rect y="122" width="200" height="26" fill="#8ed56b"/>' +
+      '<polyline points="28,122 62,28 96,122" fill="none" stroke="#3e4c5e" stroke-width="6" stroke-linejoin="round" stroke-linecap="round"/>' +
+      '<polyline points="104,122 138,28 172,122" fill="none" stroke="#3e4c5e" stroke-width="6" stroke-linejoin="round" stroke-linecap="round"/>' +
+      '<line x1="62" y1="34" x2="138" y2="34" stroke="#3e4c5e" stroke-width="6" stroke-linecap="round"/>' +
+      '<line x1="74" y1="34" x2="70" y2="84" stroke="' + INK + '" stroke-width="2.5"/>' +
+      '<line x1="92" y1="34" x2="96" y2="84" stroke="' + INK + '" stroke-width="2.5"/>' +
+      '<rect x="64" y="82" width="38" height="8" rx="3" fill="#ef4d4d" stroke="' + INK + '" stroke-width="2.5"/>' +
+      '<line x1="118" y1="34" x2="116" y2="72" stroke="' + INK + '" stroke-width="2.5"/>' +
+      '<line x1="140" y1="34" x2="146" y2="72" stroke="' + INK + '" stroke-width="2.5"/>' +
+      '<circle cx="130" cy="64" r="11" fill="#ffc9a3" stroke="' + INK + '" stroke-width="2.5"/>' +
+      '<path d="M119 64 Q130 48 141 64" fill="#3b2a1a"/>' +
+      '<circle cx="126" cy="64" r="1.6" fill="' + INK + '"/>' +
+      '<circle cx="135" cy="64" r="1.6" fill="' + INK + '"/>' +
+      '<path d="M126 70 Q130 74 134 70" fill="none" stroke="' + INK + '" stroke-width="1.8" stroke-linecap="round"/>' +
+      '<rect x="120" y="74" width="20" height="14" rx="4" fill="#3b82f6" stroke="' + INK + '" stroke-width="2.5"/>' +
+      '<rect x="110" y="86" width="42" height="8" rx="3" fill="#2563eb" stroke="' + INK + '" stroke-width="2.5"/>' +
+      '<line x1="124" y1="94" x2="118" y2="112" stroke="' + INK + '" stroke-width="3" stroke-linecap="round"/>' +
+      '<line x1="138" y1="94" x2="146" y2="112" stroke="' + INK + '" stroke-width="3" stroke-linecap="round"/>'
+    ),
+    picnic: picture("#e5f6d4",
+      '<rect x="22" y="46" width="156" height="84" rx="12" fill="#d64545" stroke="' + INK + '" stroke-width="3"/>' +
+      checks(34, 56, 8, 4, 16) +
+      '<rect x="22" y="46" width="156" height="84" rx="12" fill="none" stroke="' + INK + '" stroke-width="3"/>' +
+      '<circle cx="58" cy="78" r="13" fill="#e23b3b" stroke="' + INK + '" stroke-width="3"/>' +
+      '<rect x="56" y="64" width="4" height="8" rx="1" fill="#2f7d38"/>' +
+      '<polygon points="74,110 122,110 98,76" fill="#f6e2b8" stroke="' + INK + '" stroke-width="3" stroke-linejoin="round"/>' +
+      '<path d="M86 100 H110" stroke="#6fbe55" stroke-width="5" stroke-linecap="round"/>' +
+      '<path d="M90 92 H106" stroke="#e07a3d" stroke-width="4" stroke-linecap="round"/>' +
+      '<path d="M124 96 h42 v20 a8 8 0 0 1 -8 8 h-26 a8 8 0 0 1 -8 -8 z" fill="#c4843c" stroke="' + INK + '" stroke-width="3"/>' +
+      '<rect x="122" y="90" width="46" height="8" rx="2" fill="#e0b15a" stroke="' + INK + '" stroke-width="3"/>' +
+      '<path d="M136 90 Q145 68 154 90" fill="none" stroke="' + INK + '" stroke-width="3"/>'
+    ),
+    home: picture("#d5ecff",
+      sun(170, 28) +
+      '<rect y="112" width="200" height="36" fill="#7dce6a"/>' +
+      '<rect x="124" y="40" width="16" height="26" fill="#e25b4a" stroke="' + INK + '" stroke-width="3"/>' +
+      '<rect x="46" y="74" width="108" height="52" fill="#ffe08a" stroke="' + INK + '" stroke-width="3"/>' +
+      '<polygon points="100,30 36,78 164,78" fill="#e25b4a" stroke="' + INK + '" stroke-width="3" stroke-linejoin="round"/>' +
+      '<rect x="88" y="96" width="24" height="30" rx="2" fill="#c47a3a" stroke="' + INK + '" stroke-width="3"/>' +
+      '<circle cx="106" cy="112" r="2.2" fill="' + INK + '"/>' +
+      '<rect x="58" y="88" width="20" height="18" rx="2" fill="#d7f3ff" stroke="' + INK + '" stroke-width="3"/>' +
+      '<rect x="122" y="88" width="20" height="18" rx="2" fill="#d7f3ff" stroke="' + INK + '" stroke-width="3"/>' +
+      '<path d="M68 88 v18 M58 97 h20 M132 88 v18 M122 97 h20" fill="none" stroke="' + INK + '" stroke-width="2"/>' +
+      '<rect x="90" y="126" width="20" height="22" fill="#efd3a2"/>'
+    ),
+    beach: picture("#b7e3fb",
+      sun(34, 32) +
+      '<rect y="78" width="200" height="26" fill="#1f8fd0"/>' +
+      '<path d="M0 84 Q25 74 50 84 T100 84 T150 84 T200 84" fill="none" stroke="#fff" stroke-width="4"/>' +
+      '<rect y="104" width="200" height="44" fill="#f6d7a2"/>' +
+      '<path d="M78 100 A36 36 0 0 1 150 100 Z" fill="#ff5d7a" stroke="' + INK + '" stroke-width="3"/>' +
+      '<path d="M114 66 V100" stroke="#fff" stroke-width="7"/>' +
+      '<line x1="114" y1="100" x2="114" y2="126" stroke="' + INK + '" stroke-width="3" stroke-linecap="round"/>' +
+      '<ellipse cx="48" cy="126" rx="11" ry="6" fill="#fff" stroke="' + INK + '" stroke-width="2"/>'
+    ),
+    sandcastle: picture("#fff0d2",
+      '<rect width="200" height="72" fill="#c5e8ff"/>' +
+      sun(28, 28) +
+      '<rect y="86" width="200" height="62" fill="#f3d09a"/>' +
+      '<rect x="46" y="70" width="30" height="48" fill="#f0c27a" stroke="' + INK + '" stroke-width="3"/>' +
+      '<rect x="84" y="46" width="40" height="72" fill="#e8b45e" stroke="' + INK + '" stroke-width="3"/>' +
+      '<rect x="132" y="74" width="28" height="44" fill="#f0c27a" stroke="' + INK + '" stroke-width="3"/>' +
+      '<rect x="46" y="60" width="10" height="14" fill="#f0c27a" stroke="' + INK + '" stroke-width="2.5"/>' +
+      '<rect x="66" y="60" width="10" height="14" fill="#f0c27a" stroke="' + INK + '" stroke-width="2.5"/>' +
+      '<rect x="84" y="36" width="12" height="14" fill="#e8b45e" stroke="' + INK + '" stroke-width="2.5"/>' +
+      '<rect x="112" y="36" width="12" height="14" fill="#e8b45e" stroke="' + INK + '" stroke-width="2.5"/>' +
+      '<rect x="132" y="64" width="9" height="14" fill="#f0c27a" stroke="' + INK + '" stroke-width="2.5"/>' +
+      '<rect x="151" y="64" width="9" height="14" fill="#f0c27a" stroke="' + INK + '" stroke-width="2.5"/>' +
+      '<path d="M96 118 v-22 a8 8 0 0 1 16 0 v22" fill="#c4843c" stroke="' + INK + '" stroke-width="2.5"/>' +
+      '<line x1="104" y1="36" x2="104" y2="16" stroke="' + INK + '" stroke-width="3"/>' +
+      '<polygon points="104,16 126,22 104,28" fill="#e23b3b" stroke="' + INK + '" stroke-width="2" stroke-linejoin="round"/>'
+    ),
+    swim: picture("#7ec8ea",
+      sun(168, 28) +
+      '<rect y="72" width="200" height="76" fill="#1f8fd0"/>' +
+      '<path d="M0 78 Q25 66 50 78 T100 78 T150 78 T200 78 V148 H0 Z" fill="#1f8fd0"/>' +
+      '<path d="M0 86 Q25 76 50 86 T100 86 T150 86 T200 86" fill="none" stroke="#fff" stroke-width="4"/>' +
+      '<path d="M0 112 Q25 102 50 112 T100 112 T150 112 T200 112" fill="none" stroke="#b9e6ff" stroke-width="4"/>' +
+      '<circle cx="92" cy="70" r="16" fill="#ffc9a3" stroke="' + INK + '" stroke-width="3"/>' +
+      '<path d="M76 70 Q92 46 108 70" fill="#ff5d7a" stroke="' + INK + '" stroke-width="3"/>' +
+      '<circle cx="86" cy="70" r="2" fill="' + INK + '"/>' +
+      '<circle cx="100" cy="70" r="2" fill="' + INK + '"/>' +
+      '<path d="M86 78 Q92 84 98 78" fill="none" stroke="' + INK + '" stroke-width="2" stroke-linecap="round"/>' +
+      '<path d="M108 86 Q136 74 158 96" fill="none" stroke="#ffc9a3" stroke-width="8" stroke-linecap="round"/>' +
+      '<path d="M108 86 Q136 74 158 96" fill="none" stroke="' + INK + '" stroke-width="3" stroke-linecap="round"/>'
+    ),
+    museum: picture("#d9ecff",
+      '<rect x="30" y="118" width="140" height="12" rx="2" fill="#d9d3c7" stroke="' + INK + '" stroke-width="3"/>' +
+      '<rect x="42" y="108" width="116" height="12" fill="#e7e1d6" stroke="' + INK + '" stroke-width="3"/>' +
+      '<polygon points="100,26 38,62 162,62" fill="#f7f1e6" stroke="' + INK + '" stroke-width="3" stroke-linejoin="round"/>' +
+      '<rect x="48" y="60" width="104" height="50" fill="#f4efe6" stroke="' + INK + '" stroke-width="3"/>' +
+      '<rect x="92" y="82" width="16" height="28" fill="#8d6a45" stroke="' + INK + '" stroke-width="2.5"/>' +
+      '<rect x="58" y="66" width="12" height="44" fill="#fff" stroke="' + INK + '" stroke-width="3"/>' +
+      '<rect x="78" y="66" width="12" height="44" fill="#fff" stroke="' + INK + '" stroke-width="3"/>' +
+      '<rect x="110" y="66" width="12" height="44" fill="#fff" stroke="' + INK + '" stroke-width="3"/>' +
+      '<rect x="130" y="66" width="12" height="44" fill="#fff" stroke="' + INK + '" stroke-width="3"/>'
+    ),
+    dinosaur: picture("#e4f6d8",
+      '<rect y="112" width="200" height="36" fill="#cfe8a4"/>' +
+      '<ellipse cx="78" cy="108" rx="40" ry="22" fill="#58b368" stroke="' + INK + '" stroke-width="3"/>' +
+      '<path d="M46 112 C28 104 22 84 36 76" fill="none" stroke="#58b368" stroke-width="10" stroke-linecap="round"/>' +
+      '<path d="M46 112 C28 104 22 84 36 76" fill="none" stroke="' + INK + '" stroke-width="3" stroke-linecap="round"/>' +
+      '<rect x="102" y="48" width="16" height="62" rx="8" fill="#58b368" stroke="' + INK + '" stroke-width="3"/>' +
+      '<circle cx="132" cy="46" r="20" fill="#58b368" stroke="' + INK + '" stroke-width="3"/>' +
+      '<ellipse cx="116" cy="52" rx="16" ry="12" fill="#58b368" stroke="' + INK + '" stroke-width="3"/>' +
+      '<circle cx="140" cy="42" r="3" fill="' + INK + '"/>' +
+      '<circle cx="141" cy="41" r="1" fill="#fff"/>' +
+      '<path d="M136 52 Q144 58 152 52" fill="none" stroke="' + INK + '" stroke-width="2" stroke-linecap="round"/>' +
+      '<ellipse cx="154" cy="50" rx="8" ry="5" fill="#7dce8a" stroke="' + INK + '" stroke-width="2.5"/>' +
+      '<rect x="62" y="120" width="8" height="18" rx="3" fill="#58b368" stroke="' + INK + '" stroke-width="2.5"/>' +
+      '<rect x="80" y="122" width="8" height="16" rx="3" fill="#58b368" stroke="' + INK + '" stroke-width="2.5"/>' +
+      '<circle cx="70" cy="100" r="5" fill="#3e9a45"/>' +
+      '<circle cx="88" cy="112" r="4" fill="#3e9a45"/>' +
+      '<circle cx="108" cy="70" r="4" fill="#3e9a45"/>'
+    ),
+    draw: picture("#fff6ea",
+      '<rect x="48" y="16" width="104" height="116" rx="6" fill="#fff" stroke="' + INK + '" stroke-width="3"/>' +
+      '<circle cx="78" cy="46" r="12" fill="#ffd15c" stroke="' + INK + '" stroke-width="2.5"/>' +
+      '<polygon points="100,62 78,84 122,84" fill="#e25b4a" stroke="' + INK + '" stroke-width="2.5" stroke-linejoin="round"/>' +
+      '<rect x="84" y="84" width="32" height="28" fill="#ffe08a" stroke="' + INK + '" stroke-width="2.5"/>' +
+      '<rect x="94" y="98" width="10" height="14" fill="#c47a3a" stroke="' + INK + '" stroke-width="2"/>' +
+      '<g transform="rotate(-28 24 78)">' +
+        '<rect x="12" y="62" width="16" height="54" rx="4" fill="#3b82f6" stroke="' + INK + '" stroke-width="2.5"/>' +
+        '<polygon points="12,62 28,62 20,50" fill="#f4d35e" stroke="' + INK + '" stroke-width="2.5" stroke-linejoin="round"/>' +
+      '</g>' +
+      '<g transform="rotate(24 176 96)">' +
+        '<rect x="164" y="78" width="16" height="54" rx="4" fill="#e23b3b" stroke="' + INK + '" stroke-width="2.5"/>' +
+        '<polygon points="164,78 180,78 172,66" fill="#f4d35e" stroke="' + INK + '" stroke-width="2.5" stroke-linejoin="round"/>' +
+      '</g>'
+    ),
+    postcard: picture("#f6f0e4",
+      '<g transform="rotate(-7 100 74)">' +
+        '<rect x="32" y="30" width="128" height="88" rx="6" fill="#fff" stroke="' + INK + '" stroke-width="3"/>' +
+        '<rect x="42" y="40" width="64" height="68" rx="4" fill="#bfe8ff" stroke="' + INK + '" stroke-width="2.5"/>' +
+        '<circle cx="60" cy="56" r="8" fill="#ffd15c" stroke="' + INK + '" stroke-width="2"/>' +
+        '<rect x="42" y="78" width="64" height="30" fill="#7dce6a"/>' +
+        '<path d="M42 86 Q58 74 74 86 T106 86 V108 H42 Z" fill="#1f8fd0"/>' +
+        '<rect x="118" y="42" width="30" height="36" rx="2" fill="#f7c1d4" stroke="' + INK + '" stroke-width="2.5"/>' +
+        '<rect x="122" y="46" width="22" height="28" fill="none" stroke="#e23b3b" stroke-width="2" stroke-dasharray="3 2"/>' +
+        '<line x1="116" y1="90" x2="150" y2="90" stroke="#c4b8a6" stroke-width="3" stroke-linecap="round"/>' +
+        '<line x1="116" y1="102" x2="144" y2="102" stroke="#c4b8a6" stroke-width="3" stroke-linecap="round"/>' +
+      '</g>' +
+      '<circle cx="168" cy="118" r="16" fill="#f0c14a" stroke="' + INK + '" stroke-width="3"/>' +
+      '<circle cx="168" cy="118" r="9" fill="none" stroke="#a16207" stroke-width="2"/>'
+    ),
+    zoo: picture("#e3f6d4",
+      '<rect width="200" height="86" fill="#c9ecff"/>' +
+      sun(28, 28) +
+      '<rect y="86" width="200" height="62" fill="#8ed56b"/>' +
+      '<rect x="92" y="36" width="16" height="62" rx="6" fill="#f4c542" stroke="' + INK + '" stroke-width="3"/>' +
+      '<circle cx="112" cy="34" r="16" fill="#f4c542" stroke="' + INK + '" stroke-width="3"/>' +
+      '<ellipse cx="100" cy="36" rx="10" ry="8" fill="#f4c542"/>' +
+      '<line x1="102" y1="22" x2="100" y2="12" stroke="' + INK + '" stroke-width="3" stroke-linecap="round"/>' +
+      '<circle cx="100" cy="11" r="3.5" fill="#e09a3e" stroke="' + INK + '" stroke-width="2"/>' +
+      '<line x1="118" y1="22" x2="120" y2="12" stroke="' + INK + '" stroke-width="3" stroke-linecap="round"/>' +
+      '<circle cx="120" cy="11" r="3.5" fill="#e09a3e" stroke="' + INK + '" stroke-width="2"/>' +
+      '<circle cx="118" cy="32" r="2.2" fill="' + INK + '"/>' +
+      '<ellipse cx="126" cy="38" rx="7" ry="4" fill="#e7b84a" stroke="' + INK + '" stroke-width="2"/>' +
+      '<circle cx="98" cy="52" r="4" fill="#d0892f"/>' +
+      '<circle cx="108" cy="68" r="4.5" fill="#d0892f"/>' +
+      '<circle cx="98" cy="82" r="3.5" fill="#d0892f"/>' +
+      '<rect x="22" y="78" width="156" height="26" fill="#f0d7a4" stroke="' + INK + '" stroke-width="3"/>' +
+      '<rect x="34" y="48" width="16" height="70" rx="2" fill="#e7c07a" stroke="' + INK + '" stroke-width="3"/>' +
+      '<rect x="150" y="48" width="16" height="70" rx="2" fill="#e7c07a" stroke="' + INK + '" stroke-width="3"/>' +
+      '<path d="M50 62 H150" stroke="#e7c07a" stroke-width="10"/>' +
+      '<path d="M50 62 H150" stroke="' + INK + '" stroke-width="3"/>' +
+      '<path d="M50 62 Q100 18 150 62" fill="none" stroke="' + INK + '" stroke-width="3"/>'
+    ),
+    panda: picture("#e7f7ea",
+      '<rect y="118" width="200" height="30" fill="#cfe8b0"/>' +
+      '<line x1="150" y1="118" x2="150" y2="28" stroke="#7cb342" stroke-width="6" stroke-linecap="round"/>' +
+      '<line x1="166" y1="118" x2="170" y2="36" stroke="#7cb342" stroke-width="6" stroke-linecap="round"/>' +
+      '<ellipse cx="156" cy="36" rx="16" ry="6" transform="rotate(-20 156 36)" fill="#7cb342" stroke="' + INK + '" stroke-width="2"/>' +
+      '<ellipse cx="174" cy="48" rx="14" ry="5" transform="rotate(24 174 48)" fill="#8bc34a" stroke="' + INK + '" stroke-width="2"/>' +
+      '<ellipse cx="62" cy="104" rx="30" ry="26" fill="#fff" stroke="' + INK + '" stroke-width="3"/>' +
+      '<circle cx="62" cy="66" r="24" fill="#fff" stroke="' + INK + '" stroke-width="3"/>' +
+      '<circle cx="44" cy="48" r="8" fill="' + INK + '"/>' +
+      '<circle cx="80" cy="48" r="8" fill="' + INK + '"/>' +
+      '<ellipse cx="52" cy="66" rx="8" ry="10" fill="' + INK + '"/>' +
+      '<ellipse cx="74" cy="66" rx="8" ry="10" fill="' + INK + '"/>' +
+      '<circle cx="54" cy="64" r="2.4" fill="#fff"/>' +
+      '<circle cx="76" cy="64" r="2.4" fill="#fff"/>' +
+      '<ellipse cx="63" cy="76" rx="5" ry="3.5" fill="' + INK + '"/>' +
+      '<ellipse cx="36" cy="112" rx="10" ry="8" fill="' + INK + '"/>' +
+      '<ellipse cx="88" cy="112" rx="10" ry="8" fill="' + INK + '"/>' +
+      '<ellipse cx="118" cy="108" rx="24" ry="22" fill="#fff" stroke="' + INK + '" stroke-width="3"/>' +
+      '<circle cx="118" cy="78" r="18" fill="#fff" stroke="' + INK + '" stroke-width="3"/>' +
+      '<circle cx="106" cy="64" r="6" fill="' + INK + '"/>' +
+      '<circle cx="130" cy="64" r="6" fill="' + INK + '"/>' +
+      '<ellipse cx="112" cy="78" rx="6" ry="7" fill="' + INK + '"/>' +
+      '<ellipse cx="126" cy="78" rx="6" ry="7" fill="' + INK + '"/>' +
+      '<circle cx="113" cy="77" r="2" fill="#fff"/>' +
+      '<circle cx="127" cy="77" r="2" fill="#fff"/>' +
+      '<ellipse cx="119" cy="86" rx="4" ry="3" fill="' + INK + '"/>'
+    ),
+    lunch: picture("#fff3dc",
+      '<rect y="100" width="200" height="48" fill="#e7b56a"/>' +
+      '<rect y="100" width="200" height="10" fill="#c4843c"/>' +
+      '<ellipse cx="78" cy="96" rx="48" ry="16" fill="#fff" stroke="' + INK + '" stroke-width="3"/>' +
+      '<ellipse cx="78" cy="96" rx="34" ry="10" fill="#f4f7fb" stroke="#d5dde8" stroke-width="2"/>' +
+      '<rect x="52" y="78" width="52" height="12" rx="4" fill="#f3d39a" stroke="' + INK + '" stroke-width="2.5"/>' +
+      '<rect x="54" y="70" width="48" height="10" rx="2" fill="#c47a3a" stroke="' + INK + '" stroke-width="2"/>' +
+      '<rect x="54" y="66" width="48" height="8" rx="2" fill="#8ed56b" stroke="' + INK + '" stroke-width="2"/>' +
+      '<rect x="52" y="56" width="52" height="12" rx="4" fill="#f6e2b8" stroke="' + INK + '" stroke-width="2.5"/>' +
+      '<circle cx="148" cy="70" r="16" fill="#e23b3b" stroke="' + INK + '" stroke-width="3"/>' +
+      '<rect x="145" y="52" width="5" height="10" rx="2" fill="#2f7d38"/>' +
+      '<path d="M136 92 h28 v20 a6 6 0 0 1 -6 6 h-16 a6 6 0 0 1 -6 -6 z" fill="#7ec8ea" stroke="' + INK + '" stroke-width="3"/>' +
+      '<path d="M158 98 h10 a8 8 0 0 1 0 16 h-10" fill="none" stroke="' + INK + '" stroke-width="3"/>'
+    ),
+    bus: picture("#e5f0fb",
+      '<rect y="118" width="200" height="30" fill="#d7dde6"/>' +
+      '<rect y="124" width="200" height="8" fill="#b7c0cc"/>' +
+      '<rect x="16" y="48" width="128" height="70" rx="12" fill="#e23b3b" stroke="' + INK + '" stroke-width="3"/>' +
+      '<rect x="136" y="64" width="40" height="54" rx="10" fill="#e23b3b" stroke="' + INK + '" stroke-width="3"/>' +
+      '<rect x="28" y="58" width="30" height="24" rx="4" fill="#d7f3ff" stroke="' + INK + '" stroke-width="2.5"/>' +
+      '<rect x="66" y="58" width="30" height="24" rx="4" fill="#d7f3ff" stroke="' + INK + '" stroke-width="2.5"/>' +
+      '<rect x="104" y="58" width="28" height="24" rx="4" fill="#d7f3ff" stroke="' + INK + '" stroke-width="2.5"/>' +
+      '<rect x="146" y="74" width="20" height="18" rx="3" fill="#d7f3ff" stroke="' + INK + '" stroke-width="2.5"/>' +
+      '<rect x="112" y="88" width="16" height="30" rx="3" fill="#f7f7f7" stroke="' + INK + '" stroke-width="2.5"/>' +
+      '<circle cx="52" cy="120" r="14" fill="#2b2b2b" stroke="' + INK + '" stroke-width="3"/>' +
+      '<circle cx="52" cy="120" r="6" fill="#e5e7eb"/>' +
+      '<circle cx="148" cy="120" r="14" fill="#2b2b2b" stroke="' + INK + '" stroke-width="3"/>' +
+      '<circle cx="148" cy="120" r="6" fill="#e5e7eb"/>' +
+      '<circle cx="186" cy="36" r="10" fill="#ffd15c" stroke="' + INK + '" stroke-width="2.5"/>'
+    )
+  };
+
+  var EXPECTED = [
+    ["we go to the park", "we play on the swings", "we have a picnic", "we go home"],
+    ["we go to the beach", "we build a sandcastle", "we swim in the sea", "we go home"],
+    ["we go to the museum", "we look at the dinosaurs", "we draw a picture", "we buy a postcard"],
+    ["we go to the zoo", "we see the pandas", "we have lunch", "we take a bus home"]
+  ];
+
+  var ARTS = [
+    ["park", "swings", "picnic", "home"],
+    ["beach", "sandcastle", "swim", "home"],
+    ["museum", "dinosaur", "draw", "postcard"],
+    ["zoo", "panda", "lunch", "bus"]
+  ];
+
+  var OUTINGS = [];
+  var oi;
+  var si;
+  for (oi = 0; oi < EXPECTED.length; oi++) {
+    var steps = [];
+    for (si = 0; si < EXPECTED[oi].length; si++) {
+      steps.push({ phrase: EXPECTED[oi][si], art: ARTS[oi][si] });
+    }
+    OUTINGS.push({ steps: steps });
+  }
+
+  OUTINGS.forEach(function (outing, index) {
+    if (outing.steps.length !== 4) throw new Error("Each outing needs 4 steps.");
+    outing.steps.forEach(function (step, stepIndex) {
+      if (!ART[step.art]) throw new Error("Missing picture.");
+      if (step.phrase !== EXPECTED[index][stepIndex]) throw new Error("Phrase changed.");
+      if (step.phrase !== step.phrase.toLowerCase()) throw new Error("Keep the card phrase lowercase.");
+    });
+  });
+  if (OUTINGS[0].steps[3].art !== "home" || OUTINGS[1].steps[3].art !== "home") {
+    throw new Error("Going home should share one picture.");
+  }
+  if (ART[OUTINGS[0].steps[3].art] !== ART[OUTINGS[1].steps[3].art]) {
+    throw new Error("Going home should use the same picture.");
+  }
+
+  var screenStart = document.getElementById("screenStart");
+  var screenPlay = document.getElementById("screenPlay");
+  var screenEnd = document.getElementById("screenEnd");
+  var slotsEl = document.getElementById("slots");
+  var bankEl = document.getElementById("bank");
+  var progress = document.getElementById("progress");
+  var feedback = document.getElementById("feedback");
+  var readout = document.getElementById("readout");
+  var greatEl = document.getElementById("great");
+  var sentencesEl = document.getElementById("sentences");
+  var btnStart = document.getElementById("btnStart");
+  var btnCheck = document.getElementById("btnCheck");
+  var btnNext = document.getElementById("btnNext");
+  var btnAgain = document.getElementById("btnAgain");
+
+  var mode = "start";
+  var outingIndex = 0;
+  var order = [0, 1, 2, 3];
+  var slots = [null, null, null, null];
+  var wrong = [false, false, false, false];
+  var selected = null;
+  var solved = false;
+  var hintOverride = "";
+
+  function fullSentence(index, phrase) {
+    return WORDS[index] + ", " + phrase + ".";
+  }
+
+  function setMode(next) {
+    mode = next;
+    document.body.className = "mode-" + next;
+    screenStart.hidden = next !== "start";
+    screenPlay.hidden = next !== "play";
+    screenEnd.hidden = next !== "end";
+  }
+
+  function shuffled() {
+    var a = [0, 1, 2, 3];
+    var guard = 0;
+    var same = true;
+    var i;
+    var j;
+    var tmp;
+    while (same && guard < 8) {
+      for (i = a.length - 1; i > 0; i--) {
+        j = Math.floor(Math.random() * (i + 1));
+        tmp = a[i];
+        a[i] = a[j];
+        a[j] = tmp;
+      }
+      same = a[0] === 0 && a[1] === 1 && a[2] === 2 && a[3] === 3;
+      guard += 1;
+    }
+    return a;
+  }
+
+  function isPlaced(step) {
+    var i;
+    for (i = 0; i < 4; i++) if (slots[i] === step) return true;
+    return false;
+  }
+
+  function allFilled() {
+    var i;
+    for (i = 0; i < 4; i++) if (slots[i] == null) return false;
+    return true;
+  }
+
+  function hasWrong() {
+    var i;
+    for (i = 0; i < 4; i++) if (wrong[i]) return true;
+    return false;
+  }
+
+  function message() {
+    if (solved) return "";
+    if (hasWrong()) return "Try again.";
+    if (hintOverride) return hintOverride;
+    if (allFilled()) return "Tap Check.";
+    if (selected != null) return "Now tap First, Next, Then, or Finally.";
+    return "Tap a card. Then tap First, Next, Then, or Finally.";
+  }
+
+  function buttonFrom(node, root) {
+    while (node && node !== root) {
+      if (node.tagName === "BUTTON") return node;
+      node = node.parentNode;
+    }
+    return null;
+  }
+
+  function render() {
+    var outing = OUTINGS[outingIndex];
+    var i;
+    var stepIndex;
+    var btn;
+    var label;
+    var art;
+    var phrase;
+    var emptyNote;
+    var card;
+    var ph;
+    var li;
+    var cue;
+    var msg;
+
+    progress.textContent = "Outing " + (outingIndex + 1) + " / " + OUTINGS.length;
+    if (solved) screenPlay.classList.add("is-solved");
+    else screenPlay.classList.remove("is-solved");
+
+    slotsEl.replaceChildren();
+    for (i = 0; i < 4; i++) {
+      btn = document.createElement("button");
+      btn.type = "button";
+      btn.className = "slot";
+      btn.setAttribute("data-slot", String(i));
+      label = document.createElement("span");
+      label.className = "slot-label";
+      label.textContent = WORDS[i];
+      btn.appendChild(label);
+      stepIndex = slots[i];
+      if (stepIndex == null) {
+        btn.classList.add("is-empty");
+        if (selected != null && !solved) btn.classList.add("is-ready");
+        emptyNote = document.createElement("span");
+        emptyNote.className = "sr-only";
+        emptyNote.textContent = " empty";
+        btn.appendChild(emptyNote);
+      } else {
+        btn.classList.add("is-filled");
+        art = document.createElement("span");
+        art.className = "art";
+        art.innerHTML = ART[outing.steps[stepIndex].art];
+        btn.appendChild(art);
+        phrase = document.createElement("span");
+        phrase.className = "phrase";
+        phrase.textContent = outing.steps[stepIndex].phrase;
+        btn.appendChild(phrase);
+      }
+      if (wrong[i]) {
+        btn.classList.add("is-wrong");
+        btn.setAttribute("aria-invalid", "true");
+      }
+      if (solved) {
+        btn.classList.add("is-ok");
+        btn.setAttribute("aria-disabled", "true");
+      }
+      slotsEl.appendChild(btn);
+    }
+
+    bankEl.replaceChildren();
+    var cardsLeft = 0;
+    for (i = 0; i < order.length; i++) {
+      stepIndex = order[i];
+      if (isPlaced(stepIndex)) {
+        ph = document.createElement("div");
+        ph.className = "placeholder";
+        ph.setAttribute("aria-hidden", "true");
+        bankEl.appendChild(ph);
+      } else {
+        cardsLeft += 1;
+        card = document.createElement("button");
+        card.type = "button";
+        card.className = "card";
+        if (selected === stepIndex) card.classList.add("is-selected");
+        card.setAttribute("data-step", String(stepIndex));
+        card.setAttribute("aria-pressed", selected === stepIndex ? "true" : "false");
+        art = document.createElement("span");
+        art.className = "art";
+        art.innerHTML = ART[outing.steps[stepIndex].art];
+        card.appendChild(art);
+        phrase = document.createElement("span");
+        phrase.className = "phrase";
+        phrase.textContent = outing.steps[stepIndex].phrase;
+        card.appendChild(phrase);
+        bankEl.appendChild(card);
+      }
+    }
+    if (cardsLeft === 0) bankEl.classList.add("is-empty");
+    else bankEl.classList.remove("is-empty");
+    if (cardsLeft === 0 && !solved) screenPlay.classList.add("is-full");
+    else screenPlay.classList.remove("is-full");
+
+    msg = message();
+    feedback.textContent = msg;
+    feedback.className = "feedback " + (hasWrong() ? "is-bad" : "is-hint");
+    feedback.hidden = solved || !msg;
+    btnCheck.hidden = solved || !allFilled();
+    btnNext.hidden = !solved;
+    bankEl.hidden = solved;
+
+    if (solved) {
+      greatEl.textContent = "Great!";
+      sentencesEl.replaceChildren();
+      for (i = 0; i < 4; i++) {
+        li = document.createElement("li");
+        cue = document.createElement("span");
+        cue.className = "cue";
+        cue.textContent = WORDS[i] + ",";
+        li.appendChild(cue);
+        li.appendChild(document.createTextNode(" " + outing.steps[i].phrase + "."));
+        if (li.textContent !== fullSentence(i, outing.steps[i].phrase)) {
+          throw new Error("Sentence mismatch");
+        }
+        sentencesEl.appendChild(li);
+      }
+      readout.hidden = false;
+    } else {
+      readout.hidden = true;
+      sentencesEl.replaceChildren();
+    }
+  }
+
+  function startOuting() {
+    slots = [null, null, null, null];
+    wrong = [false, false, false, false];
+    selected = null;
+    solved = false;
+    hintOverride = "";
+    order = shuffled();
+    setMode("play");
+    render();
+  }
+
+  function startGame() {
+    outingIndex = 0;
+    startOuting();
+  }
+
+  function onCard(step) {
+    if (solved || isPlaced(step)) return;
+    hintOverride = "";
+    if (selected === step) selected = null;
+    else selected = step;
+    render();
+  }
+
+  function onSlot(index) {
+    if (solved || index < 0 || index > 3) return;
+    if (slots[index] != null) {
+      slots[index] = null;
+      wrong[index] = false;
+      hintOverride = "";
+      render();
+      return;
+    }
+    if (selected == null) {
+      hintOverride = "Tap a card first.";
+      render();
+      return;
+    }
+    slots[index] = selected;
+    selected = null;
+    wrong[index] = false;
+    hintOverride = "";
+    render();
+  }
+
+  function onCheck() {
+    var i;
+    var ok;
+    if (solved || !allFilled()) return;
+    ok = true;
+    for (i = 0; i < 4; i++) {
+      wrong[i] = slots[i] !== i;
+      if (wrong[i]) ok = false;
+    }
+    hintOverride = "";
+    if (ok) {
+      solved = true;
+      selected = null;
+      for (i = 0; i < 4; i++) wrong[i] = false;
+    }
+    render();
+    if (solved) btnNext.focus({ preventScroll: true });
+  }
+
+  function onNext() {
+    if (!solved) return;
+    if (outingIndex + 1 >= OUTINGS.length) {
+      setMode("end");
+      btnAgain.focus({ preventScroll: true });
+      return;
+    }
+    outingIndex += 1;
+    startOuting();
+  }
+
+  slotsEl.addEventListener("click", function (event) {
+    var btn = buttonFrom(event.target, slotsEl);
+    if (!btn) return;
+    onSlot(Number(btn.getAttribute("data-slot")));
+  });
+
+  bankEl.addEventListener("click", function (event) {
+    var btn = buttonFrom(event.target, bankEl);
+    if (!btn) return;
+    onCard(Number(btn.getAttribute("data-step")));
+  });
+
+  btnStart.addEventListener("click", startGame);
+  btnAgain.addEventListener("click", startGame);
+  btnCheck.addEventListener("click", onCheck);
+  btnNext.addEventListener("click", onNext);
+
+  setMode("start");
+})();
+</script>
+</body>
+</html>
