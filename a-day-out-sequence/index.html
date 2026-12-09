@@ -7,8 +7,8 @@
 <meta name="theme-color" content="#fff6e8">
 <link rel="icon" href="data:,">
 <title>A day out</title>
-<!-- A day out sequence v=1 · cache-bust ?v=1 -->
-<!-- Classroom URL: https://jerrywang644-max.github.io/supermarket-race/a-day-out-sequence/?v=1 -->
+<!-- A day out sequence v=2 · cache-bust ?v=2 -->
+<!-- Classroom URL: https://jerrywang644-max.github.io/supermarket-race/a-day-out-sequence/?v=2 -->
 <style>
   :root {
     --paper: #fff6e8;
@@ -512,7 +512,6 @@
 
 <script>
 (function () {
-  var WORDS = ["First", "Next", "Then", "Finally"];
   var INK = "#1c1712";
 
   function picture(bg, inner) {
@@ -601,7 +600,7 @@
       '<rect x="90" y="126" width="20" height="22" fill="#efd3a2"/>'
     ),
     beach: picture("#b7e3fb",
-      sun(34, 32) +
+      sun(168, 30) +
       '<rect y="78" width="200" height="26" fill="#1f8fd0"/>' +
       '<path d="M0 84 Q25 74 50 84 T100 84 T150 84 T200 84" fill="none" stroke="#fff" stroke-width="4"/>' +
       '<rect y="104" width="200" height="44" fill="#f6d7a2"/>' +
@@ -612,7 +611,7 @@
     ),
     sandcastle: picture("#fff0d2",
       '<rect width="200" height="72" fill="#c5e8ff"/>' +
-      sun(28, 28) +
+      sun(168, 28) +
       '<rect y="86" width="200" height="62" fill="#f3d09a"/>' +
       '<rect x="46" y="70" width="30" height="48" fill="#f0c27a" stroke="' + INK + '" stroke-width="3"/>' +
       '<rect x="84" y="46" width="40" height="72" fill="#e8b45e" stroke="' + INK + '" stroke-width="3"/>' +
@@ -702,7 +701,7 @@
     ),
     zoo: picture("#e3f6d4",
       '<rect width="200" height="86" fill="#c9ecff"/>' +
-      sun(28, 28) +
+      sun(168, 28) +
       '<rect y="86" width="200" height="62" fill="#8ed56b"/>' +
       '<rect x="92" y="36" width="16" height="62" rx="6" fill="#f4c542" stroke="' + INK + '" stroke-width="3"/>' +
       '<circle cx="112" cy="34" r="16" fill="#f4c542" stroke="' + INK + '" stroke-width="3"/>' +
@@ -845,9 +844,44 @@
   var selected = null;
   var solved = false;
   var hintOverride = "";
+  var middleSwapped = [false, true, false, true];
+
+  function withNumber(svg, n) {
+    var badge =
+      '<circle cx="36" cy="36" r="28" fill="#08386a" stroke="#ffffff" stroke-width="4"/>' +
+      '<text x="36" y="36" text-anchor="middle" dominant-baseline="middle" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="34" font-weight="800" fill="#ffffff">' +
+      String(n) + "</text>";
+    return svg.replace("</svg>", badge + "</svg>");
+  }
+
+  function planHeadings() {
+    var swapFirst = Math.random() < 0.5;
+    var i;
+    var sawSwap = false;
+    var sawPlain = false;
+    middleSwapped = [];
+    for (i = 0; i < OUTINGS.length; i++) {
+      var swapped = swapFirst ? (i % 2 === 0) : (i % 2 === 1);
+      middleSwapped.push(swapped);
+      if (swapped) sawSwap = true;
+      else sawPlain = true;
+    }
+    if (!sawSwap || !sawPlain) throw new Error("Both heading orders are required.");
+  }
+
+  function slotWord(index) {
+    if (index === 0) return "First";
+    if (index === 3) return "Finally";
+    if (middleSwapped[outingIndex]) return index === 1 ? "Then" : "Next";
+    return index === 1 ? "Next" : "Then";
+  }
+
+  function wordList() {
+    return slotWord(0) + ", " + slotWord(1) + ", " + slotWord(2) + ", or " + slotWord(3);
+  }
 
   function fullSentence(index, phrase) {
-    return WORDS[index] + ", " + phrase + ".";
+    return slotWord(index) + ", " + phrase + ".";
   }
 
   function setMode(next) {
@@ -901,8 +935,8 @@
     if (hasWrong()) return "Try again.";
     if (hintOverride) return hintOverride;
     if (allFilled()) return "Tap Check.";
-    if (selected != null) return "Now tap First, Next, Then, or Finally.";
-    return "Tap a card. Then tap First, Next, Then, or Finally.";
+    if (selected != null) return "Now tap " + wordList() + ".";
+    return "Tap a card. Then tap " + wordList() + ".";
   }
 
   function buttonFrom(node, root) {
@@ -940,7 +974,8 @@
       btn.setAttribute("data-slot", String(i));
       label = document.createElement("span");
       label.className = "slot-label";
-      label.textContent = WORDS[i];
+      label.textContent = slotWord(i);
+      btn.setAttribute("data-word", slotWord(i));
       btn.appendChild(label);
       stepIndex = slots[i];
       if (stepIndex == null) {
@@ -952,9 +987,10 @@
         btn.appendChild(emptyNote);
       } else {
         btn.classList.add("is-filled");
+        btn.setAttribute("data-number", String(stepIndex + 1));
         art = document.createElement("span");
         art.className = "art";
-        art.innerHTML = ART[outing.steps[stepIndex].art];
+        art.innerHTML = withNumber(ART[outing.steps[stepIndex].art], stepIndex + 1);
         btn.appendChild(art);
         phrase = document.createElement("span");
         phrase.className = "phrase";
@@ -988,10 +1024,11 @@
         card.className = "card";
         if (selected === stepIndex) card.classList.add("is-selected");
         card.setAttribute("data-step", String(stepIndex));
+        card.setAttribute("data-number", String(stepIndex + 1));
         card.setAttribute("aria-pressed", selected === stepIndex ? "true" : "false");
         art = document.createElement("span");
         art.className = "art";
-        art.innerHTML = ART[outing.steps[stepIndex].art];
+        art.innerHTML = withNumber(ART[outing.steps[stepIndex].art], stepIndex + 1);
         card.appendChild(art);
         phrase = document.createElement("span");
         phrase.className = "phrase";
@@ -1020,7 +1057,7 @@
         li = document.createElement("li");
         cue = document.createElement("span");
         cue.className = "cue";
-        cue.textContent = WORDS[i] + ",";
+        cue.textContent = slotWord(i) + ",";
         li.appendChild(cue);
         li.appendChild(document.createTextNode(" " + outing.steps[i].phrase + "."));
         if (li.textContent !== fullSentence(i, outing.steps[i].phrase)) {
@@ -1048,6 +1085,7 @@
 
   function startGame() {
     outingIndex = 0;
+    planHeadings();
     startOuting();
   }
 
