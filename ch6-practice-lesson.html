@@ -1,0 +1,1245 @@
+<!DOCTYPE html>
+<html lang="en" translate="no">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1">
+<meta name="google" content="notranslate">
+<meta name="theme-color" content="#fffaf0">
+<link rel="icon" href="data:,">
+<title>4A Chapter 6 · I / my, you / your, he / him</title>
+<!-- ch6 practice lesson v=1 · cache-bust ?v=1 -->
+<!-- Classroom URL: https://jerrywang644-max.github.io/supermarket-race/ch6-practice-lesson.html?v=1 -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@500;600;700;800;900&display=swap" rel="stylesheet">
+<style>
+:root{
+  --cream:#fffaf0; --card:#fff; --ink:#2c2a32; --muted:#6b7280;
+  --blue:#3b82f6; --purple:#7c3aed; --orange:#f59e0b; --coral:#f97316;
+  --green:#10b981; --pink:#ec4899; --teal:#14b8a6; --red:#ef4444;
+  --ok:#059669; --bad:#dc2626;
+  --shadow:0 10px 30px rgba(44,42,50,.08); --radius:22px;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{
+  font-family:"Nunito",system-ui,"Segoe UI",sans-serif;
+  background:var(--cream); color:var(--ink); line-height:1.55;
+  background-image:
+    radial-gradient(circle at 8% 6%,rgba(59,130,246,.14),transparent 38%),
+    radial-gradient(circle at 92% 12%,rgba(249,115,22,.12),transparent 36%),
+    radial-gradient(circle at 70% 88%,rgba(124,58,237,.1),transparent 40%);
+  min-height:100vh; padding-bottom:64px;
+}
+button,input{font-family:inherit}
+a{color:inherit;text-decoration:none}
+button{touch-action:manipulation}
+.wrap{max-width:920px;margin:0 auto;padding:0 16px}
+.hero{padding:36px 0 18px;text-align:center}
+.hero-title{font-weight:900;letter-spacing:-.5px;line-height:1.15;margin-bottom:10px}
+.hero-title span{display:inline-block;font-size:clamp(1.7rem,5.2vw,2.7rem);margin:0 4px;
+  animation:bob 2.6s ease-in-out infinite}
+.hero-title .c1{color:var(--blue)} .hero-title .c2{color:var(--purple);animation-delay:.12s}
+.hero-title .c3{color:var(--coral);animation-delay:.24s}
+@keyframes bob{0%,100%{transform:translateY(0)}50%{transform:translateY(-7px)}}
+@keyframes shake{
+  0%,100%{transform:translateX(0)}
+  20%{transform:translateX(-8px)}
+  40%{transform:translateX(8px)}
+  60%{transform:translateX(-6px)}
+  80%{transform:translateX(6px)}
+}
+.shake{animation:shake .42s ease}
+.subtitle{color:var(--muted);font-size:1.05rem;max-width:640px;margin:0 auto 18px}
+.who-box{background:var(--card);border-radius:var(--radius);box-shadow:var(--shadow);
+  padding:22px;margin:14px auto;max-width:720px;border:2px solid rgba(0,0,0,.04)}
+.who-box h2{font-size:1.25rem;margin-bottom:6px}
+.who-box p{color:var(--muted);font-size:.95rem;margin-bottom:14px}
+.name-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(118px,1fr));gap:10px}
+.name-chip{
+  padding:14px 10px;border-radius:16px;background:linear-gradient(145deg,#fff,#f8fafc);
+  border:2px solid #e5e7eb;font-weight:700;cursor:pointer;transition:.15s;text-align:center;
+  font-size:.95rem;min-height:56px;user-select:none;
+}
+.name-chip:hover,.name-chip.sel{border-color:var(--blue);background:#eff6ff;transform:translateY(-2px);color:var(--blue)}
+.identity{display:none;align-items:center;justify-content:center;gap:10px;flex-wrap:wrap;margin:12px 0 6px}
+.identity.show{display:flex}
+.you-chip{display:inline-flex;align-items:center;gap:8px;background:#fff;border:2px solid #e5e7eb;
+  padding:10px 16px;border-radius:999px;font-weight:800;box-shadow:var(--shadow)}
+.not-me{background:#fff;border:2px solid #ddd;border-radius:999px;padding:8px 14px;font-weight:700;
+  cursor:pointer;color:var(--muted)}
+.not-me:hover{border-color:var(--coral);color:var(--coral)}
+.progress-card{max-width:520px;margin:10px auto 0;background:rgba(255,255,255,.75);
+  border-radius:16px;padding:12px 16px;border:1px solid rgba(0,0,0,.05)}
+.progress-meta{display:flex;justify-content:space-between;font-size:.88rem;color:var(--muted);font-weight:700;margin-bottom:6px}
+.progress-track{height:12px;background:#e5e7eb;border-radius:999px;overflow:hidden}
+.progress-fill{height:100%;width:0%;background:linear-gradient(90deg,var(--teal),var(--blue),var(--purple),var(--coral));
+  border-radius:999px;transition:width .35s ease}
+
+.sticky-nav{
+  position:sticky;top:0;z-index:40;background:rgba(255,255,255,.92);backdrop-filter:blur(10px);
+  border-bottom:1px solid rgba(0,0,0,.06);margin:8px 0 0;
+}
+.sticky-nav .inner{display:flex;flex-wrap:wrap;gap:6px;justify-content:center;padding:10px 8px}
+.sticky-nav a{
+  padding:8px 12px;border-radius:999px;font-weight:700;font-size:.85rem;color:var(--muted);
+  border:2px solid transparent;
+}
+.sticky-nav a:hover,.sticky-nav a.on{background:#eff6ff;color:var(--blue);border-color:#bfdbfe}
+
+section{padding:28px 0 8px;scroll-margin-top:72px}
+.sec-head{display:flex;align-items:center;gap:12px;margin-bottom:12px}
+.sec-ico{
+  width:46px;height:46px;border-radius:14px;display:grid;place-items:center;
+  color:#fff;font-weight:900;font-size:1.15rem;flex-shrink:0;box-shadow:0 6px 16px rgba(0,0,0,.12)
+}
+.sec-ico.orange{background:linear-gradient(135deg,var(--orange),var(--coral))}
+.sec-ico.blue{background:linear-gradient(135deg,var(--blue),var(--teal))}
+.sec-ico.purple{background:linear-gradient(135deg,var(--purple),#a855f7)}
+.sec-ico.coral{background:linear-gradient(135deg,var(--coral),var(--pink))}
+.sec-ico.gold{background:linear-gradient(135deg,#fbbf24,#f59e0b)}
+.sec-ico.book{background:linear-gradient(135deg,var(--blue),var(--purple))}
+.sec-head h2{font-size:1.55rem;font-weight:900;line-height:1.2}
+.sec-head .sub{color:var(--muted);font-size:.95rem;font-weight:600}
+.card{
+  background:var(--card);border-radius:var(--radius);box-shadow:var(--shadow);
+  padding:22px;margin:14px 0;border:2px solid rgba(0,0,0,.035)
+}
+.card h3{font-size:1.15rem;margin-bottom:8px}
+.muted{color:var(--muted)}
+.badge{
+  display:inline-block;padding:6px 12px;border-radius:999px;font-size:.8rem;font-weight:800;
+  background:#fef3c7;color:#92400e;margin-bottom:10px
+}
+.badge.blue{background:#dbeafe;color:#1e40af}
+.badge.purple{background:#ede9fe;color:#5b21b6}
+.badge.green{background:#d1fae5;color:#065f46}
+
+.lb-row{
+  display:grid;grid-template-columns:36px 1fr auto;gap:10px;align-items:center;
+  padding:12px 8px;border-bottom:1px solid #f3f4f6
+}
+.lb-row:last-child{border-bottom:none}
+.lb-rank{font-weight:900;text-align:center;font-size:1.05rem}
+.lb-name{font-weight:800}
+.lb-you{display:inline-block;margin-left:6px;background:#dbeafe;color:#1d4ed8;
+  font-size:.7rem;padding:2px 8px;border-radius:999px;vertical-align:middle}
+.lb-pts{font-weight:900;color:var(--purple);text-align:right}
+.lb-acts{font-size:.75rem;color:var(--muted);font-weight:700}
+.lb-bar{height:8px;background:#eee;border-radius:999px;margin-top:6px;overflow:hidden}
+.lb-fill{height:100%;background:linear-gradient(90deg,var(--blue),var(--purple),var(--coral));border-radius:999px}
+.lb-actions{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:10px}
+.btn{
+  display:inline-flex;align-items:center;justify-content:center;gap:8px;
+  padding:14px 20px;border-radius:999px;font-weight:800;font-size:1rem;border:none;cursor:pointer;
+  transition:transform .15s,box-shadow .15s;box-shadow:0 4px 14px rgba(0,0,0,.08);min-height:52px
+}
+.btn:hover{transform:translateY(-2px)} .btn:active{transform:translateY(0)}
+.btn:disabled{opacity:.55;cursor:not-allowed;transform:none}
+.btn-primary{background:linear-gradient(135deg,var(--blue),var(--purple));color:#fff}
+.btn-ok{background:linear-gradient(135deg,var(--green),var(--teal));color:#fff}
+.btn-ghost{background:#fff;border:2px solid #e5e7eb;color:var(--ink);box-shadow:none}
+.btn-sm{padding:8px 12px;font-size:.85rem;min-height:44px}
+
+.feedback{
+  margin-top:12px;padding:14px 16px;border-radius:16px;font-weight:700;display:none
+}
+.feedback.show{display:block}
+.feedback.ok{background:#d1fae5;color:#065f46;border:2px solid #6ee7b7}
+.feedback.bad{background:#fee2e2;color:#991b1b;border:2px solid #fca5a5}
+.feedback.info{background:#dbeafe;color:#1e3a8a;border:2px solid #93c5fd}
+.feedback.sentence{font-size:1.2rem;font-weight:900}
+
+.pair-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:8px 0 16px}
+@media(max-width:640px){.pair-grid{grid-template-columns:1fr}}
+.pair-card{
+  background:#eff6ff;border:2px solid #bfdbfe;border-radius:16px;
+  padding:18px 12px;text-align:center;font-weight:900;font-size:1.45rem;color:var(--blue)
+}
+.pair-card small{display:block;margin-top:4px;color:var(--muted);font-size:.85rem;font-weight:800}
+.pattern{font-size:1.18rem;font-weight:800;padding:12px 4px;border-bottom:1px solid #f3f4f6}
+.pattern:last-child{border-bottom:none}
+.tip-box{background:#f8fafc;border-left:5px solid var(--purple);border-radius:12px;padding:12px 14px;margin:10px 0;font-weight:700}
+
+.match-labels{display:grid;grid-template-columns:1fr 1fr;gap:64px;margin-bottom:8px;font-weight:800;color:var(--muted);font-size:.92rem}
+.match-board{position:relative;display:grid;grid-template-columns:1fr 1fr;gap:64px;align-items:start}
+@media(max-width:560px){
+  .match-labels,.match-board{gap:36px}
+}
+.match-col{display:flex;flex-direction:column;gap:14px;position:relative;z-index:1}
+.match-svg{position:absolute;inset:0;width:100%;height:100%;z-index:0;pointer-events:none;overflow:visible}
+.match-card{
+  width:100%;min-height:78px;border-radius:18px;border:3px solid #e5e7eb;background:#fff;
+  font-weight:900;font-size:1.6rem;cursor:pointer;box-shadow:0 6px 14px rgba(0,0,0,.06);
+  display:flex;align-items:center;justify-content:center;user-select:none;
+}
+.match-card.picked{border-color:var(--blue);background:#eff6ff;color:var(--blue);box-shadow:0 0 0 4px rgba(59,130,246,.25)}
+.match-card.locked{border-color:#059669;background:#d1fae5;color:#065f46;cursor:default}
+.score-line{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-top:12px;font-weight:800}
+.locked-note{font-size:.85rem;color:var(--muted);font-weight:700}
+
+.q-list{display:flex;flex-direction:column;gap:14px;margin-top:12px}
+.q-item{padding:14px;border-radius:16px;background:#fafafa;border:2px solid #eee}
+.q-item .q{font-weight:800;margin-bottom:10px;font-size:1.15rem}
+.gap{
+  display:inline-block;min-width:4.4em;border-bottom:3px solid var(--purple);
+  color:var(--purple);text-align:center;padding:0 6px;font-weight:900
+}
+.type-row{display:flex;gap:8px;flex-wrap:wrap}
+.type-row input{
+  flex:1;min-width:160px;min-height:56px;padding:12px 14px;border-radius:14px;
+  border:2px solid #e5e7eb;font-size:1.15rem;font-weight:800;outline:none;background:#fff
+}
+.type-row input:focus{border-color:var(--blue)}
+.type-row input.good{border-color:var(--ok);background:#ecfdf5}
+.type-row input.bad{border-color:var(--bad);background:#fef2f2}
+
+.build-line{
+  min-height:88px;border:3px dashed #cbd5e1;border-radius:18px;padding:10px;
+  display:flex;flex-wrap:wrap;gap:8px;align-items:center;background:#f8fafc;margin:12px 0
+}
+.build-line .placeholder{color:var(--muted);font-weight:700;padding:8px}
+.tile-bank{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:12px}
+.tile{
+  min-height:56px;padding:12px 16px;border-radius:14px;border:2px solid #e5e7eb;background:#fff;
+  font-weight:800;font-size:1.15rem;cursor:pointer;box-shadow:0 4px 10px rgba(0,0,0,.05);user-select:none
+}
+.tile:hover{border-color:var(--blue);background:#eff6ff}
+.tile.locked{background:#d1fae5;border-color:var(--ok);color:#065f46;cursor:default}
+.order-actions{display:flex;gap:8px;flex-wrap:wrap}
+
+.opts{display:grid;gap:8px}
+.opt{
+  text-align:left;padding:14px 16px;border-radius:14px;border:2px solid #e5e7eb;background:#fff;
+  font-weight:800;cursor:pointer;min-height:56px;font-size:1.08rem;transition:.15s;user-select:none
+}
+.opt:hover{border-color:var(--blue);background:#eff6ff}
+.opt.correct{border-color:var(--ok);background:#d1fae5;color:#065f46}
+.opt.wrong{border-color:var(--bad);background:#fee2e2;color:#991b1b}
+.opt:disabled{cursor:default}
+
+.final-meta{display:flex;justify-content:space-between;align-items:center;margin-bottom:12px;font-weight:800;gap:8px}
+.final-track{height:10px;background:#eee;border-radius:999px;overflow:hidden;margin-bottom:16px}
+.final-fill{height:100%;width:0%;background:linear-gradient(90deg,var(--purple),var(--coral));transition:width .3s}
+.final-q{font-size:1.35rem;font-weight:900;margin-bottom:14px}
+.stars{font-size:1.8rem;letter-spacing:2px;margin:8px 0}
+.result-box{text-align:center;padding:10px}
+.footer{text-align:center;color:var(--muted);font-size:.8rem;padding:28px 0 10px;font-weight:700}
+.hidden,[hidden]{display:none !important}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="hero" id="top">
+    <h1 class="hero-title">
+      <span class="c1">I / my</span>
+      <span class="c2">you / your</span>
+      <span class="c3">he / him</span>
+    </h1>
+    <p class="subtitle">Longman Elect 4A Chapter 6. Practise pronouns and <strong>by myself</strong> / <strong>by yourself</strong>.</p>
+
+    <div class="identity" id="identity">
+      <div class="you-chip" id="youChip">👤 —</div>
+      <button type="button" class="not-me" id="notMe">Not me?</button>
+    </div>
+    <div class="progress-card" id="progressCard" hidden>
+      <div class="progress-meta"><span>My progress</span><span id="progText">0 / 4 activities</span></div>
+      <div class="progress-track"><div class="progress-fill" id="progFill"></div></div>
+    </div>
+
+    <div class="who-box" id="whoBox">
+      <h2>Who are you?</h2>
+      <p>Tap your name to start. Your best scores go on the class board.</p>
+      <div class="name-grid" id="nameGrid"></div>
+    </div>
+  </header>
+</div>
+
+<nav class="sticky-nav" id="stickyNav" hidden>
+  <div class="inner wrap">
+    <a href="#leaderboard">Leaderboard</a>
+    <a href="#rules">Rules</a>
+    <a href="#part1">Part 1</a>
+    <a href="#part2">Part 2</a>
+    <a href="#part3">Part 3</a>
+    <a href="#final">Final quiz</a>
+  </div>
+</nav>
+
+<main class="wrap" id="mainContent" hidden>
+  <section id="leaderboard">
+    <div class="sec-head">
+      <div class="sec-ico gold">🏆</div>
+      <div>
+        <h2 style="color:var(--orange)">Class leaderboard</h2>
+        <div class="sub">See how you and your classmates are doing</div>
+      </div>
+    </div>
+    <div class="card">
+      <div class="lb-actions">
+        <p class="muted" style="font-weight:700;margin:0">Jacky English class cloud board (key <strong>p6</strong>). Points = your best score in each of the 4 activities. Top mark: <strong>19</strong>. Do an activity again to beat your own best!</p>
+        <div style="display:flex;gap:8px;flex-wrap:wrap">
+          <button type="button" class="btn btn-ghost btn-sm" id="lbRefresh">↻ Refresh</button>
+          <button type="button" class="btn btn-ghost btn-sm" id="lbClear">Clear (teacher)</button>
+        </div>
+      </div>
+      <p class="muted" id="lbCloudStatus" style="font-weight:700;margin:8px 0 0"></p>
+      <div id="lbList"></div>
+    </div>
+  </section>
+
+  <section id="rules">
+    <div class="sec-head">
+      <div class="sec-ico book">📘</div>
+      <div>
+        <h2 style="color:var(--blue)">Rules at a glance</h2>
+        <div class="sub">Read this, then try the activities</div>
+      </div>
+    </div>
+    <div class="card">
+      <span class="badge blue">These pairs go together</span>
+      <div class="pair-grid">
+        <div class="pair-card">I — my</div>
+        <div class="pair-card">you — your</div>
+        <div class="pair-card">he — him</div>
+      </div>
+      <span class="badge">Say it like this</span>
+      <div class="pattern">Can you … by yourself?</div>
+      <div class="pattern">Yes, I can … by myself.</div>
+      <div class="pattern">No, I can’t … by myself.</div>
+      <div class="tip-box">by myself = I do it. by yourself = you do it.</div>
+    </div>
+  </section>
+
+  <section id="part1">
+    <div class="sec-head">
+      <div class="sec-ico blue">1</div>
+      <div>
+        <h2 style="color:var(--blue)">Part 1 · Match</h2>
+        <div class="sub">Tap a word on the left. Then tap its partner.</div>
+      </div>
+    </div>
+    <div class="card" id="matchCard">
+      <span class="badge blue">3 pairs · score / 3</span>
+      <p class="muted" style="font-weight:700;margin-bottom:12px">Tap one word on the left. Then tap the word that goes with it.</p>
+      <div class="match-labels"><span>1. Tap this</span><span>2. Then this</span></div>
+      <div class="match-board" id="matchBoard">
+        <div class="match-col" id="matchLeft"></div>
+        <div class="match-col" id="matchRight"></div>
+        <svg class="match-svg" id="matchSvg" aria-hidden="true"></svg>
+      </div>
+      <div class="feedback" id="matchFb"></div>
+      <div class="score-line">
+        <span>Score: <span id="matchScore">0</span> / 3</span>
+        <span class="locked-note">Best: <span id="matchBest">0</span></span>
+        <button type="button" class="btn btn-ghost btn-sm" id="matchRetry" hidden>Try again</button>
+      </div>
+    </div>
+  </section>
+
+  <section id="part2">
+    <div class="sec-head">
+      <div class="sec-ico purple">2</div>
+      <div>
+        <h2 style="color:var(--purple)">Part 2 · Type the word</h2>
+        <div class="sub">Read the sentence. Type the missing word.</div>
+      </div>
+    </div>
+    <div class="card" id="typeCard">
+      <span class="badge purple">6 sentences · score / 6</span>
+      <p class="muted" style="font-weight:700">Type the missing word. Then tap Check.</p>
+      <div class="q-list" id="typeList"></div>
+      <div class="score-line">
+        <span>Score: <span id="typeScore">0</span> / 6</span>
+        <span class="locked-note">Best: <span id="typeBest">0</span></span>
+        <button type="button" class="btn btn-ghost btn-sm" id="typeRetry" hidden>Try again</button>
+      </div>
+    </div>
+  </section>
+
+  <section id="part3">
+    <div class="sec-head">
+      <div class="sec-ico coral">3</div>
+      <div>
+        <h2 style="color:var(--coral)">Part 3 · Make the sentence</h2>
+        <div class="sub">Tap the words in order. 句子重組</div>
+      </div>
+    </div>
+    <div class="card" id="orderCard">
+      <span class="badge">4 sentences · score / 4</span>
+      <div id="orderPlay">
+        <div class="final-meta">
+          <span id="orderProg">Sentence 1 of 4</span>
+          <span>Score: <span id="orderScore">0</span> / 4</span>
+        </div>
+        <div class="final-track"><div class="final-fill" id="orderFill"></div></div>
+        <p class="muted" style="font-weight:700">Tap the words in order. Tap a word in your sentence to put it back.</p>
+        <div class="build-line" id="orderBuild"></div>
+        <div class="tile-bank" id="orderBank"></div>
+        <div class="order-actions">
+          <button type="button" class="btn btn-primary" id="orderCheck">Check</button>
+          <button type="button" class="btn btn-ghost" id="orderTry" hidden>Try again</button>
+          <button type="button" class="btn btn-ok" id="orderNext" hidden>Next sentence</button>
+        </div>
+        <div class="feedback" id="orderFb"></div>
+      </div>
+      <div id="orderDone" class="result-box hidden">
+        <h3>Nice work!</h3>
+        <p style="font-weight:800;font-size:1.2rem;margin:8px 0">You got <span id="orderOut">0</span> / 4</p>
+        <p class="muted" style="font-weight:700;margin-bottom:14px">Best: <span id="orderBest">0</span>. Your best score is saved.</p>
+        <button type="button" class="btn btn-primary" id="orderRetry">Try again</button>
+      </div>
+    </div>
+  </section>
+
+  <section id="final">
+    <div class="sec-head">
+      <div class="sec-ico purple">🏅</div>
+      <div>
+        <h2 style="color:var(--purple)">Final quiz</h2>
+        <div class="sub">6 questions · tap the right word</div>
+      </div>
+    </div>
+    <div class="card" id="finalCard">
+      <div id="finalPlay">
+        <div class="final-meta">
+          <span id="finalProg">Question 1 of 6</span>
+          <span>Score: <span id="finalScore">0</span></span>
+        </div>
+        <div class="final-track"><div class="final-fill" id="finalFill"></div></div>
+        <div class="final-q" id="finalQ"></div>
+        <div id="finalBody"></div>
+        <div class="feedback" id="finalFb"></div>
+      </div>
+      <div id="finalResult" class="result-box hidden">
+        <h3 id="finalTitle">Well done!</h3>
+        <div class="stars" id="finalStars"></div>
+        <p style="font-weight:800;font-size:1.2rem;margin:8px 0">You got <span id="finalOut">0</span> / 6</p>
+        <p class="muted" style="font-weight:700;margin-bottom:14px">Best: <span id="finalBest">0</span>. Your best score is saved to the leaderboard.</p>
+        <button type="button" class="btn btn-primary" id="finalRetry">Try again</button>
+      </div>
+    </div>
+  </section>
+
+  <p class="footer">Longman Elect 4A Chapter 6 · I / my · you / your · he / him · by myself / by yourself · Best scores sync to the cloud · this iPad keeps a copy too</p>
+</main>
+
+<script>
+(function(){
+  "use strict";
+  const STUDENTS = [
+    "Jacky","Louis","Sara","Edward","Patric","Iris","Mercy","Aiden","Helios","Emma",
+    "Hugo","Hannah","Luna","Emily","Brian","Felix","Vincent","Issac","Howard","Fung",
+    "Damon","Coly","Isa","Natalie","Eva","Sam"
+  ];
+  const CLASS_ROSTER = STUDENTS.map((name,i)=>({name, no:i+1}));
+  const ACTS = ["match","type","order","final"];
+  const ACT_BIT = {match:1, type:2, order:4, final:8};
+  const TOP = 19;
+  const STORE = "ch6_pronoun_lesson_v1";
+  const CLOUD_BASE = "https://keyvalue.immanuel.co/api/KeyVal";
+  const CLOUD_APP = "9qeew60c";
+  const CLOUD_PREFIX = "p6";
+  const TEACHER_CLEAR_PW = "teacher";
+
+  const PAIR = {I:"my", you:"your", he:"him"};
+  const LEFTS = ["I","you","he"];
+  const TYPE_ITEMS = [
+    {before:"Give me ", after:" money.", a:"your"},
+    {before:"", after:" am a student.", a:"I"},
+    {before:"", after:" is my brother.", a:"He"},
+    {before:"Look at ", after:". He is running.", a:"him"},
+    {before:"Can you get dressed by ", after:"?", a:"yourself"},
+    {before:"Yes, I can ride a bike by ", after:".", a:"myself"}
+  ];
+  const SENTENCES = [
+    {words:["Can","you","get","dressed","by","yourself?"], show:"Can you get dressed by yourself?"},
+    {words:["Yes,","I","can","ride","a","bike","by","myself."], show:"Yes, I can ride a bike by myself."},
+    {words:["No,","I","can\u2019t","comb","my","hair","by","myself."], show:"No, I can\u2019t comb my hair by myself."},
+    {words:["Give","me","your","money."], show:"Give me your money."}
+  ];
+  const FINAL = [
+    {prompt:"you \u2192 _____", opts:["your","my","him","I"], a:0},
+    {prompt:"my \u2192 _____", opts:["I","you","he","your"], a:0},
+    {prompt:"he \u2192 _____", opts:["him","my","your","you"], a:0},
+    {prompt:"No, I can\u2019t tie my shoelaces by _____.", opts:["myself","yourself","my","your"], a:0},
+    {prompt:"Can you pack your school bag by _____?", opts:["yourself","myself","your","him"], a:0},
+    {prompt:"_____ are my friend.", opts:["You","your","him","my"], a:0}
+  ];
+
+  function cloudKey(no){ return CLOUD_PREFIX + no; }
+  function bitCount(mask){
+    let n = 0;
+    ACTS.forEach(a => { if(mask & ACT_BIT[a]) n++; });
+    return n;
+  }
+  function sumActs(acts){
+    return ACTS.reduce((s,a)=>s+(Number(acts[a])||0),0);
+  }
+  function esc(s){
+    return String(s).replace(/[&<>"']/g, ch => ({"&":"&amp;","<":"&lt;",">":"&gt;","\"":"&quot;","'":"&#39;"}[ch]));
+  }
+  function normWord(s){
+    return String(s||"").replace(/\u00a0/g," ").replace(/\s+/g," ").trim().toLowerCase();
+  }
+  function shuffle(list){
+    const a = list.slice();
+    for(let i=a.length-1;i>0;i--){
+      const j = Math.floor(Math.random()*(i+1));
+      const t = a[i]; a[i]=a[j]; a[j]=t;
+    }
+    return a;
+  }
+  function shuffleAvoid(list, isSolved){
+    let a = shuffle(list);
+    let n = 0;
+    while(n<12 && isSolved(a)){
+      a = shuffle(list);
+      n++;
+    }
+    if(isSolved(a) && a.length>1){
+      const t=a[0]; a[0]=a[1]; a[1]=t;
+    }
+    return a;
+  }
+  function parseScoreVal(raw){
+    if(raw == null) return null;
+    let s = raw;
+    if(typeof s !== "string"){
+      try{ s = JSON.stringify(s); }catch(e){ return null; }
+    }
+    s = s.trim();
+    if((s.startsWith('"') && s.endsWith('"')) || (s.startsWith("'") && s.endsWith("'"))){
+      try{ s = JSON.parse(s); }catch(e){ s = s.slice(1,-1); }
+    }
+    if(typeof s !== "string") s = String(s);
+    s = s.trim();
+    if(!s || s === "0" || s === '""' || s === "null") return null;
+    const parts = s.split("-");
+    if(parts.length < 4) return null;
+    const score = parseInt(parts[0], 10);
+    const games = parseInt(parts[1], 10);
+    const correct = parseInt(parts[2], 10);
+    const when = parseInt(parts[3], 10);
+    if(!isFinite(score) || score < 0) return null;
+    const out = {
+      score: score||0,
+      games: isFinite(games)?games:0,
+      correct: isFinite(correct)?correct:0,
+      when: isFinite(when)?when:0
+    };
+    if(parts.length >= 9){
+      out.acts = {
+        match: parseInt(parts[4],10)||0,
+        type: parseInt(parts[5],10)||0,
+        order: parseInt(parts[6],10)||0,
+        final: parseInt(parts[7],10)||0
+      };
+      out.mask = parseInt(parts[8],10)||0;
+      out.detailed = true;
+    }
+    if(out.score <= 0 && !(out.games>0) && !(out.mask>0)) return null;
+    return out;
+  }
+  async function sleep(ms){ return new Promise(r => setTimeout(r, ms)); }
+  async function cloudGet(no){
+    const url = CLOUD_BASE + "/GetValue/" + CLOUD_APP + "/" + cloudKey(no);
+    let lastErr = null;
+    for(let attempt = 0; attempt < 4; attempt++){
+      try{
+        const res = await fetch(url, {method:"GET", cache:"no-store"});
+        if(res.status === 503 || res.status === 429){
+          lastErr = new Error("GET " + res.status);
+          await sleep(200 + attempt * 250 + Math.floor(Math.random()*120));
+          continue;
+        }
+        if(res.status === 404) return null;
+        if(!res.ok) throw new Error("GET " + res.status);
+        const txt = await res.text();
+        let parsed = txt;
+        try{ parsed = JSON.parse(txt); }catch(e){ parsed = txt; }
+        return parseScoreVal(parsed);
+      }catch(e){
+        lastErr = e;
+        await sleep(200 + attempt * 250);
+      }
+    }
+    throw lastErr || new Error("GET failed");
+  }
+  async function cloudWrite(no, value){
+    const url = CLOUD_BASE + "/UpdateValue/" + CLOUD_APP + "/" + cloudKey(no) + "/" + encodeURIComponent(value);
+    let lastErr = null;
+    for(let attempt = 0; attempt < 4; attempt++){
+      try{
+        const res = await fetch(url, {method:"POST", body:""});
+        if(res.status === 503 || res.status === 429){
+          lastErr = new Error("POST " + res.status);
+          await sleep(250 + attempt * 300 + Math.floor(Math.random()*120));
+          continue;
+        }
+        if(!res.ok) throw new Error("POST " + res.status);
+        return true;
+      }catch(e){
+        lastErr = e;
+        await sleep(250 + attempt * 300);
+      }
+    }
+    throw lastErr || new Error("POST failed");
+  }
+  async function mapPool(items, limit, fn){
+    const out = new Array(items.length);
+    let i = 0;
+    async function worker(){
+      while(i < items.length){
+        const idx = i++;
+        out[idx] = await fn(items[idx], idx);
+      }
+    }
+    const n = Math.max(1, Math.min(limit, items.length));
+    await Promise.all(Array.from({length:n}, () => worker()));
+    return out;
+  }
+  function encodeCloud(acts, mask, when){
+    const sum = sumActs(acts);
+    const done = bitCount(mask);
+    return [sum, done, sum, when, acts.match|0, acts.type|0, acts.order|0, acts.final|0, mask|0].join("-");
+  }
+  async function cloudUpsertBest(player){
+    if(!player || !player.no) return {ok:false, status:"Could not save."};
+    const when = Math.floor(Date.now()/1000);
+    try{
+      const existing = await cloudGet(player.no);
+      const localActs = getBest(player.name);
+      const cloudActs = existing && existing.acts ? existing.acts : {match:0,type:0,order:0,final:0};
+      const merged = {};
+      ACTS.forEach(a => { merged[a] = Math.max(localActs[a]||0, cloudActs[a]||0); });
+      const mask = maskOf(player.name) | (existing && existing.mask ? existing.mask : 0);
+      const sum = sumActs(merged);
+      const done = bitCount(mask);
+      if(sum <= 0 && done <= 0) return {ok:true, status:"No score to save yet."};
+      await cloudWrite(player.no, encodeCloud(merged, mask, when));
+      return {ok:true, status:"Saved \u00b7 "+sum+" pts"};
+    }catch(e){
+      console.warn("cloud upsert failed", e);
+      return {ok:false, status:"Could not save. Your score is still on this iPad."};
+    }
+  }
+  async function cloudFetchAll(){
+    const rows = await mapPool(CLASS_ROSTER, 3, async stu => {
+      try{
+        const ent = await cloudGet(stu.no);
+        if(!ent) return null;
+        return {name:stu.name, no:stu.no, ...ent};
+      }catch(e){
+        return {_err:true, name:stu.name, no:stu.no};
+      }
+    });
+    const errs = rows.filter(r => r && r._err).length;
+    const list = rows.filter(r => r && !r._err);
+    return {list, errs};
+  }
+
+  let student = null;
+  let scores = loadAll();
+  let lbShown = false;
+  let lbGen = 0;
+  let match = {pick:null, locked:[], recorded:false};
+  let typeState = {answered:{}, score:0, finished:false};
+  let order = {i:0, score:0, bank:[], built:[], locked:false, finished:false};
+  let finalState = {i:0, score:0, answered:false, finished:false};
+  let finalGen = 0;
+
+  function loadAll(){
+    try{ return JSON.parse(localStorage.getItem(STORE)||"{}")||{}; }catch(e){ return {}; }
+  }
+  function saveAll(){ localStorage.setItem(STORE, JSON.stringify(scores)); }
+  function getBest(name){
+    const row = scores[name] || {};
+    const best = {};
+    ACTS.forEach(a => { best[a] = Number(row[a]||0); });
+    return best;
+  }
+  function maskOf(name){
+    const row = scores[name] || {};
+    let mask = 0;
+    ACTS.forEach(a => { if(row[a+"_done"]) mask |= ACT_BIT[a]; });
+    return mask;
+  }
+  function doneCount(name){ return bitCount(maskOf(name)); }
+  function markDone(name, act, score){
+    if(!name) return;
+    if(!scores[name]) scores[name] = {};
+    scores[name][act+"_done"] = 1;
+    const prev = Number(scores[name][act]||0);
+    if(score > prev) scores[name][act] = score;
+    saveAll();
+    updateProgress();
+    const stu = CLASS_ROSTER.find(s => s.name === name);
+    const statusEl = document.getElementById("lbCloudStatus");
+    if(statusEl) statusEl.textContent = "Saving\u2026";
+    cloudUpsertBest(stu || {name, no: STUDENTS.indexOf(name)+1}).then(r=>{
+      if(statusEl) statusEl.textContent = (r && r.status) || "";
+      renderLeaderboard();
+    });
+  }
+  function requireStudent(){
+    if(!student){ alert("Tap your name first!"); return false; }
+    return true;
+  }
+
+  const nameGrid = document.getElementById("nameGrid");
+  const whoBox = document.getElementById("whoBox");
+  const identity = document.getElementById("identity");
+  const youChip = document.getElementById("youChip");
+  const progressCard = document.getElementById("progressCard");
+  const stickyNav = document.getElementById("stickyNav");
+  const mainContent = document.getElementById("mainContent");
+
+  STUDENTS.forEach((n,i)=>{
+    const b = document.createElement("button");
+    b.type = "button";
+    b.className = "name-chip";
+    b.textContent = (i+1)+". "+n;
+    b.addEventListener("click", ()=> selectStudent(n, i+1));
+    nameGrid.appendChild(b);
+  });
+
+  document.getElementById("notMe").addEventListener("click", ()=>{
+    student = null;
+    identity.classList.remove("show");
+    progressCard.hidden = true;
+    stickyNav.hidden = true;
+    mainContent.hidden = true;
+    whoBox.classList.remove("hidden");
+    updateProgress();
+    window.scrollTo(0,0);
+  });
+  document.getElementById("lbRefresh").addEventListener("click", ()=>{
+    lbShown = false;
+    const statusEl = document.getElementById("lbCloudStatus");
+    if(statusEl) statusEl.textContent = "Loading\u2026";
+    renderLeaderboard();
+  });
+  document.getElementById("lbClear").addEventListener("click", async ()=>{
+    const pw = prompt("\u8001\u5e2b\u6e05\u9664\u5bc6\u78bc / Teacher password:");
+    if(pw == null) return;
+    if(pw !== TEACHER_CLEAR_PW){ alert("\u5bc6\u78bc\u932f\u8aa4"); return; }
+    if(!confirm("\u78ba\u5b9a\u6e05\u9664 Chapter 6 \u96f2\u7aef\u699c\uff08\u9375 p6\uff09\uff1f\u672c\u6a5f\u9032\u5ea6\u6703\u4fdd\u7559\u3002")) return;
+    const statusEl = document.getElementById("lbCloudStatus");
+    if(statusEl) statusEl.textContent = "Clearing\u2026";
+    try{
+      await mapPool(CLASS_ROSTER, 2, stu => cloudWrite(stu.no, "0"));
+      if(statusEl) statusEl.textContent = "Cloud board cleared.";
+      lbShown = false;
+      renderLeaderboard();
+    }catch(e){
+      if(statusEl) statusEl.textContent = "Could not clear.";
+    }
+  });
+
+  function selectStudent(name, no){
+    student = {name, no};
+    whoBox.classList.add("hidden");
+    identity.classList.add("show");
+    youChip.textContent = "\ud83d\udc64 "+no+". "+name;
+    progressCard.hidden = false;
+    stickyNav.hidden = false;
+    mainContent.hidden = false;
+    buildMatch();
+    buildType();
+    startOrder();
+    resetFinal();
+    updateProgress();
+    renderLeaderboard();
+    const board = document.getElementById("leaderboard");
+    if(board) board.scrollIntoView({behavior:"smooth"});
+    requestAnimationFrame(()=>requestAnimationFrame(drawLines));
+  }
+
+  function updateProgress(){
+    const text = document.getElementById("progText");
+    const fill = document.getElementById("progFill");
+    const best = student ? getBest(student.name) : {match:0,type:0,order:0,final:0};
+    const done = student ? doneCount(student.name) : 0;
+    if(text) text.textContent = done+" / 4 activities";
+    if(fill) fill.style.width = (done/4*100)+"%";
+    ["match","type","order","final"].forEach(a=>{
+      const el = document.getElementById(a+"Best");
+      if(el) el.textContent = String(best[a]||0);
+    });
+  }
+
+  function rowFor(name, no, cloud){
+    const localActs = getBest(name);
+    const localMask = maskOf(name);
+    if(cloud && cloud.detailed && cloud.acts){
+      const acts = {};
+      ACTS.forEach(a => { acts[a] = Math.max(localActs[a]||0, cloud.acts[a]||0); });
+      const mask = localMask | (cloud.mask||0);
+      return {name, no, total: sumActs(acts), done: bitCount(mask)};
+    }
+    const localTotal = sumActs(localActs);
+    const total = Math.max(localTotal, cloud ? cloud.score : 0);
+    const done = Math.max(bitCount(localMask), cloud ? (cloud.games||0) : 0);
+    return {name, no, total, done};
+  }
+
+  function renderLeaderboard(){
+    const list = document.getElementById("lbList");
+    if(!list) return;
+    const gen = ++lbGen;
+    if(!lbShown) list.innerHTML = '<p class="muted" style="font-weight:700;padding:12px 4px">Loading cloud board\u2026</p>';
+    cloudFetchAll().then(({list: cloudList, errs})=>{
+      if(gen !== lbGen) return;
+      lbShown = true;
+      const byNo = {};
+      (cloudList||[]).forEach(r => { byNo[r.no] = r; });
+      const rows = STUDENTS.map((name,i)=> rowFor(name, i+1, byNo[i+1]))
+        .sort((a,b)=> b.total-a.total || a.no-b.no);
+      const errNote = errs ? '<p class="muted" style="font-weight:700">Some cloud scores did not load ('+errs+').</p>' : '';
+      if(rows.every(r=>r.total===0 && r.done===0)){
+        list.innerHTML = errs
+          ? '<p class="muted" style="font-weight:700;padding:12px 4px">The cloud board is busy. Tap Refresh.</p>'
+          : '<p class="muted" style="font-weight:700;padding:12px 4px">No scores yet. Finish an activity to appear here!</p>';
+        return;
+      }
+      list.innerHTML = rows.filter(r=>r.total>0 || r.done>0).map((r,idx)=>{
+        const medal = idx===0?"\ud83e\udd47":idx===1?"\ud83e\udd48":idx===2?"\ud83e\udd49":String(idx+1);
+        const you = student && student.name===r.name ? '<span class="lb-you">You</span>' : '';
+        const pct = Math.min(100, Math.round(r.total/TOP*100));
+        return '<div class="lb-row"><div class="lb-rank">'+medal+'</div><div><div class="lb-name">'+r.no+'. '+esc(r.name)+you+'</div><div class="lb-bar"><div class="lb-fill" style="width:'+pct+'%"></div></div></div><div><div class="lb-pts">'+r.total+' pts</div><div class="lb-acts">'+Math.min(4,r.done)+' / 4 activities</div></div></div>';
+      }).join("") + errNote;
+    }).catch(()=>{
+      if(gen !== lbGen) return;
+      lbShown = true;
+      const rows = STUDENTS.map((name,i)=> rowFor(name, i+1, null))
+        .sort((a,b)=> b.total-a.total || a.no-b.no);
+      const visible = rows.filter(r=>r.total>0||r.done>0);
+      list.innerHTML = visible.length ? visible.map((r,idx)=>{
+        const medal = idx===0?"\ud83e\udd47":idx===1?"\ud83e\udd48":idx===2?"\ud83e\udd49":String(idx+1);
+        const you = student && student.name===r.name ? '<span class="lb-you">You</span>' : '';
+        const pct = Math.min(100, Math.round(r.total/TOP*100));
+        return '<div class="lb-row"><div class="lb-rank">'+medal+'</div><div><div class="lb-name">'+r.no+'. '+esc(r.name)+you+'</div><div class="lb-bar"><div class="lb-fill" style="width:'+pct+'%"></div></div></div><div><div class="lb-pts">'+r.total+' pts</div><div class="lb-acts">'+r.done+' / 4 activities</div></div></div>';
+      }).join("") + '<p class="muted" style="font-weight:700">Cloud board is busy. Showing this iPad.</p>'
+        : '<p class="muted" style="font-weight:700;padding:12px 4px">The cloud board is busy. Tap Refresh.</p>';
+    });
+  }
+
+  function drawLines(){
+    const board = document.getElementById("matchBoard");
+    const svg = document.getElementById("matchSvg");
+    if(!board || !svg || mainContent.hidden) return;
+    const br = board.getBoundingClientRect();
+    if(br.width < 10 || br.height < 10) return;
+    const ns = "http://www.w3.org/2000/svg";
+    svg.setAttribute("viewBox", "0 0 "+br.width+" "+br.height);
+    svg.setAttribute("width", String(br.width));
+    svg.setAttribute("height", String(br.height));
+    while(svg.firstChild) svg.removeChild(svg.firstChild);
+    match.locked.forEach(pair=>{
+      const L = board.querySelector('.match-card[data-side="L"][data-word="'+pair.left+'"]');
+      const R = board.querySelector('.match-card[data-side="R"][data-word="'+pair.right+'"]');
+      if(!L || !R) return;
+      const lr = L.getBoundingClientRect();
+      const rr = R.getBoundingClientRect();
+      const line = document.createElementNS(ns, "line");
+      line.setAttribute("x1", lr.right - br.left);
+      line.setAttribute("y1", lr.top + lr.height/2 - br.top);
+      line.setAttribute("x2", rr.left - br.left);
+      line.setAttribute("y2", rr.top + rr.height/2 - br.top);
+      line.setAttribute("stroke", "#059669");
+      line.setAttribute("stroke-width", "5");
+      line.setAttribute("stroke-linecap", "round");
+      svg.appendChild(line);
+    });
+  }
+  function shakeEl(el){
+    if(!el) return;
+    el.classList.remove("shake");
+    void el.offsetWidth;
+    el.classList.add("shake");
+  }
+  function paintMatch(){
+    document.querySelectorAll("#matchLeft .match-card").forEach(el=>{
+      const word = el.dataset.word;
+      el.classList.toggle("picked", match.pick===word);
+      el.classList.toggle("locked", match.locked.some(p=>p.left===word));
+    });
+    document.querySelectorAll("#matchRight .match-card").forEach(el=>{
+      const word = el.dataset.word;
+      el.classList.toggle("locked", match.locked.some(p=>p.right===word));
+    });
+    document.getElementById("matchScore").textContent = String(match.locked.length);
+    drawLines();
+  }
+  function buildMatch(){
+    match = {pick:null, locked:[], recorded:false};
+    const left = document.getElementById("matchLeft");
+    const right = document.getElementById("matchRight");
+    const fb = document.getElementById("matchFb");
+    const retry = document.getElementById("matchRetry");
+    left.innerHTML = "";
+    right.innerHTML = "";
+    fb.className = "feedback";
+    fb.textContent = "";
+    retry.hidden = true;
+    document.getElementById("matchScore").textContent = "0";
+    LEFTS.forEach(word=>{
+      const b = document.createElement("button");
+      b.type = "button";
+      b.className = "match-card";
+      b.dataset.side = "L";
+      b.dataset.word = word;
+      b.textContent = word;
+      b.addEventListener("click", ()=> onMatchLeft(b));
+      left.appendChild(b);
+    });
+    const rights = shuffleAvoid(["my","your","him"], arr => arr[0]==="my" && arr[1]==="your" && arr[2]==="him");
+    rights.forEach(word=>{
+      const b = document.createElement("button");
+      b.type = "button";
+      b.className = "match-card";
+      b.dataset.side = "R";
+      b.dataset.word = word;
+      b.textContent = word;
+      b.addEventListener("click", ()=> onMatchRight(b));
+      right.appendChild(b);
+    });
+    retry.onclick = buildMatch;
+    requestAnimationFrame(drawLines);
+  }
+  function onMatchLeft(card){
+    if(!requireStudent()) return;
+    if(card.classList.contains("locked")) return;
+    const fb = document.getElementById("matchFb");
+    fb.className = "feedback";
+    fb.textContent = "";
+    match.pick = (match.pick===card.dataset.word) ? null : card.dataset.word;
+    paintMatch();
+  }
+  function onMatchRight(card){
+    if(!requireStudent()) return;
+    if(card.classList.contains("locked")) return;
+    const fb = document.getElementById("matchFb");
+    if(!match.pick){
+      fb.className = "feedback show info";
+      fb.textContent = "Tap a word on the left first.";
+      return;
+    }
+    const leftWord = match.pick;
+    const rightWord = card.dataset.word;
+    const leftCard = document.querySelector('#matchLeft .match-card[data-word="'+leftWord+'"]');
+    if(PAIR[leftWord]===rightWord){
+      match.locked.push({left:leftWord, right:rightWord});
+      match.pick = null;
+      fb.className = "feedback show ok";
+      fb.textContent = "Yes! "+leftWord+" \u2014 "+rightWord;
+      paintMatch();
+      if(match.locked.length===3 && !match.recorded){
+        match.recorded = true;
+        fb.textContent = "Great! You matched all 3.";
+        document.getElementById("matchRetry").hidden = false;
+        markDone(student.name, "match", 3);
+      }
+    } else {
+      match.pick = null;
+      paintMatch();
+      shakeEl(leftCard);
+      shakeEl(card);
+      fb.className = "feedback show bad";
+      fb.textContent = "Not a pair. Try again.";
+    }
+  }
+
+  function buildType(){
+    typeState = {answered:{}, score:0, finished:false};
+    const root = document.getElementById("typeList");
+    const retry = document.getElementById("typeRetry");
+    root.innerHTML = "";
+    document.getElementById("typeScore").textContent = "0";
+    retry.hidden = true;
+    TYPE_ITEMS.forEach((item, qi)=>{
+      const box = document.createElement("div");
+      box.className = "q-item";
+      const q = document.createElement("div");
+      q.className = "q";
+      q.append(String(qi+1)+". ");
+      if(item.before) q.append(item.before);
+      const gap = document.createElement("span");
+      gap.className = "gap";
+      gap.textContent = "_____";
+      q.append(gap);
+      if(item.after) q.append(item.after);
+      box.appendChild(q);
+      const row = document.createElement("div");
+      row.className = "type-row";
+      const input = document.createElement("input");
+      input.type = "text";
+      input.setAttribute("autocomplete","off");
+      input.setAttribute("autocapitalize","off");
+      input.setAttribute("autocorrect","off");
+      input.setAttribute("spellcheck","false");
+      input.placeholder = "Type the word";
+      input.setAttribute("aria-label", "Missing word for sentence "+(qi+1));
+      const check = document.createElement("button");
+      check.type = "button";
+      check.className = "btn btn-primary";
+      check.textContent = "Check";
+      const fb = document.createElement("div");
+      fb.className = "feedback";
+      const go = ()=>{
+        if(!requireStudent() || typeState.answered[qi]!=null) return;
+        if(!normWord(input.value)){
+          fb.className = "feedback show info";
+          fb.textContent = "Type the word first.";
+          return;
+        }
+        const ok = normWord(input.value)===normWord(item.a);
+        typeState.answered[qi] = ok;
+        if(ok) typeState.score++;
+        input.disabled = true;
+        check.disabled = true;
+        input.classList.add(ok ? "good" : "bad");
+        fb.className = "feedback show "+(ok?"ok":"bad");
+        fb.textContent = "";
+        if(ok){
+          fb.append("Yes! ");
+        } else {
+          fb.append("Not this time. The word is ");
+        }
+        const strong = document.createElement("strong");
+        strong.textContent = item.a;
+        fb.appendChild(strong);
+        if(!ok) fb.append(".");
+        document.getElementById("typeScore").textContent = String(typeState.score);
+        if(Object.keys(typeState.answered).length===TYPE_ITEMS.length && !typeState.finished){
+          typeState.finished = true;
+          retry.hidden = false;
+          markDone(student.name, "type", typeState.score);
+        }
+      };
+      check.addEventListener("click", go);
+      input.addEventListener("keydown", e=>{ if(e.key==="Enter") go(); });
+      row.appendChild(input);
+      row.appendChild(check);
+      box.appendChild(row);
+      box.appendChild(fb);
+      root.appendChild(box);
+    });
+    retry.onclick = buildType;
+  }
+
+  function paintOrder(){
+    const build = document.getElementById("orderBuild");
+    const bank = document.getElementById("orderBank");
+    build.innerHTML = "";
+    bank.innerHTML = "";
+    if(order.built.length===0){
+      const ph = document.createElement("div");
+      ph.className = "placeholder";
+      ph.textContent = "Your sentence";
+      build.appendChild(ph);
+    }
+    order.built.forEach((tile, idx)=>{
+      build.appendChild(makeTile(tile, "built", idx));
+    });
+    order.bank.forEach((tile, idx)=>{
+      bank.appendChild(makeTile(tile, "bank", idx));
+    });
+  }
+  function makeTile(tile, where, idx){
+    const b = document.createElement("button");
+    b.type = "button";
+    b.className = "tile"+(order.locked ? " locked" : "");
+    b.textContent = tile.text;
+    b.addEventListener("click", ()=>{
+      if(!requireStudent() || order.locked || order.finished) return;
+      if(where==="bank"){
+        order.bank.splice(idx, 1);
+        order.built.push(tile);
+      } else {
+        order.built.splice(idx, 1);
+        order.bank.push(tile);
+      }
+      const fb = document.getElementById("orderFb");
+      if(fb.classList.contains("bad") || fb.classList.contains("info")){
+        fb.className = "feedback";
+        fb.textContent = "";
+        document.getElementById("orderTry").hidden = true;
+      }
+      paintOrder();
+    });
+    return b;
+  }
+  function startOrder(){
+    order = {i:0, score:0, bank:[], built:[], locked:false, finished:false};
+    document.getElementById("orderPlay").classList.remove("hidden");
+    document.getElementById("orderDone").classList.add("hidden");
+    document.getElementById("orderScore").textContent = "0";
+    loadOrderSentence();
+  }
+  function loadOrderSentence(){
+    const item = SENTENCES[order.i];
+    const tiles = item.words.map((text, idx)=>({id:order.i+"-"+idx, text}));
+    order.bank = shuffleAvoid(tiles, arr => arr.every((t,i)=>t.text===item.words[i]));
+    order.built = [];
+    order.locked = false;
+    document.getElementById("orderProg").textContent = "Sentence "+(order.i+1)+" of "+SENTENCES.length;
+    document.getElementById("orderFill").style.width = (order.i/SENTENCES.length*100)+"%";
+    document.getElementById("orderCheck").hidden = false;
+    document.getElementById("orderTry").hidden = true;
+    document.getElementById("orderNext").hidden = true;
+    const fb = document.getElementById("orderFb");
+    fb.className = "feedback";
+    fb.textContent = "";
+    paintOrder();
+  }
+  function onOrderCheck(){
+    if(!requireStudent() || order.locked || order.finished) return;
+    const item = SENTENCES[order.i];
+    const fb = document.getElementById("orderFb");
+    if(order.built.length !== item.words.length){
+      fb.className = "feedback show info";
+      fb.textContent = "Put every word in the line.";
+      return;
+    }
+    const ok = order.built.every((t,i)=>t.text===item.words[i]);
+    if(!ok){
+      fb.className = "feedback show bad";
+      fb.textContent = "Not yet. Try again.";
+      document.getElementById("orderTry").hidden = false;
+      shakeEl(document.getElementById("orderBuild"));
+      return;
+    }
+    order.locked = true;
+    order.score++;
+    document.getElementById("orderScore").textContent = String(order.score);
+    fb.className = "feedback show ok sentence";
+    fb.textContent = "Yes! "+item.show;
+    document.getElementById("orderTry").hidden = true;
+    document.getElementById("orderCheck").hidden = true;
+    paintOrder();
+    if(order.i >= SENTENCES.length-1){
+      finishOrder();
+    } else {
+      document.getElementById("orderNext").hidden = false;
+    }
+  }
+  function onOrderTry(){
+    if(order.locked || order.finished) return;
+    order.bank = order.bank.concat(order.built);
+    order.built = [];
+    const fb = document.getElementById("orderFb");
+    fb.className = "feedback";
+    fb.textContent = "";
+    document.getElementById("orderTry").hidden = true;
+    paintOrder();
+  }
+  function onOrderNext(){
+    if(order.finished || order.i >= SENTENCES.length-1) return;
+    order.i++;
+    loadOrderSentence();
+  }
+  function finishOrder(){
+    order.finished = true;
+    document.getElementById("orderFill").style.width = "100%";
+    document.getElementById("orderOut").textContent = String(order.score);
+    document.getElementById("orderDone").classList.remove("hidden");
+    if(student) markDone(student.name, "order", order.score);
+  }
+
+  function resetFinal(){
+    finalGen++;
+    finalState = {i:0, score:0, answered:false, finished:false};
+    document.getElementById("finalPlay").classList.remove("hidden");
+    document.getElementById("finalResult").classList.add("hidden");
+    document.getElementById("finalScore").textContent = "0";
+    document.getElementById("finalFb").className = "feedback";
+    renderFinalQ();
+  }
+  function renderFinalQ(){
+    const i = finalState.i;
+    const item = FINAL[i];
+    document.getElementById("finalProg").textContent = "Question "+(i+1)+" of "+FINAL.length;
+    document.getElementById("finalFill").style.width = (i/FINAL.length*100)+"%";
+    document.getElementById("finalQ").textContent = item.prompt;
+    const fb = document.getElementById("finalFb");
+    fb.className = "feedback";
+    fb.textContent = "";
+    const body = document.getElementById("finalBody");
+    body.innerHTML = "";
+    finalState.answered = false;
+    const opts = document.createElement("div");
+    opts.className = "opts";
+    item.opts.forEach((t, oi)=>{
+      const b = document.createElement("button");
+      b.type = "button";
+      b.className = "opt";
+      b.textContent = t;
+      b.addEventListener("click", ()=>{
+        if(!requireStudent() || finalState.answered) return;
+        finalState.answered = true;
+        const ok = oi===item.a;
+        if(ok) finalState.score++;
+        document.getElementById("finalScore").textContent = String(finalState.score);
+        [...opts.children].forEach((el,j)=>{
+          el.disabled = true;
+          if(j===item.a) el.classList.add("correct");
+          if(j===oi && !ok) el.classList.add("wrong");
+        });
+        fb.className = "feedback show "+(ok?"ok":"bad");
+        fb.textContent = ok ? "Correct!" : "Not this time. Look at the green answer.";
+        const gen = finalGen;
+        setTimeout(()=>{ if(gen===finalGen) nextFinal(); }, ok ? 800 : 1300);
+      });
+      opts.appendChild(b);
+    });
+    body.appendChild(opts);
+  }
+  function nextFinal(){
+    if(finalState.finished) return;
+    finalState.i++;
+    if(finalState.i>=FINAL.length) finishFinal();
+    else renderFinalQ();
+  }
+  function finishFinal(){
+    finalState.finished = true;
+    document.getElementById("finalFill").style.width = "100%";
+    document.getElementById("finalPlay").classList.add("hidden");
+    document.getElementById("finalResult").classList.remove("hidden");
+    const s = finalState.score;
+    document.getElementById("finalOut").textContent = String(s);
+    let stars = "\u2b50\u2b50\u2b50", title = "Amazing!";
+    if(s<=3){ stars = "\u2b50"; title = "Keep practising!"; }
+    else if(s<=5){ stars = "\u2b50\u2b50"; title = "Nice work!"; }
+    document.getElementById("finalStars").textContent = stars;
+    document.getElementById("finalTitle").textContent = title;
+    if(student) markDone(student.name, "final", s);
+  }
+
+  document.getElementById("orderCheck").addEventListener("click", onOrderCheck);
+  document.getElementById("orderTry").addEventListener("click", onOrderTry);
+  document.getElementById("orderNext").addEventListener("click", onOrderNext);
+  document.getElementById("orderRetry").addEventListener("click", startOrder);
+  document.getElementById("finalRetry").addEventListener("click", resetFinal);
+
+  const links = [...document.querySelectorAll(".sticky-nav a")];
+  const sections = links.map(a=>document.querySelector(a.getAttribute("href"))).filter(Boolean);
+  window.addEventListener("scroll", ()=>{
+    if(stickyNav.hidden) return;
+    let cur = sections[0];
+    for(const s of sections){ if(s.getBoundingClientRect().top<=90) cur = s; }
+    links.forEach(a=> a.classList.toggle("on", cur && a.getAttribute("href")==="#"+cur.id));
+  });
+  window.addEventListener("resize", drawLines);
+  if(document.fonts && document.fonts.ready) document.fonts.ready.then(drawLines);
+
+  buildMatch();
+  buildType();
+  startOrder();
+  resetFinal();
+  updateProgress();
+})();
+</script>
+</body>
+</html>
