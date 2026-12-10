@@ -1,0 +1,643 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr" translate="no">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="google" content="notranslate">
+<meta name="theme-color" content="#fff6e8">
+<link rel="icon" href="data:,">
+<title>Match the pronouns.</title>
+<!-- pronoun match v=1 · cache-bust ?v=1 -->
+<!-- Classroom URL: https://jerrywang644-max.github.io/supermarket-race/pronoun-match/?v=1 -->
+<style>
+  :root {
+    --paper: #fff6e8;
+    --ink: #1c1712;
+    --muted: #5e564b;
+    --line: #e4d3b8;
+    --card: #fffcf7;
+    --ask: #08386a;
+    --ask-bg: #d7e8fb;
+    --ask-ring: #93c5fd;
+    --go: #0f5c40;
+    --go-press: #0c4a34;
+    --ok: #166534;
+    --ok-bg: #dcfce7;
+    --ok-ring: #86efac;
+    --bad: #9f1239;
+    --bad-line: #e11d48;
+    --bad-bg: #ffe4e6;
+  }
+
+  * { box-sizing: border-box; }
+
+  html {
+    color-scheme: light;
+    -webkit-text-size-adjust: 100%;
+    text-size-adjust: 100%;
+  }
+
+  html, body {
+    margin: 0;
+    background:
+      radial-gradient(900px 420px at 8% -10%, #ffe3a3 0%, transparent 62%),
+      radial-gradient(760px 400px at 112% 0%, #c9ecff 0%, transparent 58%),
+      radial-gradient(680px 380px at 50% 120%, #d7f5cf 0%, transparent 55%),
+      var(--paper);
+    color: var(--ink);
+  }
+
+  body {
+    min-height: 100vh;
+    min-height: 100dvh;
+    font-family: system-ui, -apple-system, "Segoe UI", "PingFang HK", "PingFang TC", "Microsoft JhengHei", "Noto Sans TC", "WenQuanYi Micro Hei", sans-serif;
+    user-select: none;
+    -webkit-user-select: none;
+    -webkit-touch-callout: none;
+  }
+
+  body.mode-play {
+    height: 100vh;
+    height: 100dvh;
+    overflow: hidden;
+    overscroll-behavior: none;
+  }
+
+  button {
+    font-family: inherit;
+    color: inherit;
+    cursor: pointer;
+    -webkit-tap-highlight-color: transparent;
+    touch-action: manipulation;
+  }
+
+  button:focus { outline: none; }
+
+  button:focus-visible {
+    outline: 3px solid var(--ask);
+    outline-offset: 3px;
+  }
+
+  [hidden] { display: none !important; }
+
+  .screen {
+    width: min(1200px, 100%);
+    margin: 0 auto;
+    padding:
+      max(0.6rem, env(safe-area-inset-top))
+      max(0.85rem, env(safe-area-inset-right))
+      max(0.6rem, env(safe-area-inset-bottom))
+      max(0.85rem, env(safe-area-inset-left));
+  }
+
+  .screen-start {
+    min-height: 100vh;
+    min-height: 100dvh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: clamp(0.5rem, 1.6vh, 1rem);
+    text-align: center;
+  }
+
+  .kicker {
+    margin: 0;
+    color: var(--go);
+    font-size: clamp(0.95rem, 2vw, 1.2rem);
+    font-weight: 800;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+  }
+
+  h1 {
+    margin: 0;
+    font-size: clamp(2.2rem, 5.4vw, 3.8rem);
+    font-weight: 800;
+    letter-spacing: -0.03em;
+    line-height: 1.12;
+  }
+
+  .instruction,
+  .hint {
+    margin: 0;
+    max-width: 40rem;
+    font-size: clamp(1.25rem, 2.8vw, 1.8rem);
+    font-weight: 750;
+    line-height: 1.3;
+  }
+
+  .hint {
+    flex: 0 0 auto;
+    min-height: 2.6rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+  }
+
+  .hint.is-bad { color: var(--bad); }
+
+  .go {
+    min-width: min(100%, 320px);
+    min-height: 76px;
+    padding: 0.4rem 1.6rem;
+    border: 4px solid var(--go);
+    border-radius: 20px;
+    background: var(--go);
+    color: #fff;
+    font-size: clamp(1.55rem, 3.6vh, 2.2rem);
+    font-weight: 800;
+  }
+
+  .go:active { background: var(--go-press); border-color: var(--go-press); }
+
+  .screen-play {
+    height: 100vh;
+    height: 100dvh;
+    display: flex;
+    flex-direction: column;
+    gap: clamp(0.35rem, 1.2vh, 0.75rem);
+  }
+
+  .board {
+    position: relative;
+    flex: 1 1 auto;
+    min-height: 0;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    column-gap: clamp(92px, 14vw, 240px);
+    align-items: center;
+  }
+
+  .col {
+    position: relative;
+    z-index: 1;
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    gap: clamp(0.7rem, 2vh, 1.35rem);
+  }
+
+  .card {
+    width: 100%;
+    height: clamp(104px, 20vh, 210px);
+    margin: 0;
+    padding: 0.35rem 0.6rem;
+    border: 4px solid #efe6d8;
+    border-radius: 22px;
+    background: var(--card);
+    box-shadow: 0 8px 18px rgba(48, 34, 16, 0.06);
+    color: var(--ink);
+    font-size: clamp(2.4rem, 6vh, 4.6rem);
+    font-weight: 800;
+    line-height: 1;
+    letter-spacing: -0.02em;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .col-left .card {
+    background: #f3f8ff;
+    border-color: #c5d9f2;
+  }
+
+  .card.is-selected {
+    border-color: var(--ask);
+    background: var(--ask-bg);
+    box-shadow: 0 0 0 6px var(--ask-ring);
+  }
+
+  .card.is-locked {
+    border-color: var(--ok);
+    background: var(--ok-bg);
+    color: var(--ok);
+    box-shadow: 0 0 0 4px var(--ok-ring);
+    cursor: default;
+  }
+
+  .card.is-bad {
+    border-color: var(--bad-line);
+    background: var(--bad-bg);
+    color: var(--bad);
+    box-shadow: none;
+    animation: shake 0.9s ease-in-out;
+  }
+
+  .card:active:not(.is-locked):not(.is-bad) {
+    transform: scale(0.98);
+  }
+
+  .lines {
+    position: absolute;
+    inset: 0;
+    z-index: 2;
+    width: 100%;
+    height: 100%;
+    overflow: visible;
+    pointer-events: none;
+  }
+
+  .lines line {
+    stroke: var(--ok);
+    stroke-width: 10;
+    stroke-linecap: round;
+  }
+
+  .lines circle {
+    fill: var(--ok);
+  }
+
+  .footer {
+    flex: 0 0 auto;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 0.45rem;
+    text-align: center;
+    padding-bottom: 0.15rem;
+  }
+
+  .great {
+    color: var(--ok);
+    font-size: clamp(2.2rem, 6vh, 3.6rem);
+  }
+
+  @keyframes shake {
+    0%, 100% { transform: translateX(0); }
+    14%, 30% { transform: translateX(-18px); }
+    44%, 58% { transform: translateX(16px); }
+    72% { transform: translateX(-9px); }
+    86% { transform: translateX(5px); }
+  }
+
+  @media (max-width: 700px) {
+    .board { column-gap: 72px; }
+    .card { font-size: clamp(2rem, 8vw, 3rem); }
+  }
+
+  @media (max-height: 700px) {
+    .go { min-height: 64px; }
+    .card { height: clamp(84px, 18vh, 150px); }
+    .screen-play.is-solved .card { height: clamp(76px, 14vh, 120px); }
+    .great { font-size: clamp(1.8rem, 5vh, 2.4rem); }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .card.is-bad { animation: none; }
+  }
+
+  @media (forced-colors: active) {
+    .card, .go, .kicker { outline: 2px solid CanvasText; }
+    .lines line { stroke: CanvasText; }
+    .lines circle { fill: CanvasText; }
+  }
+</style>
+</head>
+<body class="mode-start">
+<main class="screen screen-start" id="screenStart">
+  <p class="kicker">4A Chapter 6</p>
+  <h1>Match the pronouns.</h1>
+  <p class="instruction">Tap one card on the left. Then tap its match.</p>
+  <button type="button" class="go" id="btnStart">Start</button>
+</main>
+
+<main class="screen screen-play" id="screenPlay" hidden>
+  <p class="hint" id="hint" role="status" aria-live="polite">Tap one card on the left. Then tap its match.</p>
+  <div class="board" id="board" role="group" aria-label="Pronoun cards">
+    <div class="col col-left" id="colLeft"></div>
+    <div class="col col-right" id="colRight"></div>
+    <svg class="lines" id="lines" aria-hidden="true" focusable="false"></svg>
+  </div>
+  <div class="footer" id="footer" hidden>
+    <h1 class="great" id="doneTitle">Well done!</h1>
+    <button type="button" class="go" id="btnAgain">Play again</button>
+  </div>
+</main>
+
+<noscript><p class="instruction">This game needs JavaScript.</p></noscript>
+
+<script>
+(function () {
+  var SVG_NS = "http://www.w3.org/2000/svg";
+  var PAIRS = [
+    { left: "I", right: "my" },
+    { left: "you", right: "your" },
+    { left: "he", right: "him" }
+  ];
+
+  var screenStart = document.getElementById("screenStart");
+  var screenPlay = document.getElementById("screenPlay");
+  var colLeft = document.getElementById("colLeft");
+  var colRight = document.getElementById("colRight");
+  var board = document.getElementById("board");
+  var lines = document.getElementById("lines");
+  var hint = document.getElementById("hint");
+  var footer = document.getElementById("footer");
+  var btnStart = document.getElementById("btnStart");
+  var btnAgain = document.getElementById("btnAgain");
+
+  var selected = null;
+  var locked = {};
+  var busy = false;
+
+  function clear(el) {
+    while (el.firstChild) el.removeChild(el.firstChild);
+  }
+
+  function setMode(mode) {
+    document.body.className = "mode-" + mode;
+    screenStart.hidden = mode !== "start";
+    screenPlay.hidden = mode !== "play";
+  }
+
+  function setHint(text, bad) {
+    hint.textContent = text;
+    hint.className = bad ? "hint is-bad" : "hint";
+  }
+
+  function rightWords() {
+    var words = [];
+    var i;
+    for (i = 0; i < PAIRS.length; i++) words.push(PAIRS[i].right);
+    return words;
+  }
+
+  function matchOf(left) {
+    var i;
+    for (i = 0; i < PAIRS.length; i++) {
+      if (PAIRS[i].left === left) return PAIRS[i].right;
+    }
+    return "";
+  }
+
+  function isMatchedOrder(order) {
+    var i;
+    for (i = 0; i < PAIRS.length; i++) {
+      if (order[i] !== PAIRS[i].right) return false;
+    }
+    return true;
+  }
+
+  function shuffle(list) {
+    var arr = list.slice();
+    var i;
+    var j;
+    var tmp;
+    for (i = arr.length - 1; i > 0; i--) {
+      j = Math.floor(Math.random() * (i + 1));
+      tmp = arr[i];
+      arr[i] = arr[j];
+      arr[j] = tmp;
+    }
+    return arr;
+  }
+
+  function dealRight() {
+    var order = shuffle(rightWords());
+    var tries = 0;
+    var swap;
+    while (isMatchedOrder(order) && tries < 8) {
+      order = shuffle(rightWords());
+      tries += 1;
+    }
+    if (isMatchedOrder(order)) {
+      swap = order[0];
+      order[0] = order[1];
+      order[1] = swap;
+    }
+    return order;
+  }
+
+  function isRightLocked(word) {
+    var key;
+    for (key in locked) {
+      if (Object.prototype.hasOwnProperty.call(locked, key) && locked[key] === word) return true;
+    }
+    return false;
+  }
+
+  function countLocked() {
+    var key;
+    var n = 0;
+    for (key in locked) {
+      if (Object.prototype.hasOwnProperty.call(locked, key)) n += 1;
+    }
+    return n;
+  }
+
+  function makeCard(word, side) {
+    var btn = document.createElement("button");
+    btn.type = "button";
+    btn.className = "card";
+    btn.id = "card-" + side + "-" + word;
+    btn.setAttribute("data-side", side);
+    btn.setAttribute("data-word", word);
+    btn.textContent = word;
+    return btn;
+  }
+
+  function paint() {
+    var cards = board.querySelectorAll(".card");
+    var i;
+    var card;
+    var side;
+    var word;
+    var on;
+    for (i = 0; i < cards.length; i++) {
+      card = cards[i];
+      side = card.getAttribute("data-side");
+      word = card.getAttribute("data-word");
+      on = (side === "left" && !!locked[word]) || (side === "right" && isRightLocked(word));
+      card.classList.toggle("is-locked", on);
+      card.classList.toggle("is-selected", side === "left" && selected === word && !on);
+      if (on) card.setAttribute("aria-disabled", "true");
+      else card.removeAttribute("aria-disabled");
+      if (side === "left") {
+        card.setAttribute("aria-pressed", selected === word && !on ? "true" : "false");
+      }
+    }
+  }
+
+  function drawLines() {
+    var rect = board.getBoundingClientRect();
+    var key;
+    var leftBtn;
+    var rightBtn;
+    var a;
+    var b;
+    var x1;
+    var y1;
+    var x2;
+    var y2;
+    var line;
+    var dot;
+    clear(lines);
+    if (rect.width < 2 || rect.height < 2) return;
+    lines.setAttribute("viewBox", "0 0 " + rect.width + " " + rect.height);
+    for (key in locked) {
+      if (!Object.prototype.hasOwnProperty.call(locked, key)) continue;
+      leftBtn = document.getElementById("card-left-" + key);
+      rightBtn = document.getElementById("card-right-" + locked[key]);
+      if (!leftBtn || !rightBtn) continue;
+      a = leftBtn.getBoundingClientRect();
+      b = rightBtn.getBoundingClientRect();
+      x1 = a.right - rect.left - 2;
+      y1 = (a.top + a.bottom) / 2 - rect.top;
+      x2 = b.left - rect.left + 2;
+      y2 = (b.top + b.bottom) / 2 - rect.top;
+      line = document.createElementNS(SVG_NS, "line");
+      line.setAttribute("x1", String(x1));
+      line.setAttribute("y1", String(y1));
+      line.setAttribute("x2", String(x2));
+      line.setAttribute("y2", String(y2));
+      lines.appendChild(line);
+      dot = document.createElementNS(SVG_NS, "circle");
+      dot.setAttribute("cx", String(x1));
+      dot.setAttribute("cy", String(y1));
+      dot.setAttribute("r", "8");
+      lines.appendChild(dot);
+      dot = document.createElementNS(SVG_NS, "circle");
+      dot.setAttribute("cx", String(x2));
+      dot.setAttribute("cy", String(y2));
+      dot.setAttribute("r", "8");
+      lines.appendChild(dot);
+    }
+  }
+
+  function showDone() {
+    screenPlay.classList.add("is-solved");
+    hint.hidden = true;
+    footer.hidden = false;
+    window.requestAnimationFrame(function () {
+      drawLines();
+      btnAgain.focus({ preventScroll: true });
+    });
+  }
+
+  function renderBoard() {
+    var order;
+    var i;
+    clear(colLeft);
+    clear(colRight);
+    for (i = 0; i < PAIRS.length; i++) {
+      colLeft.appendChild(makeCard(PAIRS[i].left, "left"));
+    }
+    order = dealRight();
+    for (i = 0; i < order.length; i++) {
+      colRight.appendChild(makeCard(order[i], "right"));
+    }
+    drawLines();
+  }
+
+  function startGame() {
+    selected = null;
+    locked = {};
+    busy = false;
+    screenPlay.classList.remove("is-solved");
+    footer.hidden = true;
+    hint.hidden = false;
+    setMode("play");
+    setHint("Tap one card on the left. Then tap its match.", false);
+    renderBoard();
+  }
+
+  function shake(leftBtn, rightBtn) {
+    var settled = false;
+    busy = true;
+    setHint("Try again.", true);
+    leftBtn.classList.add("is-bad");
+    rightBtn.classList.add("is-bad");
+    function settle() {
+      if (settled) return;
+      settled = true;
+      leftBtn.removeEventListener("animationend", settle);
+      leftBtn.classList.remove("is-bad");
+      rightBtn.classList.remove("is-bad");
+      selected = null;
+      busy = false;
+      paint();
+      setHint("Tap one card on the left. Then tap its match.", false);
+    }
+    leftBtn.addEventListener("animationend", settle);
+    window.setTimeout(settle, 980);
+  }
+
+  function onLeft(word) {
+    if (busy || locked[word]) return;
+    if (selected === word) {
+      selected = null;
+      paint();
+      setHint("Tap one card on the left. Then tap its match.", false);
+      return;
+    }
+    selected = word;
+    paint();
+    setHint("Now tap its match.", false);
+  }
+
+  function onRight(word) {
+    var expect;
+    var leftBtn;
+    var rightBtn;
+    if (busy || isRightLocked(word)) return;
+    if (!selected) {
+      setHint("Tap a card on the left first.", false);
+      return;
+    }
+    expect = matchOf(selected);
+    leftBtn = document.getElementById("card-left-" + selected);
+    rightBtn = document.getElementById("card-right-" + word);
+    if (word === expect) {
+      locked[selected] = word;
+      selected = null;
+      paint();
+      drawLines();
+      if (countLocked() === PAIRS.length) showDone();
+      else setHint("Tap one card on the left. Then tap its match.", false);
+      return;
+    }
+    shake(leftBtn, rightBtn);
+  }
+
+  function cardFrom(target, root) {
+    var node = target;
+    while (node && node !== root) {
+      if (node.classList && node.classList.contains("card")) return node;
+      node = node.parentNode;
+    }
+    return null;
+  }
+
+  colLeft.addEventListener("click", function (event) {
+    var card = cardFrom(event.target, colLeft);
+    if (!card) return;
+    onLeft(card.getAttribute("data-word"));
+  });
+
+  colRight.addEventListener("click", function (event) {
+    var card = cardFrom(event.target, colRight);
+    if (!card) return;
+    onRight(card.getAttribute("data-word"));
+  });
+
+  btnStart.addEventListener("click", startGame);
+  btnAgain.addEventListener("click", startGame);
+
+  window.addEventListener("resize", drawLines);
+  window.addEventListener("orientationchange", function () {
+    window.setTimeout(drawLines, 80);
+  });
+
+  if (window.ResizeObserver) {
+    new ResizeObserver(function () { drawLines(); }).observe(board);
+  }
+
+  setMode("start");
+})();
+</script>
+</body>
+</html>
