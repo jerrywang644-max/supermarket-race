@@ -6,9 +6,9 @@
 <meta name="google" content="notranslate">
 <meta name="theme-color" content="#fffaf0">
 <link rel="icon" href="data:,">
-<title>4A Chapter 6 · I / my, you / your, he / him</title>
-<!-- ch6 practice lesson v=1 · cache-bust ?v=1 -->
-<!-- Classroom URL: https://jerrywang644-max.github.io/supermarket-race/ch6-practice-lesson.html?v=1 -->
+<title>4A Chapter 6 · I / my, you / your</title>
+<!-- ch6 practice lesson v=2 · cache-bust ?v=2 -->
+<!-- Classroom URL: https://jerrywang644-max.github.io/supermarket-race/ch6-practice-lesson.html?v=2 -->
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@500;600;700;800;900&display=swap" rel="stylesheet">
@@ -150,7 +150,7 @@ section{padding:28px 0 8px;scroll-margin-top:72px}
 .feedback.info{background:#dbeafe;color:#1e3a8a;border:2px solid #93c5fd}
 .feedback.sentence{font-size:1.2rem;font-weight:900}
 
-.pair-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:8px 0 16px}
+.pair-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:12px;margin:8px 0 16px}
 @media(max-width:640px){.pair-grid{grid-template-columns:1fr}}
 .pair-card{
   background:#eff6ff;border:2px solid #bfdbfe;border-radius:16px;
@@ -234,7 +234,6 @@ section{padding:28px 0 8px;scroll-margin-top:72px}
     <h1 class="hero-title">
       <span class="c1">I / my</span>
       <span class="c2">you / your</span>
-      <span class="c3">he / him</span>
     </h1>
     <p class="subtitle">Longman Elect 4A Chapter 6. Practise pronouns and <strong>by myself</strong> / <strong>by yourself</strong>.</p>
 
@@ -277,7 +276,7 @@ section{padding:28px 0 8px;scroll-margin-top:72px}
     </div>
     <div class="card">
       <div class="lb-actions">
-        <p class="muted" style="font-weight:700;margin:0">Jacky English class cloud board (key <strong>p6</strong>). Points = your best score in each of the 4 activities. Top mark: <strong>19</strong>. Do an activity again to beat your own best!</p>
+        <p class="muted" style="font-weight:700;margin:0">Jacky English class cloud board (key <strong>p6</strong>). Points = your best score in each of the 4 activities. Top mark: <strong>15</strong>. Do an activity again to beat your own best!</p>
         <div style="display:flex;gap:8px;flex-wrap:wrap">
           <button type="button" class="btn btn-ghost btn-sm" id="lbRefresh">↻ Refresh</button>
           <button type="button" class="btn btn-ghost btn-sm" id="lbClear">Clear (teacher)</button>
@@ -301,7 +300,6 @@ section{padding:28px 0 8px;scroll-margin-top:72px}
       <div class="pair-grid">
         <div class="pair-card">I — my</div>
         <div class="pair-card">you — your</div>
-        <div class="pair-card">he — him</div>
       </div>
       <span class="badge">Say it like this</span>
       <div class="pattern">Can you … by yourself?</div>
@@ -320,7 +318,7 @@ section{padding:28px 0 8px;scroll-margin-top:72px}
       </div>
     </div>
     <div class="card" id="matchCard">
-      <span class="badge blue">3 pairs · score / 3</span>
+      <span class="badge blue">2 pairs · score / 2</span>
       <p class="muted" style="font-weight:700;margin-bottom:12px">Tap one word on the left. Then tap the word that goes with it.</p>
       <div class="match-labels"><span>1. Tap this</span><span>2. Then this</span></div>
       <div class="match-board" id="matchBoard">
@@ -330,7 +328,7 @@ section{padding:28px 0 8px;scroll-margin-top:72px}
       </div>
       <div class="feedback" id="matchFb"></div>
       <div class="score-line">
-        <span>Score: <span id="matchScore">0</span> / 3</span>
+        <span>Score: <span id="matchScore">0</span> / 2</span>
         <span class="locked-note">Best: <span id="matchBest">0</span></span>
         <button type="button" class="btn btn-ghost btn-sm" id="matchRetry" hidden>Try again</button>
       </div>
@@ -346,11 +344,11 @@ section{padding:28px 0 8px;scroll-margin-top:72px}
       </div>
     </div>
     <div class="card" id="typeCard">
-      <span class="badge purple">6 sentences · score / 6</span>
+      <span class="badge purple">4 sentences · score / 4</span>
       <p class="muted" style="font-weight:700">Type the missing word. Then tap Check.</p>
       <div class="q-list" id="typeList"></div>
       <div class="score-line">
-        <span>Score: <span id="typeScore">0</span> / 6</span>
+        <span>Score: <span id="typeScore">0</span> / 4</span>
         <span class="locked-note">Best: <span id="typeBest">0</span></span>
         <button type="button" class="btn btn-ghost btn-sm" id="typeRetry" hidden>Try again</button>
       </div>
@@ -397,13 +395,13 @@ section{padding:28px 0 8px;scroll-margin-top:72px}
       <div class="sec-ico purple">🏅</div>
       <div>
         <h2 style="color:var(--purple)">Final quiz</h2>
-        <div class="sub">6 questions · tap the right word</div>
+        <div class="sub">5 questions · tap the right word</div>
       </div>
     </div>
     <div class="card" id="finalCard">
       <div id="finalPlay">
         <div class="final-meta">
-          <span id="finalProg">Question 1 of 6</span>
+          <span id="finalProg">Question 1 of 5</span>
           <span>Score: <span id="finalScore">0</span></span>
         </div>
         <div class="final-track"><div class="final-fill" id="finalFill"></div></div>
@@ -414,14 +412,14 @@ section{padding:28px 0 8px;scroll-margin-top:72px}
       <div id="finalResult" class="result-box hidden">
         <h3 id="finalTitle">Well done!</h3>
         <div class="stars" id="finalStars"></div>
-        <p style="font-weight:800;font-size:1.2rem;margin:8px 0">You got <span id="finalOut">0</span> / 6</p>
+        <p style="font-weight:800;font-size:1.2rem;margin:8px 0">You got <span id="finalOut">0</span> / 5</p>
         <p class="muted" style="font-weight:700;margin-bottom:14px">Best: <span id="finalBest">0</span>. Your best score is saved to the leaderboard.</p>
         <button type="button" class="btn btn-primary" id="finalRetry">Try again</button>
       </div>
     </div>
   </section>
 
-  <p class="footer">Longman Elect 4A Chapter 6 · I / my · you / your · he / him · by myself / by yourself · Best scores sync to the cloud · this iPad keeps a copy too</p>
+  <p class="footer">Longman Elect 4A Chapter 6 · I / my · you / your · by myself / by yourself · Best scores sync to the cloud · this iPad keeps a copy too</p>
 </main>
 
 <script>
@@ -435,20 +433,18 @@ section{padding:28px 0 8px;scroll-margin-top:72px}
   const CLASS_ROSTER = STUDENTS.map((name,i)=>({name, no:i+1}));
   const ACTS = ["match","type","order","final"];
   const ACT_BIT = {match:1, type:2, order:4, final:8};
-  const TOP = 19;
+  const TOP = 15;
   const STORE = "ch6_pronoun_lesson_v1";
   const CLOUD_BASE = "https://keyvalue.immanuel.co/api/KeyVal";
   const CLOUD_APP = "9qeew60c";
   const CLOUD_PREFIX = "p6";
   const TEACHER_CLEAR_PW = "teacher";
 
-  const PAIR = {I:"my", you:"your", he:"him"};
-  const LEFTS = ["I","you","he"];
+  const PAIR = {I:"my", you:"your"};
+  const LEFTS = ["I","you"];
   const TYPE_ITEMS = [
     {before:"Give me ", after:" money.", a:"your"},
     {before:"", after:" am a student.", a:"I"},
-    {before:"", after:" is my brother.", a:"He"},
-    {before:"Look at ", after:". He is running.", a:"him"},
     {before:"Can you get dressed by ", after:"?", a:"yourself"},
     {before:"Yes, I can ride a bike by ", after:".", a:"myself"}
   ];
@@ -459,12 +455,11 @@ section{padding:28px 0 8px;scroll-margin-top:72px}
     {words:["Give","me","your","money."], show:"Give me your money."}
   ];
   const FINAL = [
-    {prompt:"you \u2192 _____", opts:["your","my","him","I"], a:0},
-    {prompt:"my \u2192 _____", opts:["I","you","he","your"], a:0},
-    {prompt:"he \u2192 _____", opts:["him","my","your","you"], a:0},
+    {prompt:"you \u2192 _____", opts:["your","my","you","I"], a:0},
+    {prompt:"my \u2192 _____", opts:["I","you","yourself","your"], a:0},
     {prompt:"No, I can\u2019t tie my shoelaces by _____.", opts:["myself","yourself","my","your"], a:0},
-    {prompt:"Can you pack your school bag by _____?", opts:["yourself","myself","your","him"], a:0},
-    {prompt:"_____ are my friend.", opts:["You","your","him","my"], a:0}
+    {prompt:"Can you pack your school bag by _____?", opts:["yourself","myself","your","you"], a:0},
+    {prompt:"_____ are my friend.", opts:["You","your","I","my"], a:0}
   ];
 
   function cloudKey(no){ return CLOUD_PREFIX + no; }
@@ -894,7 +889,7 @@ section{padding:28px 0 8px;scroll-margin-top:72px}
       b.addEventListener("click", ()=> onMatchLeft(b));
       left.appendChild(b);
     });
-    const rights = shuffleAvoid(["my","your","him"], arr => arr[0]==="my" && arr[1]==="your" && arr[2]==="him");
+    const rights = shuffleAvoid(["my","your"], arr => arr[0]==="my" && arr[1]==="your");
     rights.forEach(word=>{
       const b = document.createElement("button");
       b.type = "button";
@@ -935,11 +930,11 @@ section{padding:28px 0 8px;scroll-margin-top:72px}
       fb.className = "feedback show ok";
       fb.textContent = "Yes! "+leftWord+" \u2014 "+rightWord;
       paintMatch();
-      if(match.locked.length===3 && !match.recorded){
+      if(match.locked.length===2 && !match.recorded){
         match.recorded = true;
-        fb.textContent = "Great! You matched all 3.";
+        fb.textContent = "Great! You matched all 2.";
         document.getElementById("matchRetry").hidden = false;
-        markDone(student.name, "match", 3);
+        markDone(student.name, "match", 2);
       }
     } else {
       match.pick = null;
